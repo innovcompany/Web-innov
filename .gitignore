@@ -51,6 +51,9 @@ desktop.ini
 !/.vscode/extensions.json
 !/.vscode/settings.json
 
+# Datos locales (consultas del formulario)
+/.data/
+
 # Varios
 *.pem
 .eslintcache
