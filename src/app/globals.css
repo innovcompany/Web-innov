@@ -8,9 +8,9 @@
 
 @theme {
   --color-ink: #000000;
-  --color-void: #060607;
-  --color-surface: #0b0b0d;
-  --color-raise: #111113;
+  --color-void: #000000;
+  --color-surface: #000000;
+  --color-raise: #000000;
   --color-paper: #ffffff;
   --color-brand-yellow: #e6c64c;
   --color-brand-orange: #e58b35;
@@ -172,17 +172,17 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #050505;
+    background: #000000;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #26262a;
-    border: 2px solid #050505;
+    background: rgba(255, 255, 255, 0.24);
+    border: 2px solid #000000;
     border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #3a3a40;
+    background: rgba(255, 255, 255, 0.42);
   }
 }
 
@@ -199,6 +199,12 @@
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+}
+
+@utility display-title {
+  line-height: 0.94;
+  font-weight: 600;
+  letter-spacing: -0.052em;
 }
 
 @utility bg-gradient-brand {
@@ -269,6 +275,15 @@
 
 @utility mask-fade-b {
   mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+.brand-watermark {
+  opacity: 0.038;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='260' viewBox='0 0 360 260'%3E%3Cg fill='%23ffffff' font-family='Arial,sans-serif' font-weight='700'%3E%3Ctext x='180' y='126' text-anchor='middle' font-size='24' letter-spacing='1.2'%3EINNOV.company%3C/text%3E%3Ctext x='180' y='151' text-anchor='middle' font-size='8' letter-spacing='4' opacity='.72'%3EDISEÑO · INGENIERÍA · TECNOLOGÍA%3C/text%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 360px 260px;
+  transform: rotate(-7deg) scale(1.08);
 }
 
 @utility glow-brand {

@@ -14,6 +14,24 @@ export const estadoDescriptions: Record<EstadoConsulta, string> = {
   finalizada: "Ya fue respondida o cerrada.",
 };
 
+export type Consentimiento = {
+  aceptado: true;
+  aceptadoEn: string;
+  versionPolitica: string;
+  referenciaPolitica: string;
+};
+
+export type AtribucionConsulta = {
+  urlOrigen?: string;
+  paginaEntrada?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  utmContent?: string;
+  utmTerm?: string;
+  canalContacto?: "formulario";
+};
+
 export type Consulta = {
   id: string;
   creadaEn: string;
@@ -25,6 +43,9 @@ export type Consulta = {
   telefono: string | null;
   servicio: string;
   mensaje: string;
+  consentimiento?: Consentimiento | null;
+  atribucion?: AtribucionConsulta | null;
+  idempotencyKey?: string;
   meta: {
     userAgent?: string;
     ipHash?: string;
@@ -39,6 +60,9 @@ export type NuevaConsulta = {
   telefono?: string;
   servicio: string;
   mensaje: string;
+  consentimiento?: Consentimiento;
+  atribucion?: AtribucionConsulta;
+  idempotencyKey?: string;
 };
 
 export function isEstadoConsulta(value: unknown): value is EstadoConsulta {

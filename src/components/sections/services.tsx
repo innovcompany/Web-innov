@@ -258,14 +258,22 @@ export function Services() {
                       ))}
                     </div>
 
-                    <ButtonLink
-                      href="/#contacto"
-                      variant="outline"
-                      className="mt-7 w-full px-5 py-3 text-[0.8125rem]"
-                    >
-                      Consultar por este servicio
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </ButtonLink>
+                    <div className="mt-7 flex flex-col gap-2">
+                      <ButtonLink
+                        href={`/servicios/${active.id}`}
+                        className="w-full px-5 py-3 text-[0.8125rem]"
+                      >
+                        Ver servicio
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </ButtonLink>
+                      <ButtonLink
+                        href={`/contacto?servicio=${encodeURIComponent(active.id)}`}
+                        variant="outline"
+                        className="w-full px-5 py-3 text-[0.8125rem]"
+                      >
+                        Consultar por este servicio
+                      </ButtonLink>
+                    </div>
                   </motion.div>
                 </AnimatePresence>
               </div>

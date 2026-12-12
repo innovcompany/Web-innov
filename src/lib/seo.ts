@@ -1,5 +1,7 @@
-import { servicios } from "@/content/servicios";
+import { servicios, type Servicio } from "@/content/servicios";
 import { contact, site, socialLinks } from "@/content/site";
+
+export const SITEMAP_LAST_MODIFIED = "2026-12-11T00:00:00Z";
 
 export function absoluteUrl(pathname = "/"): string {
   const clean = pathname.startsWith("/") ? pathname : `/${pathname}`;
@@ -47,6 +49,40 @@ export function breadcrumbJsonLd(
       position: index + 1,
       name: item.name,
       item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function serviceJsonLd(
+  service: Servicio,
+  description: string,
+): Record<string, unknown> {
+  const url = absoluteUrl(`/servicios/${service.id}`);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#servicio`,
+    name: service.title,
+    description,
+    url,
+    provider: { "@id": `${site.url}/#organizacion` },
+  };
+}
+
+export function faqJsonLd(
+  faqs: ReadonlyArray<{ question: string; answer: string }>,
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
     })),
   };
 }

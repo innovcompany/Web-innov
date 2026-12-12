@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 import { contact, site } from "@/content/site";
+import { PRIVACY_POLICY_VERSION } from "@/lib/consultas/consentimiento";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
@@ -32,7 +33,8 @@ export default function PrivacidadPage() {
           Política de privacidad
         </h1>
         <p className="mt-4 font-mono text-[10px] tracking-[0.16em] text-dim uppercase">
-          Última actualización: diciembre de 2026
+          Última actualización: diciembre de 2026 · Versión{" "}
+          {PRIVACY_POLICY_VERSION}
         </p>
 
         <div className="prose-legal mt-10">
@@ -51,6 +53,10 @@ export default function PrivacidadPage() {
             <li>Teléfono (opcional).</li>
             <li>Servicio de interés y descripción del proyecto.</li>
           </ul>
+          <p>
+            Registramos que aceptaste esta política, la fecha y hora del
+            consentimiento, su versión y la referencia a esta página.
+          </p>
           <p>
             También registramos datos técnicos mínimos asociados al envío, como
             la fecha y hora, el agente de usuario y un hash de la dirección IP

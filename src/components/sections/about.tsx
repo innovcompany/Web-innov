@@ -31,21 +31,21 @@ export function About() {
       />
 
       <div className="shell relative">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
-            <Reveal>
-              <SectionHeading
-                eyebrow={nosotros.eyebrow}
-                title={
-                  <>
-                    Un equipo de desarrollo con mirada de{" "}
-                    <span className="text-gradient">negocio.</span>
-                  </>
-                }
-                description={nosotros.intro}
-              />
-            </Reveal>
+        <Reveal>
+          <SectionHeading
+            eyebrow={nosotros.eyebrow}
+            title={
+              <>
+                Un equipo de desarrollo con mirada de{" "}
+                <span className="text-gradient">negocio.</span>
+              </>
+            }
+            description={nosotros.intro}
+          />
+        </Reveal>
 
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
             <Reveal delay={120}>
               <div className="mt-8 flex items-start gap-3 rounded-xl border border-line bg-white/[0.02] p-4">
                 <Sparkles

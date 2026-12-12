@@ -13,6 +13,7 @@
     "lint": "eslint . --quiet",
     "typecheck": "tsc --noEmit",
     "check": "npm run -s lint && npm run -s typecheck",
+    "test:supabase": "node scripts/test-supabase.mjs",
     "cache:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File \"./scripts/onedrive-cache.ps1\"",
     "cache:verify": "powershell -NoProfile -ExecutionPolicy Bypass -File \"./scripts/onedrive-cache.ps1\" -Verify",
     "deps:install": "powershell -NoProfile -ExecutionPolicy Bypass -File \"./scripts/deps.ps1\"",

@@ -50,11 +50,20 @@ export const metadata: Metadata = {
     siteName: site.legalName,
     title: defaultTitle,
     description: site.description,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${site.legalName} — ${site.tagline}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description: site.description,
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,

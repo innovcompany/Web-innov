@@ -15,6 +15,42 @@ const optionalText = (max: number, message: string) =>
     .optional()
     .transform((value) => (value && value.length > 0 ? value : undefined));
 
+const optionalUtm = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .optional()
+    .transform((value) => (value && value.length > 0 ? value : undefined));
+
+const atribucionSchema = z.object({
+  urlOrigen: z
+    .string()
+    .trim()
+    .max(2048)
+    .refine((value) => {
+      try {
+        const url = new URL(value);
+        return url.protocol === "http:" || url.protocol === "https:";
+      } catch {
+        return false;
+      }
+    })
+    .optional(),
+  paginaEntrada: z
+    .string()
+    .trim()
+    .max(512)
+    .refine((value) => value.startsWith("/"))
+    .optional(),
+  utmSource: optionalUtm(200),
+  utmMedium: optionalUtm(200),
+  utmCampaign: optionalUtm(200),
+  utmContent: optionalUtm(200),
+  utmTerm: optionalUtm(200),
+  canalContacto: z.literal("formulario").optional(),
+});
+
 export const consultaSchema = z.object({
   nombre: z
     .string()
@@ -51,6 +87,14 @@ export const consultaSchema = z.object({
     .refine((value) => value, "Tenés que aceptar la política de privacidad."),
   website: z.string().max(0, "No pudimos validar el envío.").optional(),
   elapsedMs: z.coerce.number().optional(),
+  idempotencyKey: z
+    .string()
+    .trim()
+    .min(16)
+    .max(64)
+    .regex(/^[A-Za-z0-9_-]+$/, "Clave de idempotencia inválida.")
+    .optional(),
+  atribucion: atribucionSchema.optional(),
 });
 
 export type ConsultaPayload = z.infer<typeof consultaSchema>;
@@ -62,7 +106,9 @@ export type ConsultaField =
   | "telefono"
   | "servicio"
   | "mensaje"
-  | "acepta";
+  | "acepta"
+  | "idempotencyKey"
+  | "atribucion";
 
 export type ConsultaParseResult =
   | { success: true; data: ConsultaPayload }

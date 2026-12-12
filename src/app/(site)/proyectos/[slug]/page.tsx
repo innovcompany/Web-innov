@@ -59,7 +59,7 @@ export default async function ProyectoPage({ params }: ProyectoPageProps) {
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Inicio", path: "/" },
-          { name: "Laboratorio", path: "/#proyectos" },
+          { name: "Proyectos", path: "/proyectos" },
           { name: proyecto.title, path: `/proyectos/${proyecto.slug}` },
         ])}
       />
@@ -84,8 +84,8 @@ export default async function ProyectoPage({ params }: ProyectoPageProps) {
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/#proyectos" className="transition-colors hover:text-paper">
-                  Laboratorio
+                <Link href="/proyectos" className="transition-colors hover:text-paper">
+                  Proyectos
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
@@ -114,11 +114,11 @@ export default async function ProyectoPage({ params }: ProyectoPageProps) {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/#contacto">
+            <ButtonLink href="/contacto">
               Hablemos de tu proyecto
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="/#proyectos" variant="outline">
+            <ButtonLink href="/proyectos" variant="outline">
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Volver al laboratorio
             </ButtonLink>
@@ -209,7 +209,7 @@ export default async function ProyectoPage({ params }: ProyectoPageProps) {
                   operación?
                 </p>
                 <Link
-                  href="/#contacto"
+                  href="/contacto"
                   className="group mt-3 inline-flex items-center gap-2 text-sm font-medium text-brand-yellow"
                 >
                   Coordinemos una llamada

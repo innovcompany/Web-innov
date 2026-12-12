@@ -34,7 +34,7 @@ export function SectionHeading({
 
       <h2
         className={cn(
-          "max-w-3xl text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.04] font-semibold tracking-[-0.035em]",
+          "display-title w-full max-w-none text-[clamp(2.2rem,3vw,4rem)] lg:whitespace-nowrap",
           titleClassName,
         )}
       >

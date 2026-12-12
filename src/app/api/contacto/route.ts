@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { site } from "@/content/site";
+import { crearConsentimiento } from "@/lib/consultas/consentimiento";
 import { hashIp, crearConsulta } from "@/lib/consultas/store";
 import { parseConsulta } from "@/lib/consultas/validation";
 import { rateLimit } from "@/lib/rate-limit";
@@ -128,6 +129,9 @@ export async function POST(request: Request) {
         telefono: data.telefono ? clean(data.telefono) : undefined,
         servicio: data.servicio,
         mensaje: clean(data.mensaje),
+        consentimiento: crearConsentimiento(),
+        atribucion: data.atribucion,
+        idempotencyKey: data.idempotencyKey,
       },
       {
         userAgent: request.headers.get("user-agent")?.slice(0, 300) ?? undefined,

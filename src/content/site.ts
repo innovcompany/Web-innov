@@ -1,16 +1,77 @@
 /**
  * Identidad y configuración central del sitio.
  * Los datos comerciales se toman de variables de entorno para no
- * inventar información: si una variable no está definida, el canal
- * correspondiente queda deshabilitado y se identifica como pendiente.
+ * inventar información: si una variable no está definida o no es válida,
+ * el canal correspondiente queda oculto.
  */
 
-const rawUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+function normalizeSiteUrl(value: string | undefined): string | null {
+  const raw = value?.trim();
+  if (!raw) return null;
+
+  try {
+    const url = new URL(raw);
+    if (
+      (url.protocol !== "http:" && url.protocol !== "https:") ||
+      url.username ||
+      url.password ||
+      url.pathname !== "/" ||
+      url.search ||
+      url.hash
+    ) {
+      return null;
+    }
+    return url.origin;
+  } catch {
+    return null;
+  }
+}
+
+function normalizeEmail(value: string | undefined): string | null {
+  const email = value?.trim();
+  if (
+    !email ||
+    email.length > 254 ||
+    !/^[A-Za-z0-9.!$&'*+/=_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/.test(
+      email,
+    )
+  ) {
+    return null;
+  }
+  return email;
+}
+
+function normalizePhone(value: string | undefined): string | null {
+  const phone = value?.trim();
+  if (!phone || !/^[+\d][\d\s().-]{5,}$/.test(phone)) return null;
+  return phone;
+}
+
+function normalizeHttpUrl(value: string | undefined): string | null {
+  const raw = value?.trim();
+  if (!raw) return null;
+
+  try {
+    const url = new URL(raw);
+    if (
+      (url.protocol !== "http:" && url.protocol !== "https:") ||
+      url.username ||
+      url.password
+    ) {
+      return null;
+    }
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+const rawUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const site = {
   name: "INNOV",
   legalName: "INNOV.company",
-  url: (rawUrl && rawUrl.length > 0 ? rawUrl : "https://innov.company").replace(/\/+$/, ""),
+  url: rawUrl ?? "https://innov.company",
   locale: "es_AR",
   lang: "es",
   tagline: "Tecnología aplicada a negocios",
@@ -37,24 +98,32 @@ export type NavItem = {
 };
 
 export const navigation: readonly NavItem[] = [
-  { id: "inicio", label: "Inicio", href: "/#inicio" },
-  { id: "nosotros", label: "Nosotros", href: "/#nosotros" },
-  { id: "servicios", label: "Servicios", href: "/#servicios" },
-  { id: "proyectos", label: "Proyectos", href: "/#proyectos" },
-  { id: "metodologia", label: "Metodología", href: "/#metodologia" },
-  { id: "contacto", label: "Contacto", href: "/#contacto" },
+  { id: "inicio", label: "Inicio", href: "/" },
+  { id: "empresa", label: "Empresa", href: "/empresa" },
+  { id: "servicios", label: "Servicios", href: "/servicios" },
+  { id: "proyectos", label: "Proyectos", href: "/proyectos" },
+  { id: "metodologia", label: "Metodología", href: "/metodologia" },
+  { id: "contacto", label: "Contacto", href: "/contacto" },
 ] as const;
 
 function digitsOnly(value: string | undefined): string {
   return (value ?? "").replace(/\D/g, "");
 }
 
-const whatsappNumber = digitsOnly(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER);
+const whatsappNumber = digitsOnly(
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "5493513809618",
+);
+const normalizedWhatsapp =
+  whatsappNumber.length >= 8 && whatsappNumber.length <= 15
+    ? whatsappNumber
+    : null;
 
 export const contact = {
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null,
-  phone: process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || null,
-  whatsapp: whatsappNumber.length >= 8 ? whatsappNumber : null,
+  email: normalizeEmail(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+  phone: normalizePhone(
+    process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "+54 9 3513809618",
+  ),
+  whatsapp: normalizedWhatsapp,
   whatsappMessage:
     "Hola INNOV, quiero contarles sobre un proyecto que tengo en mente.",
   location: "Argentina · Trabajo remoto",
@@ -66,9 +135,20 @@ export type SocialLink = {
 };
 
 export const socialLinks: readonly SocialLink[] = [
-  { label: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() ?? "" },
-  { label: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL?.trim() ?? "" },
-  { label: "GitHub", href: process.env.NEXT_PUBLIC_GITHUB_URL?.trim() ?? "" },
+  {
+    label: "LinkedIn",
+    href: normalizeHttpUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL) ?? "",
+  },
+  {
+    label: "Instagram",
+    href:
+      normalizeHttpUrl(process.env.NEXT_PUBLIC_INSTAGRAM_URL) ??
+      "https://www.instagram.com/innov.company/",
+  },
+  {
+    label: "GitHub",
+    href: normalizeHttpUrl(process.env.NEXT_PUBLIC_GITHUB_URL) ?? "",
+  },
 ].filter((link) => link.href.length > 0);
 
 export function whatsappHref(): string | null {
@@ -79,6 +159,11 @@ export function whatsappHref(): string | null {
 export function mailtoHref(subject = "Consulta desde innov.company"): string | null {
   if (!contact.email) return null;
   return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
+}
+
+export function phoneHref(): string | null {
+  if (!contact.phone) return null;
+  return `tel:${contact.phone.replace(/[\s().-]/g, "")}`;
 }
 
 export const legalLinks = [

@@ -36,7 +36,7 @@ export const servicios: readonly Servicio[] = [
     icon: "code",
   },
   {
-    id: "sistemas-de-gestion",
+    id: "sistemas-a-medida",
     index: "02",
     title: "Sistemas de gestión a medida",
     short: "Paneles, backoffices y herramientas internas que ordenan la operación.",
@@ -100,7 +100,7 @@ export const servicios: readonly Servicio[] = [
     icon: "git",
   },
   {
-    id: "mantenimiento",
+    id: "mantenimiento-soporte",
     index: "06",
     title: "Mantenimiento y soporte",
     short: "Acompañamiento continuo para que el sistema siga funcionando.",
@@ -116,7 +116,7 @@ export const servicios: readonly Servicio[] = [
     icon: "shield",
   },
   {
-    id: "consultoria",
+    id: "consultoria-tecnologica",
     index: "07",
     title: "Consultoría tecnológica",
     short: "Decisiones técnicas alineadas con los objetivos del negocio.",

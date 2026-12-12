@@ -1,9 +1,20 @@
-import { ArrowUpRight, Mail, MapPin, MessageCircle } from "lucide-react";
+import {
+  ArrowUpRight,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
 
 import { ContactForm } from "@/components/forms/contact-form";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { contact, mailtoHref, whatsappHref } from "@/content/site";
+import {
+  contact,
+  mailtoHref,
+  phoneHref,
+  whatsappHref,
+} from "@/content/site";
 
 const pasos = [
   "Recibimos tu consulta y le asignamos un número de referencia.",
@@ -11,9 +22,17 @@ const pasos = [
   "Si hay match, coordinamos una conversación para definir el alcance.",
 ] as const;
 
-export function Contact() {
+type ContactProps = {
+  initialService?: string;
+};
+
+export function Contact({ initialService }: ContactProps) {
   const whatsapp = whatsappHref();
   const email = mailtoHref("Consulta desde innov.company");
+  const phone = phoneHref();
+  const hasEmail = Boolean(email);
+  const hasWhatsapp = Boolean(whatsapp);
+  const hasPhone = Boolean(phone);
 
   return (
     <section id="contacto" className="relative overflow-hidden py-24 sm:py-32">
@@ -31,21 +50,21 @@ export function Contact() {
       />
 
       <div className="shell relative">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
-            <Reveal>
-              <SectionHeading
-                eyebrow="Contacto"
-                title={
-                  <>
-                    Hablemos de tu{" "}
-                    <span className="text-gradient">proyecto.</span>
-                  </>
-                }
-                description="Contanos qué necesitás. Si el proyecto encaja con lo que hacemos, te proponemos un próximo paso concreto."
-              />
-            </Reveal>
+        <Reveal>
+          <SectionHeading
+            eyebrow="Contacto"
+            title={
+              <>
+                Hablemos de tu{" "}
+                <span className="text-gradient">proyecto.</span>
+              </>
+            }
+            description="Contanos qué necesitás. Si el proyecto encaja con lo que hacemos, te proponemos un próximo paso concreto."
+          />
+        </Reveal>
 
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-5">
             <Reveal delay={120}>
               <div className="mt-9 flex flex-col gap-3">
                 {email ? (
@@ -92,6 +111,32 @@ export function Contact() {
                   </a>
                 ) : null}
 
+                {phone ? (
+                  <a
+                    href={phone}
+                    className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-white/[0.02] px-4 py-3.5 transition-colors hover:border-line-strong hover:bg-white/[0.04]"
+                  >
+                    <span className="flex items-center gap-3">
+                      <Phone
+                        className="h-4 w-4 text-brand-yellow"
+                        aria-hidden="true"
+                      />
+                      <span className="flex flex-col">
+                        <span className="font-mono text-[9px] tracking-[0.16em] text-dim uppercase">
+                          Teléfono
+                        </span>
+                        <span className="text-sm text-paper">
+                          {contact.phone}
+                        </span>
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      className="h-4 w-4 text-dim transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-yellow"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ) : null}
+
                 <div className="flex items-center gap-3 rounded-xl border border-line px-4 py-3.5">
                   <MapPin className="h-4 w-4 text-brand-yellow" aria-hidden="true" />
                   <span className="flex flex-col">
@@ -102,10 +147,22 @@ export function Contact() {
                   </span>
                 </div>
 
-                {!email && !whatsapp ? (
+                {!hasEmail && !hasWhatsapp && !hasPhone ? (
                   <p className="rounded-xl border border-dashed border-line px-4 py-3 text-xs leading-relaxed text-dim">
-                    Los canales directos están pendientes de configuración. Por
-                    ahora, el formulario es la vía para dejar tu consulta.
+                    Los canales directos no están configurados. Podés dejar tu
+                    consulta con el formulario.
+                  </p>
+                ) : null}
+                {hasEmail && !hasWhatsapp && hasPhone ? (
+                  <p className="rounded-xl border border-dashed border-line px-4 py-3 text-xs leading-relaxed text-dim">
+                    WhatsApp no está disponible. Podés escribirnos por email o
+                    dejar tu consulta con el formulario.
+                  </p>
+                ) : null}
+                {!hasEmail && hasWhatsapp && hasPhone ? (
+                  <p className="rounded-xl border border-dashed border-line px-4 py-3 text-xs leading-relaxed text-dim">
+                    El email no está disponible. Podés escribirnos por WhatsApp
+                    o dejar tu consulta con el formulario.
                   </p>
                 ) : null}
               </div>
@@ -130,7 +187,10 @@ export function Contact() {
 
           <div className="lg:col-span-7">
             <Reveal delay={80}>
-              <ContactForm />
+              <ContactForm
+                key={initialService ?? "sin-servicio"}
+                initialService={initialService}
+              />
             </Reveal>
           </div>
         </div>

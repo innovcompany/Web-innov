@@ -1,4 +1,5 @@
 import { Footer } from "@/components/layout/footer";
+import { BrandWatermark } from "@/components/layout/brand-watermark";
 import { Header } from "@/components/layout/header";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
@@ -22,6 +23,7 @@ export default function SiteLayout({
         aria-hidden="true"
         className="grain pointer-events-none fixed inset-0 z-[5] opacity-[0.04] mix-blend-soft-light"
       />
+      <BrandWatermark />
 
       <Header logoUrl={logoUrl} />
 

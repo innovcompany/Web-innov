@@ -17,9 +17,12 @@ type HeaderProps = {
 export function Header({ logoUrl }: HeaderProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string>("inicio");
   const [menu, setMenu] = useState({ path: pathname, open: false });
   const frameRef = useRef(0);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const firstLinkRef = useRef<HTMLAnchorElement>(null);
+  const wasOpenRef = useRef(false);
 
   // El menú se cierra solo cuando cambia la ruta, sin efectos adicionales.
   const open = menu.open && menu.path === pathname;
@@ -55,43 +58,53 @@ export function Header({ logoUrl }: HeaderProps) {
   }, []);
 
   useEffect(() => {
-    if (pathname !== "/") return;
+    if (!open) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        requestAnimationFrame(() => buttonRef.current?.focus());
+      }
+      return;
+    }
 
-    const sections = navigation
-      .map((item) => document.getElementById(item.id))
-      .filter((element): element is HTMLElement => Boolean(element));
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
-        }
-      },
-      { rootMargin: "-42% 0px -52% 0px", threshold: 0 },
-    );
-
-    for (const section of sections) observer.observe(section);
-    return () => observer.disconnect();
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!open) return;
+    wasOpenRef.current = true;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusable = menuRef.current?.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      );
+      if (!focusable || focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const focusFrame = requestAnimationFrame(() => firstLinkRef.current?.focus());
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
+      cancelAnimationFrame(focusFrame);
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [open]);
+  }, [open, setOpen]);
 
   const close = useCallback(() => setOpen(false), [setOpen]);
 
@@ -99,20 +112,34 @@ export function Header({ logoUrl }: HeaderProps) {
 
   return (
     <>
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-[51]">
+        <div className="shell flex h-[4.5rem] items-center">
+          <Logo
+            src={logoUrl}
+            priority
+            className="pointer-events-auto relative z-10"
+          />
+        </div>
+      </div>
+
       <header
+        id="inicio"
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500",
+          "fixed inset-x-0 top-0 z-50 isolate transform-gpu will-change-transform transition-[background-color,border-color,backdrop-filter] duration-500",
           scrolled || open
             ? "border-b border-line bg-black/70 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent",
         )}
       >
         <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
-          <Logo src={logoUrl} priority className="relative z-10" />
+          <span aria-hidden="true" className="h-16 w-36 shrink-0" />
 
           <nav aria-label="Navegación principal" className="hidden items-center gap-1 lg:flex">
             {navigation.map((item) => {
-              const active = pathname === "/" && activeId === item.id;
+              const active =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
               return (
                 <a
@@ -139,8 +166,7 @@ export function Header({ logoUrl }: HeaderProps) {
 
           <div className="hidden items-center gap-3 lg:flex">
             <ButtonLink
-              href="/#contacto"
-              variant="outline"
+              href="/contacto"
               className="px-5 py-2.5 text-[0.8125rem]"
             >
               Hablemos
@@ -149,6 +175,7 @@ export function Header({ logoUrl }: HeaderProps) {
           </div>
 
           <button
+            ref={buttonRef}
             type="button"
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
@@ -168,8 +195,12 @@ export function Header({ logoUrl }: HeaderProps) {
       <AnimatePresence>
         {open ? (
           <motion.div
+            ref={menuRef}
             id="menu-movil"
             key="menu-movil"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú móvil"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -183,32 +214,46 @@ export function Header({ logoUrl }: HeaderProps) {
             <div className="shell relative flex h-full flex-col justify-between pt-28 pb-10">
               <nav aria-label="Navegación móvil">
                 <ul className="flex flex-col">
-                  {navigation.map((item, index) => (
-                    <motion.li
-                      key={item.id}
-                      initial={{ opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        delay: 0.06 + index * 0.05,
-                        duration: 0.5,
-                        ease: [0.16, 1, 0.3, 1],
-                      }}
-                      className="border-b border-line/70"
-                    >
-                      <a
-                        href={item.href}
-                        onClick={close}
-                        className="group flex items-baseline justify-between gap-4 py-4"
+                  {navigation.map((item, index) => {
+                    const active =
+                      item.href === "/"
+                        ? pathname === "/"
+                        : pathname === item.href || pathname.startsWith(`${item.href}/`);
+
+                    return (
+                      <motion.li
+                        key={item.id}
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          delay: 0.06 + index * 0.05,
+                          duration: 0.5,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="border-b border-line/70"
                       >
-                        <span className="font-display text-[clamp(1.75rem,7vw,2.6rem)] font-medium tracking-[-0.04em] text-paper transition-colors group-hover:text-brand-yellow">
-                          {item.label}
-                        </span>
-                        <span className="font-mono text-[10px] tracking-[0.2em] text-dim">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                      </a>
-                    </motion.li>
-                  ))}
+                        <a
+                          ref={index === 0 ? firstLinkRef : undefined}
+                          href={item.href}
+                          onClick={close}
+                          aria-current={active ? "page" : undefined}
+                          className="group flex items-baseline justify-between gap-4 py-4"
+                        >
+                          <span
+                            className={cn(
+                              "font-display text-[clamp(1.75rem,7vw,2.6rem)] font-medium tracking-[-0.04em] transition-colors group-hover:text-brand-yellow",
+                              active ? "text-brand-yellow" : "text-paper",
+                            )}
+                          >
+                            {item.label}
+                          </span>
+                          <span className="font-mono text-[10px] tracking-[0.2em] text-dim">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+                        </a>
+                      </motion.li>
+                    );
+                  })}
                 </ul>
               </nav>
 

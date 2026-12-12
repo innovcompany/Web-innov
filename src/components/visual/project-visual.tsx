@@ -19,7 +19,7 @@ function Shell({
   return (
     <div
       aria-hidden="true"
-      className="relative h-full w-full overflow-hidden bg-[#070708]"
+      className="relative h-full w-full overflow-hidden bg-black"
       style={{
         backgroundImage: `radial-gradient(120% 90% at 15% 0%, ${accent[0]}1f, transparent 55%), radial-gradient(100% 90% at 100% 100%, ${accent[1]}24, transparent 60%)`,
       }}

@@ -1,4 +1,4 @@
-import { MessageCircle } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 
 import { whatsappHref } from "@/content/site";
 
@@ -18,7 +18,12 @@ export function WhatsAppFab() {
         aria-hidden="true"
         className="absolute inset-0 animate-pulse-soft rounded-full bg-brand-orange/25 blur-md"
       />
-      <MessageCircle className="relative h-6 w-6" strokeWidth={1.9} aria-hidden="true" />
+      <MessageCircle className="relative h-7 w-7" strokeWidth={1.8} aria-hidden="true" />
+      <Phone
+        className="absolute h-3.5 w-3.5"
+        strokeWidth={2.2}
+        aria-hidden="true"
+      />
       <span className="pointer-events-none absolute right-full mr-3 hidden rounded-full border border-line bg-black/85 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] whitespace-nowrap text-paper uppercase opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 md:block">
         WhatsApp
       </span>

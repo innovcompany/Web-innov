@@ -7,6 +7,7 @@ import {
   contact,
   legalLinks,
   navigation,
+  phoneHref,
   site,
   socialLinks,
   whatsappHref,
@@ -18,6 +19,7 @@ type FooterProps = {
 
 export function Footer({ logoUrl }: FooterProps) {
   const whatsapp = whatsappHref();
+  const phone = phoneHref();
   const year = new Date().getFullYear();
 
   return (
@@ -67,6 +69,14 @@ export function Footer({ logoUrl }: FooterProps) {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/trabaja-con-nosotros"
+                  className="text-sm text-muted transition-colors hover:text-paper"
+                >
+                  Trabaja con nosotros
+                </Link>
+              </li>
             </ul>
           </nav>
 
@@ -76,7 +86,7 @@ export function Footer({ logoUrl }: FooterProps) {
               {servicios.map((servicio) => (
                 <li key={servicio.id}>
                   <Link
-                    href="/#servicios"
+                    href={`/servicios/${servicio.id}`}
                     className="text-sm text-muted transition-colors hover:text-paper"
                   >
                     {servicio.title}
@@ -108,6 +118,16 @@ export function Footer({ logoUrl }: FooterProps) {
                     className="text-muted transition-colors hover:text-paper"
                   >
                     WhatsApp
+                  </a>
+                </li>
+              ) : null}
+              {phone ? (
+                <li>
+                  <a
+                    href={phone}
+                    className="text-muted transition-colors hover:text-paper"
+                  >
+                    {contact.phone}
                   </a>
                 </li>
               ) : null}

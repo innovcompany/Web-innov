@@ -44,7 +44,7 @@ export default function NotFound() {
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Volver al inicio
           </ButtonLink>
-          <ButtonLink href="/#contacto" variant="outline">
+          <ButtonLink href="/contacto" variant="outline">
             Hablemos de tu proyecto
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </ButtonLink>

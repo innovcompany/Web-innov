@@ -58,8 +58,6 @@ export function HeroCanvas() {
     let visible = true;
     let staticDrawn = false;
 
-    const mouse = { x: 0, y: 0, active: false };
-
     const getNodeCount = (w: number): number => {
       if (w < 640) return 26;
       if (w < 1024) return 42;
@@ -104,20 +102,6 @@ export function HeroCanvas() {
       for (const node of nodes) {
         node.x += node.vx * delta;
         node.y += node.vy * delta;
-
-        if (mouse.active) {
-          const dx = node.x - mouse.x;
-          const dy = node.y - mouse.y;
-          const distanceSq = dx * dx + dy * dy;
-          const influence = 170;
-
-          if (distanceSq < influence * influence && distanceSq > 1) {
-            const distance = Math.sqrt(distanceSq);
-            const force = ((influence - distance) / influence) * 0.05;
-            node.vx += (dx / distance) * force;
-            node.vy += (dy / distance) * force;
-          }
-        }
 
         node.vx *= 0.995;
         node.vy *= 0.995;
@@ -206,17 +190,6 @@ export function HeroCanvas() {
       cancelAnimationFrame(frame);
     };
 
-    const onPointerMove = (event: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = event.clientX - rect.left;
-      mouse.y = event.clientY - rect.top;
-      mouse.active = true;
-    };
-
-    const onPointerLeave = () => {
-      mouse.active = false;
-    };
-
     const onVisibility = () => {
       visible = !document.hidden;
       if (visible && !reducedMotion) {
@@ -245,8 +218,6 @@ export function HeroCanvas() {
 
     if (!reducedMotion) {
       observer.observe(canvas);
-      window.addEventListener("pointermove", onPointerMove, { passive: true });
-      window.addEventListener("pointerleave", onPointerLeave);
       document.addEventListener("visibilitychange", onVisibility);
       start();
     }
@@ -264,8 +235,6 @@ export function HeroCanvas() {
       stop();
       observer.disconnect();
       resizeObserver.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);

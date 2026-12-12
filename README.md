@@ -70,11 +70,24 @@ Todas se documentan en `.env.example`. Resumen:
 | `AUTH_SECRET` | Firma HMAC de la sesión (mín. 16, recomendado 32+) |
 | `CONSULTAS_DATA_DIR` | Directorio del JSON de consultas |
 | `CONSULTAS_HASH_SALT` | Sal para hashear IPs |
+| `CONSULTAS_STORE` | `json` por defecto o `postgres` |
+| `SUPABASE_URL` | URL del proyecto Supabase, privada |
+| `SUPABASE_SERVICE_ROLE_KEY` | Clave service_role, sólo servidor |
+| `SUPABASE_TIMEOUT_MS` | Timeout de solicitudes Supabase |
 | `RESEND_API_KEY` / `CONTACT_*` | Reservadas para email transaccional futuro |
 
 Si un dato comercial no está definido, el canal se oculta y no se inventa
 información. El panel queda **deshabilitado** si faltan `ADMIN_PASSWORD` o
 `AUTH_SECRET`; no existe usuario ni contraseña por defecto.
+
+Los canales públicos se validan antes de mostrarse:
+
+- `NEXT_PUBLIC_CONTACT_EMAIL` debe tener formato de email válido.
+- `NEXT_PUBLIC_WHATSAPP_NUMBER` debe contener entre 8 y 15 dígitos.
+- `NEXT_PUBLIC_SITE_URL` debe ser una URL `http`/`https` sin ruta, query ni hash.
+- Las URLs de redes sociales deben usar `http`/`https`.
+
+Si un valor es inválido, el canal correspondiente queda oculto.
 
 ## Estructura
 
@@ -107,15 +120,40 @@ Todo el contenido comercial está centralizado en `src/content/`:
 - Validación en cliente y servidor (Zod).
 - Honeypot + tiempo mínimo de completado + rate limit por IP y por email.
 - Sanitización de caracteres de control y límites de longitud.
-- Persistencia en `.data/consultas.json` (o `CONSULTAS_DATA_DIR`), con
-  escrituras atómicas y cola serializada.
+- Persistencia mediante adaptador configurable:
+  `CONSULTAS_STORE=json` conserva el JSON local provisional;
+  `CONSULTAS_STORE=postgres` utiliza Supabase PostgreSQL.
 - Confirmación real con número de referencia; **no se simula** un envío de
   email. Las consultas se gestionan desde el panel.
+- El consentimiento se registra en el almacenamiento actual con aceptación,
+  fecha/hora, versión de política y referencia `/privacidad`.
+- La atribución comercial (`urlOrigen`, página de entrada, UTM y canal) se
+  valida en la API. El adaptador PostgreSQL la persiste; el JSON provisional
+  no la persiste.
 
 > **Importante:** el almacenamiento en archivo sirve para una instancia única
 > con disco persistente (VPS, contenedor con volumen). En plataformas
 > serverless el filesystem es efímero: reemplazar `src/lib/consultas/store.ts`
 > por un adaptador de base de datos antes de desplegar allí.
+
+Para la migración PostgreSQL, mantener `crearConsulta`, `listarConsultas`,
+`obtenerConsulta`, `actualizarEstado` y `eliminarConsulta` como interfaz
+pública. Persistir `consentimiento` en columnas dedicadas o tabla asociada.
+El adaptador PostgreSQL persiste la atribución en una tabla separada. Antes
+de habilitarlo en producción, definir índices, retención y políticas de
+acceso según el entorno.
+
+La implementación PostgreSQL usa funciones RPC de Supabase y una clave
+`service_role` privada. No usa SDK en el navegador ni expone credenciales.
+La migración versionada está en
+`supabase/migrations/202612110001_init_consultas.sql`.
+
+La migración fue aplicada al proyecto `boemwehdzermyicmjcuu`. Para activar
+el backend local, configurar `CONSULTAS_STORE=postgres` y la clave
+`service_role` privada. No se debe crear `.env.local` con valores inventados.
+
+Consulta `docs/postgresql-supabase.md` para variables, migración, RLS,
+prueba local y preparación de producción.
 
 ## Panel de administración
 
@@ -132,7 +170,9 @@ HMAC, válida 8 horas. Los intentos de login están limitados por IP.
 
 - Metadata completa, Open Graph y Twitter Card.
 - `sitemap.xml` y `robots.txt` generados.
-- JSON-LD de Organization, WebSite y BreadcrumbList.
+- JSON-LD de Organization, WebSite, BreadcrumbList, Service y FAQ.
+- `lastmod` del sitemap basado en una fecha estática mantenida al cambiar
+  contenido, no en la fecha de cada solicitud.
 - URLs canónicas, favicon e imagen OG generada.
 - Imágenes con `next/image` y texto alternativo.
 - `lang="es"`, mercado principal Argentina.
@@ -177,8 +217,6 @@ Antes de desplegar:
 
 ## Datos pendientes de completar
 
-- Logo original en `public/images/innov-logo.webp` (si no existe, se usa un
-  wordmark tipográfico provisional; el logo no se redibuja).
 - Email, teléfono y número de WhatsApp.
 - URLs de redes sociales.
 - Dominio definitivo y DNS.

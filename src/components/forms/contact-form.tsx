@@ -20,6 +20,7 @@ import {
 import { servicioOptions } from "@/content/servicios";
 import { whatsappHref } from "@/content/site";
 import { cn } from "@/lib/cn";
+import type { AtribucionConsulta } from "@/lib/consultas/tipos";
 
 type FormValues = {
   nombre: string;
@@ -47,6 +48,41 @@ const INITIAL_VALUES: FormValues = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+\d][\d\s().-]{5,}$/;
+
+function readUtmParam(
+  params: URLSearchParams,
+  name: string,
+): string | undefined {
+  const value = params.get(name)?.trim();
+  return value ? value.slice(0, 200) : undefined;
+}
+
+function getAtribucion(): AtribucionConsulta {
+  const params = new URLSearchParams(window.location.search);
+  let urlOrigen: string | undefined;
+
+  if (document.referrer) {
+    try {
+      const referrer = new URL(document.referrer);
+      if (referrer.protocol === "http:" || referrer.protocol === "https:") {
+        urlOrigen = referrer.toString().slice(0, 2048);
+      }
+    } catch {
+      urlOrigen = undefined;
+    }
+  }
+
+  return {
+    urlOrigen,
+    paginaEntrada: window.location.pathname.slice(0, 512),
+    utmSource: readUtmParam(params, "utm_source"),
+    utmMedium: readUtmParam(params, "utm_medium"),
+    utmCampaign: readUtmParam(params, "utm_campaign"),
+    utmContent: readUtmParam(params, "utm_content"),
+    utmTerm: readUtmParam(params, "utm_term"),
+    canalContacto: "formulario",
+  };
+}
 
 function validate(values: FormValues): FieldErrors {
   const errors: FieldErrors = {};
@@ -89,20 +125,35 @@ function validate(values: FormValues): FieldErrors {
 const inputBase =
   "w-full rounded-xl border bg-white/[0.02] px-4 py-3 text-sm text-paper placeholder:text-white/25 transition-[border-color,background-color,box-shadow] duration-300 focus:bg-white/[0.04] focus:outline-none";
 
-export function ContactForm() {
-  const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
+type ContactFormProps = {
+  initialService?: string;
+};
+
+export function ContactForm({ initialService }: ContactFormProps) {
+  const [values, setValues] = useState<FormValues>({
+    ...INITIAL_VALUES,
+    servicio: initialService ?? "",
+  });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string | null>(null);
   const [reference, setReference] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState("");
   const startedAt = useRef<number>(0);
+  const idempotencyKey = useRef<string>("");
 
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
 
   const whatsapp = whatsappHref();
+
+  const ensureIdempotencyKey = () => {
+    if (!idempotencyKey.current) {
+      idempotencyKey.current = globalThis.crypto.randomUUID();
+    }
+    return idempotencyKey.current;
+  };
 
   const setField = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
     setValues((previous) => ({ ...previous, [key]: value }));
@@ -142,6 +193,8 @@ export function ContactForm() {
           ...values,
           website: honeypot,
           elapsedMs: startedAt.current > 0 ? Date.now() - startedAt.current : 0,
+          idempotencyKey: ensureIdempotencyKey(),
+          atribucion: getAtribucion(),
         }),
       });
 
@@ -165,6 +218,7 @@ export function ContactForm() {
 
       setReference(payload.id);
       setStatus("success");
+      idempotencyKey.current = "";
       setValues(INITIAL_VALUES);
       setErrors({});
     } catch {
@@ -179,6 +233,7 @@ export function ContactForm() {
     setStatus("idle");
     setMessage(null);
     setReference(null);
+    idempotencyKey.current = "";
     startedAt.current = Date.now();
   };
 
@@ -466,8 +521,7 @@ export function ContactForm() {
                 ) : null}
               </div>
 
-              <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
-                <label htmlFor="website">No completar</label>
+              <div hidden>
                 <input
                   id="website"
                   name="website"
@@ -479,7 +533,7 @@ export function ContactForm() {
                 />
               </div>
 
-              <div aria-live="polite" className="min-h-0">
+              <div aria-live="polite" aria-atomic="true" className="min-h-0">
                 {message ? (
                   <div
                     role="alert"
