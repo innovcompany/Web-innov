@@ -9,6 +9,7 @@ type SectionHeadingProps = {
   align?: "left" | "center";
   className?: string;
   titleClassName?: string;
+  as?: "h1" | "h2";
 };
 
 export function SectionHeading({
@@ -18,6 +19,7 @@ export function SectionHeading({
   align = "left",
   className,
   titleClassName,
+  as: Heading = "h2",
 }: SectionHeadingProps) {
   return (
     <div
@@ -32,14 +34,14 @@ export function SectionHeading({
         <span className="mono-label">{eyebrow}</span>
       </div>
 
-      <h2
+      <Heading
         className={cn(
-          "display-title w-full max-w-none text-[clamp(2.2rem,3vw,4rem)] lg:whitespace-nowrap",
+          "display-title w-full max-w-4xl text-[clamp(2rem,3.4vw,3.25rem)]",
           titleClassName,
         )}
       >
         {title}
-      </h2>
+      </Heading>
 
       {description ? (
         <p

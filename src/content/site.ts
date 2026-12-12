@@ -74,19 +74,22 @@ export const site = {
   url: rawUrl ?? "https://innov.company",
   locale: "es_AR",
   lang: "es",
-  tagline: "Tecnología aplicada a negocios",
+  tagline: "Software a medida, sin límites",
   description:
-    "Desarrollamos sitios web, sistemas de gestión, automatizaciones e integraciones tecnológicas para empresas que quieren crecer sobre bases digitales sólidas.",
+    "En INNOV desarrollamos software a medida para empresas. Nos adaptamos al contexto de cada cliente y trabajamos con cualquier lenguaje, plataforma o arquitectura que el problema requiera.",
   shortDescription:
-    "Desarrollo de software, sistemas a medida e integraciones para empresas.",
+    "Software a medida para empresas, con cualquier lenguaje y stack.",
   foundingLocation: "Argentina",
   keywords: [
+    "software a medida",
+    "desarrollo de software a medida",
     "desarrollo web",
     "sistemas de gestión a medida",
     "automatización de procesos",
     "integraciones tecnológicas",
     "consultoría tecnológica",
     "software para empresas",
+    "cualquier lenguaje de programación",
     "Argentina",
   ],
 } as const;
@@ -103,6 +106,11 @@ export const navigation: readonly NavItem[] = [
   { id: "servicios", label: "Servicios", href: "/servicios" },
   { id: "proyectos", label: "Proyectos", href: "/proyectos" },
   { id: "metodologia", label: "Metodología", href: "/metodologia" },
+  {
+    id: "talento",
+    label: "Trabajá con nosotros",
+    href: "/trabaja-con-nosotros",
+  },
   { id: "contacto", label: "Contacto", href: "/contacto" },
 ] as const;
 

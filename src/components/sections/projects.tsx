@@ -46,7 +46,7 @@ export function Projects() {
           {proyectos.map((proyecto, index) => (
             <Reveal key={proyecto.slug} delay={index * 90} className="h-full">
               <TiltCard className="h-full">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/50 transition-colors duration-500 hover:border-line-strong">
+                <article className="group tech-corners relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/50 transition-colors duration-500 hover:border-line-strong">
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -114,7 +114,7 @@ export function Projects() {
         </div>
 
         <Reveal delay={100}>
-          <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-line bg-white/[0.02] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="tech-corners relative mt-10 flex flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-white/[0.02] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="flex items-start gap-3">
               <ShieldCheck
                 className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow"

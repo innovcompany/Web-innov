@@ -6,7 +6,7 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
-  variant?: "up" | "fade" | "left";
+  variant?: "up" | "fade" | "left" | "right" | "scale" | "blur";
 };
 
 /**
@@ -14,7 +14,12 @@ type RevealProps = {
  * (una sola vez, sin listeners de scroll). La animación se define en CSS y
  * se anula con prefers-reduced-motion.
  */
-export function Reveal({ children, className, delay = 0, variant = "up" }: RevealProps) {
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  variant = "up",
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,13 +34,15 @@ export function Reveal({ children, className, delay = 0, variant = "up" }: Revea
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          // También se revela si el elemento quedó por encima del viewport
+          // (saltos por ancla o scroll muy rápido): nunca debe quedar oculto.
+          if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
             element.classList.add("is-visible");
             observer.disconnect();
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.12, rootMargin: "9999px 0px -8% 0px" },
     );
 
     observer.observe(element);
@@ -45,7 +52,7 @@ export function Reveal({ children, className, delay = 0, variant = "up" }: Revea
   return (
     <div
       ref={ref}
-      data-reveal={variant === "up" ? undefined : variant}
+      data-reveal={variant}
       className={className}
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
     >

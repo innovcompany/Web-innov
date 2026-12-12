@@ -3,6 +3,7 @@
 import { FileText, Send } from "lucide-react";
 import { FormEvent, useState } from "react";
 
+import { areasPostulacion } from "@/content/carreras";
 import { contact } from "@/content/site";
 
 type FormStatus = {
@@ -30,7 +31,7 @@ export function CareerForm() {
     const question = String(data.get("question") ?? "").trim();
     const cv = data.get("cv");
 
-    if (!name || !email || !area || !question) {
+    if (!name || !email || !area) {
       setStatus({
         type: "error",
         message: "Completá los campos obligatorios.",
@@ -63,7 +64,7 @@ export function CareerForm() {
       `Área de interés: ${area}`,
       `Currículum seleccionado: ${cv.name}`,
       "",
-      `Pregunta o comentario: ${question}`,
+      question ? `Pregunta o comentario: ${question}` : "",
       "",
       "Adjunto mi currículum en este chat.",
     ]
@@ -158,12 +159,11 @@ export function CareerForm() {
             <option value="" disabled>
               Elegí un área
             </option>
-            <option value="Desarrollo">Desarrollo</option>
-            <option value="Diseño">Diseño</option>
-            <option value="Producto">Producto</option>
-            <option value="Ventas y clientes">Ventas y clientes</option>
-            <option value="Administración">Administración</option>
-            <option value="Otra">Otra</option>
+            {areasPostulacion.map((area) => (
+              <option key={area.value} value={area.value}>
+                {area.label}
+              </option>
+            ))}
           </select>
         </label>
       </div>
@@ -189,10 +189,9 @@ export function CareerForm() {
       ) : null}
 
       <label className="mt-5 flex flex-col gap-2 text-sm text-paper">
-        Pregunta o comentario *
+        Pregunta o comentario
         <textarea
           name="question"
-          required
           rows={5}
           className="rounded-xl border border-line bg-black/40 px-4 py-3 text-sm leading-relaxed text-paper outline-none transition-colors placeholder:text-dim focus:border-brand-yellow"
           placeholder="Contanos qué buscás, qué preguntas tenés o qué tipo de proyecto te interesa."

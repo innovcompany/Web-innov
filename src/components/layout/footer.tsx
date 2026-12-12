@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
+import { Reveal } from "@/components/motion/reveal";
 import { Logo } from "@/components/ui/logo";
 import { servicios } from "@/content/servicios";
 import {
@@ -30,6 +31,7 @@ export function Footer({ logoUrl }: FooterProps) {
       />
 
       <div className="shell relative py-16 md:py-20">
+        <Reveal variant="fade">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="flex flex-col gap-6 md:col-span-5">
             <Logo src={logoUrl} />
@@ -69,14 +71,6 @@ export function Footer({ logoUrl }: FooterProps) {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/trabaja-con-nosotros"
-                  className="text-sm text-muted transition-colors hover:text-paper"
-                >
-                  Trabaja con nosotros
-                </Link>
-              </li>
             </ul>
           </nav>
 
@@ -135,6 +129,7 @@ export function Footer({ logoUrl }: FooterProps) {
             </ul>
           </div>
         </div>
+        </Reveal>
 
         <div className="mt-14 h-px w-full bg-gradient-to-r from-transparent via-line-strong to-transparent" />
 

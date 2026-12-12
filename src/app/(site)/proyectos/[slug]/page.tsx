@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, FlaskConical, ShieldCheck } from "lucide-react";
 
+import { Reveal } from "@/components/motion/reveal";
+import { ScrollDrift } from "@/components/motion/scroll-drift";
+import { TextReveal } from "@/components/motion/text-reveal";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ButtonLink } from "@/components/ui/button";
 import { ProjectVisual } from "@/components/visual/project-visual";
@@ -73,6 +76,12 @@ export default async function ProyectoPage({ params }: ProyectoPageProps) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-grid opacity-[0.14] [mask-image:radial-gradient(ellipse_at_50%_0%,black,transparent_65%)]"
         />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div className="scan-beam" />
+        </div>
 
         <div className="shell relative">
           <nav aria-label="Ruta de navegación">
@@ -95,70 +104,88 @@ export default async function ProyectoPage({ params }: ProyectoPageProps) {
             </ol>
           </nav>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-yellow/30 bg-brand-yellow/[0.08] px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] text-brand-yellow uppercase">
-              <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
-              {proyecto.estado}
-            </span>
-            <span className="font-mono text-[10px] tracking-[0.16em] text-dim uppercase">
-              {proyecto.kicker}
-            </span>
-          </div>
+          <Reveal variant="fade">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand-yellow/30 bg-brand-yellow/[0.08] px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] text-brand-yellow uppercase">
+                <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
+                {proyecto.estado}
+              </span>
+              <span className="font-mono text-[10px] tracking-[0.16em] text-dim uppercase">
+                {proyecto.kicker}
+              </span>
+            </div>
+          </Reveal>
 
-          <h1 className="mt-6 max-w-3xl text-[clamp(2.4rem,5.6vw,4.4rem)] leading-[1.02] font-semibold tracking-[-0.045em]">
-            {proyecto.title}
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-[1rem] leading-relaxed text-muted sm:text-lg">
-            {proyecto.summary}
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <ButtonLink href="/contacto">
-              Hablemos de tu proyecto
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
-            <ButtonLink href="/proyectos" variant="outline">
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Volver al laboratorio
-            </ButtonLink>
-          </div>
-
-          <div className="mt-12 overflow-hidden rounded-2xl border border-line">
-            <ProjectVisual
-              preview={proyecto.preview}
-              accent={proyecto.accent}
-              className="aspect-[16/10] w-full sm:aspect-[16/8]"
+          <ScrollDrift className="mt-6" from={14} to={-10}>
+            <TextReveal
+              as="h1"
+              text={proyecto.title}
+              className="max-w-3xl text-[clamp(2.4rem,5.6vw,4.4rem)] leading-[1.02] font-semibold tracking-[-0.045em]"
             />
-          </div>
+          </ScrollDrift>
+
+          <Reveal variant="up" delay={160}>
+            <p className="mt-5 max-w-2xl text-[1rem] leading-relaxed text-muted sm:text-lg">
+              {proyecto.summary}
+            </p>
+          </Reveal>
+
+          <Reveal variant="scale" delay={260}>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink href="/contacto">
+                Hablemos de tu proyecto
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </ButtonLink>
+              <ButtonLink href="/proyectos" variant="outline">
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                Volver al laboratorio
+              </ButtonLink>
+            </div>
+          </Reveal>
+
+          <Reveal variant="blur" delay={120}>
+            <div className="tech-corners relative mt-12 overflow-hidden rounded-2xl border border-line">
+              <ProjectVisual
+                preview={proyecto.preview}
+                accent={proyecto.accent}
+                className="aspect-[16/10] w-full sm:aspect-[16/8]"
+              />
+            </div>
+          </Reveal>
 
           <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-8">
-              <h2 className="mono-label">El enfoque</h2>
-              <div className="mt-5 space-y-4 text-[0.95rem] leading-relaxed text-muted">
-                {proyecto.description.map((paragraph) => (
-                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
-                ))}
-              </div>
+              <Reveal variant="fade">
+                <h2 className="mono-label">El enfoque</h2>
+              </Reveal>
+              <Reveal variant="up" delay={80}>
+                <div className="mt-5 space-y-4 text-[0.95rem] leading-relaxed text-muted">
+                  {proyecto.description.map((paragraph) => (
+                    <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                  ))}
+                </div>
+              </Reveal>
 
-              <h2 className="mono-label mt-12">Qué demuestra</h2>
+              <Reveal variant="fade" delay={120}>
+                <h2 className="mono-label mt-12">Qué demuestra</h2>
+              </Reveal>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {proyecto.demoScope.map((item, index) => (
-                  <li
-                    key={item}
-                    className="flex gap-3 rounded-xl border border-line bg-white/[0.02] p-4 text-[0.8275rem] leading-relaxed text-white/75"
-                  >
-                    <span className="font-mono text-[10px] text-brand-orange">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {item}
-                  </li>
+                  <Reveal key={item} delay={index * 60} className="h-full">
+                    <li className="tech-corners relative flex h-full gap-3 overflow-hidden rounded-xl border border-line bg-white/[0.02] p-4 text-[0.8275rem] leading-relaxed text-white/75">
+                      <span className="font-mono text-[10px] text-brand-orange">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      {item}
+                    </li>
+                  </Reveal>
                 ))}
               </ul>
             </div>
 
-            <aside className="lg:col-span-4">
-              <div className="rounded-2xl border border-line bg-surface/60 p-6">
+            <Reveal variant="right" delay={120} className="lg:col-span-4">
+              <aside>
+              <div className="tech-corners relative rounded-2xl border border-line bg-surface/60 p-6">
                 <h2 className="mono-label">Ficha</h2>
 
                 <dl className="mt-5 flex flex-col gap-4 text-sm">
@@ -219,11 +246,12 @@ export default async function ProyectoPage({ params }: ProyectoPageProps) {
                   />
                 </Link>
               </div>
-            </aside>
+              </aside>
+            </Reveal>
           </div>
 
           {otros.length > 0 ? (
-            <div className="mt-20 border-t border-line pt-10">
+            <Reveal className="mt-20 border-t border-line pt-10">
               <div className="flex items-end justify-between gap-4">
                 <h2 className="text-lg font-medium tracking-tight text-paper">
                   Otros proyectos del laboratorio
@@ -238,7 +266,7 @@ export default async function ProyectoPage({ params }: ProyectoPageProps) {
                   <Link
                     key={item.slug}
                     href={`/proyectos/${item.slug}`}
-                    className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-white/[0.02] px-5 py-4 transition-colors hover:border-line-strong hover:bg-white/[0.04]"
+                    className="group tech-corners relative flex items-center justify-between gap-4 overflow-hidden rounded-xl border border-line bg-white/[0.02] px-5 py-4 transition-colors hover:border-line-strong hover:bg-white/[0.04]"
                   >
                     <span>
                       <span className="block font-mono text-[9px] tracking-[0.16em] text-dim uppercase">
@@ -255,7 +283,7 @@ export default async function ProyectoPage({ params }: ProyectoPageProps) {
                   </Link>
                 ))}
               </div>
-            </div>
+            </Reveal>
           ) : null}
         </div>
       </article>

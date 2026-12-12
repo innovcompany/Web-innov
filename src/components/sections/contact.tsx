@@ -48,10 +48,17 @@ export function Contact({ initialService }: ContactProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-grid-fine opacity-[0.14] [mask-image:radial-gradient(ellipse_at_50%_20%,black,transparent_70%)]"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="scan-beam" />
+      </div>
 
       <div className="shell relative">
         <Reveal>
           <SectionHeading
+            as="h1"
             eyebrow="Contacto"
             title={
               <>
@@ -70,7 +77,7 @@ export function Contact({ initialService }: ContactProps) {
                 {email ? (
                   <a
                     href={email}
-                    className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-white/[0.02] px-4 py-3.5 transition-colors hover:border-line-strong hover:bg-white/[0.04]"
+                    className="group tech-corners relative flex items-center justify-between gap-4 overflow-hidden rounded-xl border border-line bg-white/[0.02] px-4 py-3.5 transition-colors hover:border-line-strong hover:bg-white/[0.04]"
                   >
                     <span className="flex items-center gap-3">
                       <Mail className="h-4 w-4 text-brand-yellow" aria-hidden="true" />
@@ -93,7 +100,7 @@ export function Contact({ initialService }: ContactProps) {
                     href={whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-white/[0.02] px-4 py-3.5 transition-colors hover:border-line-strong hover:bg-white/[0.04]"
+                    className="group tech-corners relative flex items-center justify-between gap-4 overflow-hidden rounded-xl border border-line bg-white/[0.02] px-4 py-3.5 transition-colors hover:border-line-strong hover:bg-white/[0.04]"
                   >
                     <span className="flex items-center gap-3">
                       <MessageCircle className="h-4 w-4 text-brand-yellow" aria-hidden="true" />
@@ -114,7 +121,7 @@ export function Contact({ initialService }: ContactProps) {
                 {phone ? (
                   <a
                     href={phone}
-                    className="group flex items-center justify-between gap-4 rounded-xl border border-line bg-white/[0.02] px-4 py-3.5 transition-colors hover:border-line-strong hover:bg-white/[0.04]"
+                    className="group tech-corners relative flex items-center justify-between gap-4 overflow-hidden rounded-xl border border-line bg-white/[0.02] px-4 py-3.5 transition-colors hover:border-line-strong hover:bg-white/[0.04]"
                   >
                     <span className="flex items-center gap-3">
                       <Phone

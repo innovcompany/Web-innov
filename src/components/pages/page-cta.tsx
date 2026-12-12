@@ -1,5 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 
+import { Reveal } from "@/components/motion/reveal";
+import { ScrollDrift } from "@/components/motion/scroll-drift";
+import { TextReveal } from "@/components/motion/text-reveal";
 import { ButtonLink } from "@/components/ui/button";
 
 type PageCtaProps = {
@@ -19,22 +22,42 @@ export function PageCta({
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/2 h-[28rem] w-[66rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,139,53,0.14),transparent_65%)] blur-3xl"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="scan-beam" />
+      </div>
       <div className="shell relative">
-        <div className="rounded-3xl border border-line bg-white/[0.025] p-7 sm:p-10 lg:p-14">
-          <p className="mono-label">{eyebrow}</p>
-          <h2 className="display-title mt-5 w-full max-w-none text-[clamp(2.2rem,3vw,4rem)] lg:whitespace-nowrap">
-            {title}
-          </h2>
-          <div className="mt-5 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
-            <p className="max-w-xl text-sm leading-relaxed text-muted sm:text-base">
-              {description}
-            </p>
-            <ButtonLink href="/contacto" className="shrink-0">
-              Iniciar conversación
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </ButtonLink>
+        <Reveal variant="up">
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-white/[0.025] p-7 sm:p-10 lg:p-14">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-brand-orange/[0.08] blur-3xl"
+            />
+            <p className="mono-label">{eyebrow}</p>
+            <ScrollDrift className="mt-5" from={12} to={-10}>
+              <TextReveal
+                as="h2"
+                text={title}
+                className="display-title w-full max-w-4xl text-[clamp(2rem,3.4vw,3.4rem)]"
+              />
+            </ScrollDrift>
+            <div className="mt-5 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+              <Reveal variant="fade" delay={180}>
+                <p className="max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+                  {description}
+                </p>
+              </Reveal>
+              <Reveal variant="scale" delay={260} className="shrink-0">
+                <ButtonLink href="/contacto">
+                  Iniciar conversación
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </ButtonLink>
+              </Reveal>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

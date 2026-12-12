@@ -3,6 +3,7 @@ import { BrandWatermark } from "@/components/layout/brand-watermark";
 import { Header } from "@/components/layout/header";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
+import { PointerSpotlight } from "@/components/motion/pointer-spotlight";
 import { getLogoUrl } from "@/lib/brand";
 
 export default function SiteLayout({
@@ -19,6 +20,7 @@ export default function SiteLayout({
         Saltar al contenido
       </a>
 
+      <PointerSpotlight />
       <div
         aria-hidden="true"
         className="grain pointer-events-none fixed inset-0 z-[5] opacity-[0.04] mix-blend-soft-light"

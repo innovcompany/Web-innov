@@ -1,5 +1,8 @@
 import { ArrowRight } from "lucide-react";
 
+import { Reveal } from "@/components/motion/reveal";
+import { ScrollDrift } from "@/components/motion/scroll-drift";
+import { TextReveal } from "@/components/motion/text-reveal";
 import { ButtonLink } from "@/components/ui/button";
 
 type PageHeroProps = {
@@ -27,19 +30,40 @@ export function PageHero({
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 h-[28rem] w-[66rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,139,53,0.13),transparent_64%)] blur-3xl"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <div className="scan-beam" />
+      </div>
+
       <div className="shell relative">
-        <p className="mono-label">{eyebrow}</p>
-        <h1 className="display-title mt-6 w-full max-w-none text-[clamp(2.7rem,5vw,5.6rem)] lg:whitespace-nowrap">
-          {title}
-        </h1>
+        <Reveal variant="fade">
+          <p className="mono-label">{eyebrow}</p>
+        </Reveal>
+        <ScrollDrift className="mt-6" from={16} to={-12}>
+          <TextReveal
+            as="h1"
+            text={title}
+            className="display-title w-full max-w-5xl text-balance text-[clamp(2.3rem,4.2vw,3.6rem)]"
+          />
+        </ScrollDrift>
         <div className="mt-8 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
-          <p className="max-w-2xl text-[1rem] leading-relaxed text-muted sm:text-lg">
-            {description}
-          </p>
-          <ButtonLink href={ctaHref} className="shrink-0">
-            {cta}
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </ButtonLink>
+          <ScrollDrift distance={8} className="max-w-2xl">
+            <Reveal variant="fade" delay={220}>
+              <p className="text-[1rem] leading-relaxed text-muted sm:text-lg">
+                {description}
+              </p>
+            </Reveal>
+          </ScrollDrift>
+          <ScrollDrift distance={6} className="shrink-0">
+            <Reveal variant="scale" delay={320}>
+              <ButtonLink href={ctaHref}>
+                {cta}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </ButtonLink>
+            </Reveal>
+          </ScrollDrift>
         </div>
       </div>
     </section>

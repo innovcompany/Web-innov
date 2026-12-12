@@ -17,8 +17,10 @@ type HeaderProps = {
 export function Header({ logoUrl }: HeaderProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
   const [menu, setMenu] = useState({ path: pathname, open: false });
   const frameRef = useRef(0);
+  const lastScrollRef = useRef(0);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -40,11 +42,28 @@ export function Header({ logoUrl }: HeaderProps) {
   );
 
   useEffect(() => {
+    lastScrollRef.current = window.scrollY;
+
     const onScroll = () => {
       if (frameRef.current) return;
       frameRef.current = requestAnimationFrame(() => {
         frameRef.current = 0;
-        setScrolled(window.scrollY > 16);
+
+        const y = window.scrollY;
+        const previous = lastScrollRef.current;
+        const delta = y - previous;
+
+        setScrolled(y > 16);
+
+        // La barra de opciones se esconde al bajar y reaparece al subir.
+        // El logo y el botón móvil quedan siempre fijos.
+        if (y < 96) {
+          setNavHidden(false);
+        } else if (Math.abs(delta) > 6) {
+          setNavHidden(delta > 0);
+        }
+
+        lastScrollRef.current = y;
       });
     };
 
@@ -54,6 +73,7 @@ export function Header({ logoUrl }: HeaderProps) {
     return () => {
       window.removeEventListener("scroll", onScroll);
       if (frameRef.current) cancelAnimationFrame(frameRef.current);
+      frameRef.current = 0;
     };
   }, []);
 
@@ -112,29 +132,26 @@ export function Header({ logoUrl }: HeaderProps) {
 
   return (
     <>
-      <div className="pointer-events-none fixed inset-x-0 top-0 z-[51]">
-        <div className="shell flex h-[4.5rem] items-center">
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-[60]">
+        <div className="shell flex h-[4.5rem] items-center justify-between gap-4">
           <Logo
             src={logoUrl}
             priority
             className="pointer-events-auto relative z-10"
           />
-        </div>
-      </div>
 
-      <header
-        id="inicio"
-        className={cn(
-          "fixed inset-x-0 top-0 z-50 isolate transform-gpu will-change-transform transition-[background-color,border-color,backdrop-filter] duration-500",
-          scrolled || open
-            ? "border-b border-line bg-black/70 backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent",
-        )}
-      >
-        <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
-          <span aria-hidden="true" className="h-16 w-36 shrink-0" />
-
-          <nav aria-label="Navegación principal" className="hidden items-center gap-1 lg:flex">
+          <motion.nav
+            aria-label="Navegación principal"
+            initial={false}
+            animate={navHidden ? { y: -88, opacity: 0 } : { y: 0, opacity: 1 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className={cn(
+              "pointer-events-auto hidden items-center gap-0.5 rounded-full border px-1.5 py-1.5 backdrop-blur-xl transition-colors duration-500 lg:flex",
+              scrolled
+                ? "border-line-strong bg-black/80 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.9)]"
+                : "border-line bg-black/45",
+            )}
+          >
             {navigation.map((item) => {
               const active =
                 item.href === "/"
@@ -147,32 +164,32 @@ export function Header({ logoUrl }: HeaderProps) {
                   href={item.href}
                   aria-current={active ? "true" : undefined}
                   className={cn(
-                    "group relative rounded-full px-3.5 py-2 text-[0.8125rem] transition-colors duration-300",
-                    active ? "text-paper" : "text-muted hover:text-paper",
+                    "group relative rounded-full px-3 py-2 text-[0.78rem] transition-colors duration-300 xl:text-[0.8125rem]",
+                    active
+                      ? "bg-white/[0.07] text-paper"
+                      : "text-muted hover:bg-white/[0.04] hover:text-paper",
                   )}
                 >
                   {item.label}
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "absolute inset-x-3.5 -bottom-0.5 h-px origin-left bg-gradient-brand transition-transform duration-500 [transition-timing-function:var(--ease-brand)]",
+                      "absolute inset-x-3 -bottom-0.5 h-px origin-left bg-gradient-brand transition-transform duration-500 [transition-timing-function:var(--ease-brand)]",
                       active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
                     )}
                   />
                 </a>
               );
             })}
-          </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
             <ButtonLink
               href="/contacto"
-              className="px-5 py-2.5 text-[0.8125rem]"
+              className="ml-1.5 px-4 py-2 text-[0.78rem] xl:text-[0.8125rem]"
             >
               Hablemos
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
-          </div>
+          </motion.nav>
 
           <button
             ref={buttonRef}
@@ -181,7 +198,7 @@ export function Header({ logoUrl }: HeaderProps) {
             aria-expanded={open}
             aria-controls="menu-movil"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
-            className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-white/[0.03] text-paper transition-colors hover:bg-white/[0.08] lg:hidden"
+            className="pointer-events-auto relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-black/60 text-paper backdrop-blur-xl transition-colors hover:bg-white/[0.08] lg:hidden"
           >
             {open ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -190,7 +207,7 @@ export function Header({ logoUrl }: HeaderProps) {
             )}
           </button>
         </div>
-      </header>
+      </div>
 
       <AnimatePresence>
         {open ? (
@@ -205,7 +222,7 @@ export function Header({ logoUrl }: HeaderProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 bg-black/95 backdrop-blur-xl lg:hidden"
+            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl lg:hidden"
           >
             <div
               aria-hidden="true"
@@ -241,7 +258,7 @@ export function Header({ logoUrl }: HeaderProps) {
                         >
                           <span
                             className={cn(
-                              "font-display text-[clamp(1.75rem,7vw,2.6rem)] font-medium tracking-[-0.04em] transition-colors group-hover:text-brand-yellow",
+                              "font-display text-[clamp(1.55rem,6.5vw,2.25rem)] font-medium tracking-[-0.04em] transition-colors group-hover:text-brand-yellow",
                               active ? "text-brand-yellow" : "text-paper",
                             )}
                           >

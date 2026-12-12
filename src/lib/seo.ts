@@ -1,7 +1,7 @@
 import { servicios, type Servicio } from "@/content/servicios";
 import { contact, site, socialLinks } from "@/content/site";
 
-export const SITEMAP_LAST_MODIFIED = "2026-12-11T00:00:00Z";
+export const SITEMAP_LAST_MODIFIED = "2026-12-12T00:00:00Z";
 
 export function absoluteUrl(pathname = "/"): string {
   const clean = pathname.startsWith("/") ? pathname : `/${pathname}`;

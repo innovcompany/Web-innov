@@ -78,7 +78,7 @@ export function Process() {
 
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="hidden lg:col-span-4 lg:block">
-            <div className="sticky top-28">
+            <Reveal variant="left" className="sticky top-28">
               <p className="mono-label">Etapa actual</p>
 
               <div className="mt-5 flex items-end gap-3">
@@ -151,7 +151,7 @@ export function Process() {
                   })}
                 </ul>
               </nav>
-            </div>
+            </Reveal>
           </div>
 
           <div className="lg:col-span-8">
@@ -177,39 +177,41 @@ export function Process() {
                     </span>
                   </span>
 
-                  <article
-                    id={`paso-${paso.index}`}
-                    data-index={index}
-                    className={cn(
-                      "scroll-mt-32 rounded-xl border p-5 transition-colors duration-500 sm:p-6",
-                      index === active
-                        ? "border-line-strong bg-white/[0.03]"
-                        : "border-line bg-transparent",
-                    )}
-                  >
-                    <h3 className="font-display text-xl font-medium tracking-[-0.025em] text-paper sm:text-2xl">
-                      {paso.title}
-                    </h3>
+                  <Reveal variant="up" delay={index * 60}>
+                    <article
+                      id={`paso-${paso.index}`}
+                      data-index={index}
+                      className={cn(
+                        "group tech-corners relative scroll-mt-32 overflow-hidden rounded-xl border p-5 transition-colors duration-500 sm:p-6",
+                        index === active
+                          ? "border-line-strong bg-white/[0.03]"
+                          : "border-line bg-transparent",
+                      )}
+                    >
+                      <h3 className="font-display text-xl font-medium tracking-[-0.025em] text-paper sm:text-2xl">
+                        {paso.title}
+                      </h3>
 
-                    <p className="mt-2 text-sm font-medium text-brand-yellow/90">
-                      {paso.summary}
-                    </p>
+                      <p className="mt-2 text-sm font-medium text-brand-yellow/90">
+                        {paso.summary}
+                      </p>
 
-                    <p className="mt-3 text-[0.875rem] leading-relaxed text-muted">
-                      {paso.detail}
-                    </p>
+                      <p className="mt-3 text-[0.875rem] leading-relaxed text-muted">
+                        {paso.detail}
+                      </p>
 
-                    <ul className="mt-5 flex flex-wrap gap-2">
-                      {paso.items.map((item) => (
-                        <li
-                          key={item}
-                          className="rounded-full border border-line bg-black/30 px-3 py-1.5 font-mono text-[10px] tracking-[0.06em] text-white/60"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
+                      <ul className="mt-5 flex flex-wrap gap-2">
+                        {paso.items.map((item) => (
+                          <li
+                            key={item}
+                            className="rounded-full border border-line bg-black/30 px-3 py-1.5 font-mono text-[10px] tracking-[0.06em] text-white/60"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </Reveal>
                 </li>
               ))}
             </ol>
