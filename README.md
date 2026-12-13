@@ -9,7 +9,7 @@ React 19, TypeScript estricto y Tailwind CSS 4.
 - **Next.js 16** (App Router, Server Components por defecto)
 - **React 19** + **TypeScript** (`strict`, `noUncheckedIndexedAccess`)
 - **Tailwind CSS 4** con sistema visual propio en `src/app/globals.css`
-- **Motion** para animaciones, **Lucide** para iconografía
+- Animaciones CSS y componentes propios, **Lucide** para iconografía
 - **Zod** para validación del formulario de contacto
 - Persistencia local en JSON (adaptable a base de datos)
 
@@ -68,13 +68,15 @@ Todas se documentan en `.env.example`. Resumen:
 | `NEXT_PUBLIC_LINKEDIN_URL` etc. | Redes sociales del footer |
 | `ADMIN_PASSWORD` | Contraseña del panel (mín. 8 caracteres) |
 | `AUTH_SECRET` | Firma HMAC de la sesión (mín. 16, recomendado 32+) |
+| `RESEND_API_KEY` | Clave de Resend, sólo servidor |
+| `CONTACT_TO_EMAIL` | Dirección que recibe los avisos |
+| `CONTACT_FROM_EMAIL` | Remitente de un dominio verificado en Resend |
 | `CONSULTAS_DATA_DIR` | Directorio del JSON de consultas |
 | `CONSULTAS_HASH_SALT` | Sal para hashear IPs |
 | `CONSULTAS_STORE` | `json` por defecto o `postgres` |
 | `SUPABASE_URL` | URL del proyecto Supabase, privada |
 | `SUPABASE_SERVICE_ROLE_KEY` | Clave service_role, sólo servidor |
 | `SUPABASE_TIMEOUT_MS` | Timeout de solicitudes Supabase |
-| `RESEND_API_KEY` / `CONTACT_*` | Reservadas para email transaccional futuro |
 
 Si un dato comercial no está definido, el canal se oculta y no se inventa
 información. El panel queda **deshabilitado** si faltan `ADMIN_PASSWORD` o
@@ -84,7 +86,7 @@ Los canales públicos se validan antes de mostrarse:
 
 - `NEXT_PUBLIC_CONTACT_EMAIL` debe tener formato de email válido.
 - `NEXT_PUBLIC_WHATSAPP_NUMBER` debe contener entre 8 y 15 dígitos.
-- `NEXT_PUBLIC_SITE_URL` debe ser una URL `http`/`https` sin ruta, query ni hash.
+- `NEXT_PUBLIC_SITE_URL` debe ser una URL `http`/`https` sin ruta, query ni hash. Debe coincidir con el host público activo: por ahora, `https://innov-web.innov-company10.workers.dev`; actualizarlo cuando se conecte un dominio propio.
 - Las URLs de redes sociales deben usar `http`/`https`.
 
 Si un valor es inválido, el canal correspondiente queda oculto.
@@ -94,26 +96,28 @@ Si un valor es inválido, el canal correspondiente queda oculto.
 ```
 src/
 ├─ app/
-│  ├─ (site)/              # Sitio público (home, proyectos, legales)
-│  ├─ admin/               # Panel protegido (login, listado, detalle)
-│  ├─ api/contacto/        # POST del formulario
-│  ├─ layout.tsx           # Fuentes, metadata, JSON-LD
+│  ├─ (es)/                # Sitio en español en la raíz y panel administrativo
+│  ├─ (en)/en/             # Sitio en inglés bajo /en
+│  ├─ api/contacto/        # POST del formulario, compartido por ambos idiomas
 │  ├─ sitemap.ts / robots.ts
 │  ├─ opengraph-image.tsx / icon.svg
-│  └─ not-found.tsx / error.tsx
+│  └─ global-not-found.tsx
 ├─ components/
 │  ├─ admin/ forms/ layout/ motion/ sections/ seo/ ui/ visual/
 ├─ content/                # Textos y datos editables (site, servicios, …)
 └─ lib/                    # auth, consultas, rate-limit, seo, cn
 ```
 
-Todo el contenido comercial está centralizado en `src/content/`:
+El sitio está disponible en español (raíz) e inglés (`/en`), con URLs,
+metadatos y sitemap localizados. El contenido comercial está centralizado en
+`src/content/`:
 
 - `site.ts` — identidad, navegación, contacto, redes, legales
 - `servicios.ts` — los 7 servicios y opciones del formulario
-- `nosotros.ts` — misión, visión, filosofía, valores
+- `nosotros.ts` — presentación, misión, visión, filosofía, valores y soporte
 - `proceso.ts` — las 5 etapas de metodología
-- `proyectos.ts` — demostraciones del Laboratorio INNOV
+- `proyectos.ts` — productos propios y demos internas identificadas
+- `carreras.ts` — roles y proceso de postulación
 
 ## Formulario de contacto
 
@@ -123,13 +127,29 @@ Todo el contenido comercial está centralizado en `src/content/`:
 - Persistencia mediante adaptador configurable:
   `CONSULTAS_STORE=json` conserva el JSON local provisional;
   `CONSULTAS_STORE=postgres` utiliza Supabase PostgreSQL.
-- Confirmación real con número de referencia; **no se simula** un envío de
-  email. Las consultas se gestionan desde el panel.
+- Tras guardar la consulta, envía un aviso breve por Resend con enlace al
+  panel. Si el email falla, la consulta permanece guardada y el error queda
+  registrado en los logs; el email no incluye el mensaje completo ni adjuntos.
+- Las consultas se gestionan desde el panel.
 - El consentimiento se registra en el almacenamiento actual con aceptación,
   fecha/hora, versión de política y referencia `/privacidad`.
 - La atribución comercial (`urlOrigen`, página de entrada, UTM y canal) se
   valida en la API. El adaptador PostgreSQL la persiste; el JSON provisional
   no la persiste.
+
+## Avisos por email
+
+Las consultas y postulaciones reciben un aviso breve por Resend después de
+guardarse en Supabase. Incluye nombre, email, servicio/área y un enlace al
+panel, pero no el mensaje completo ni el CV. Si falla el proveedor, el envío
+queda guardado y el error se registra en los logs.
+
+Para activarlo en Cloudflare, configurar `CONTACT_TO_EMAIL` y
+`CONTACT_FROM_EMAIL` en **Workers & Pages → innov-web → Settings → Variables
+and Secrets**, y agregar `RESEND_API_KEY` como secreto. El remitente debe
+pertenecer a un dominio verificado en Resend. Para una prueba inicial, Resend
+permite usar `onboarding@resend.dev` únicamente enviando al email de la cuenta;
+para enviar a otros destinatarios hay que verificar un dominio propio.
 
 > **Importante:** el almacenamiento en archivo sirve para una instancia única
 > con disco persistente (VPS, contenedor con volumen). En plataformas
@@ -145,12 +165,21 @@ acceso según el entorno.
 
 La implementación PostgreSQL usa funciones RPC de Supabase y una clave
 `service_role` privada. No usa SDK en el navegador ni expone credenciales.
-La migración versionada está en
-`supabase/migrations/202612110001_init_consultas.sql`.
+Las migraciones versionadas están en `supabase/migrations/`.
 
-La migración fue aplicada al proyecto `boemwehdzermyicmjcuu`. Para activar
-el backend local, configurar `CONSULTAS_STORE=postgres` y la clave
-`service_role` privada. No se debe crear `.env.local` con valores inventados.
+La migración de postulaciones crea una tabla privada y un bucket privado para
+CVs PDF/DOCX de hasta 10 MB. Los archivos se eliminan junto con la postulación
+al cumplir 12 meses. El panel requiere autenticación para consultar, cambiar
+estados, eliminar registros y descargar CVs mediante enlaces firmados breves.
+La limpieza automática está programada diariamente a las 04:00 UTC.
+Después de guardar una postulación se envía un aviso por Resend con enlace al
+panel; nunca se adjunta el CV al correo. Si el envío del aviso falla, la
+postulación permanece guardada y el error queda registrado en los logs.
+
+Las migraciones están aplicadas al proyecto `boemwehdzermyicmjcuu`. No se
+crearon postulaciones ni CVs de prueba en producción. Para activar el backend
+local, configurar `CONSULTAS_STORE=postgres` y la clave `service_role`
+privada. No se debe crear `.env.local` con valores inventados.
 
 Consulta `docs/postgresql-supabase.md` para variables, migración, RLS,
 prueba local y preparación de producción.
@@ -161,10 +190,10 @@ prueba local y preparación de producción.
 2. Reiniciar el servidor.
 3. Ingresar en `/admin/login`.
 
-Incluye listado con búsqueda y filtro por estado (Nueva, En proceso,
-Finalizada), contadores, detalle, cambio de estado, eliminación con
-confirmación y cierre de sesión. La sesión es una cookie HttpOnly firmada con
-HMAC, válida 8 horas. Los intentos de login están limitados por IP.
+Incluye gestión de consultas y postulaciones, descarga autenticada de CV,
+búsqueda, filtro por estado, cambio de estado, eliminación con confirmación y
+cierre de sesión. La sesión es una cookie HttpOnly firmada con HMAC, válida
+8 horas. Los intentos de login están limitados por Cloudflare y por instancia.
 
 ## SEO
 
@@ -175,7 +204,7 @@ HMAC, válida 8 horas. Los intentos de login están limitados por IP.
   contenido, no en la fecha de cada solicitud.
 - URLs canónicas, favicon e imagen OG generada.
 - Imágenes con `next/image` y texto alternativo.
-- `lang="es"`, mercado principal Argentina.
+- `lang="es"` / `lang="en"`, mercado principal Argentina.
 
 ## OneDrive
 
@@ -204,7 +233,7 @@ npm run start    # o gestionar con pm2/systemd
 
 - Mantener `.data/` (o `CONSULTAS_DATA_DIR`) en un volumen persistente.
 - Configurar HTTPS en el proxy (Nginx/Caddy) y las variables de entorno.
-- Definir `NEXT_PUBLIC_SITE_URL` con el dominio final.
+- Definir `NEXT_PUBLIC_SITE_URL` con el hostname público activo. Al conectar un dominio propio, actualizarlo antes del siguiente despliegue.
 
 ### Serverless (Vercel, etc.)
 

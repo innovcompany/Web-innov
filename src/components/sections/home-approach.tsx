@@ -14,7 +14,8 @@ import { TextReveal } from "@/components/motion/text-reveal";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TechMarquee } from "@/components/visual/tech-marquee";
-import { tecnologias } from "@/content/tecnologias";
+import { getTecnologias } from "@/content/tecnologias";
+import { localeHref, type Locale } from "@/lib/i18n";
 
 type Destino = {
   href: string;
@@ -53,9 +54,82 @@ const destinos: readonly Destino[] = [
     text: "No hace falta que tengas el alcance definido. Empezamos por entender el problema.",
     icon: MessageSquareText,
   },
-] as const;
+];
 
-export function HomeApproach() {
+const copy = {
+  es: {
+    eyebrow: "Cómo pensamos",
+    titleLead: "Tu problema no tiene que encajar en una ",
+    titleAccent: "categoría.",
+    description:
+      "No vendemos un servicio cerrado ni tenemos un stack único. Entendemos el contexto, elegimos las tecnologías y construimos la solución que mejor responda a tu negocio. Después la acompañamos con soporte continuo.",
+    note: "Si tu sistema quedó obsoleto, es difícil de mantener o depende de una tecnología que ya casi nadie usa, lo modernizamos, lo integramos con lo que ya tenés y automatizamos los procesos que hoy te quitan tiempo. Sin frenar la operación.",
+    explore: "Explorar",
+    techEyebrow: "Tecnología actual",
+    techTitle: [
+      { text: "Innovamos con tecnología actual." },
+      { text: "Y nos adaptamos a la tuya.", className: "text-gradient" },
+    ],
+    techDescription:
+      "Elegimos el stack en función del problema. Si tu operación ya funciona con otra tecnología, nos integramos y la hacemos evolucionar.",
+  },
+  en: {
+    eyebrow: "How we think",
+    titleLead: "Your problem doesn't have to fit into a ",
+    titleAccent: "category.",
+    description:
+      "We don't sell a closed service or have a single stack. We understand the context, choose the technologies and build the solution that best responds to your business. Then we support it with ongoing support.",
+    note: "If your system has become obsolete, is hard to maintain or depends on a technology almost no one uses anymore, we modernize it, integrate it with what you already have and automate the processes that eat your time today. Without stopping operations.",
+    explore: "Explore",
+    techEyebrow: "Current technology",
+    techTitle: [
+      { text: "We innovate with current technology." },
+      { text: "And we adapt to yours.", className: "text-gradient" },
+    ],
+    techDescription:
+      "We choose the stack based on the problem. If your operation already runs on another technology, we integrate with it and help it evolve.",
+  },
+} as const;
+
+const destinosEn: readonly Destino[] = [
+  {
+    href: "/empresa",
+    kicker: "Company",
+    title: "Who we are and how we think.",
+    text: "An engineering team that understands the business first and chooses the technology after.",
+    icon: Compass,
+  },
+  {
+    href: "/servicios",
+    kicker: "Capabilities",
+    title: "What we can build for you.",
+    text: "Products, systems and integrations that adapt to your operation, not the other way around.",
+    icon: Layers,
+  },
+  {
+    href: "/metodologia",
+    kicker: "Methodology",
+    title: "From idea to evolution.",
+    text: "A clear process, with visible deliveries and documented decisions at every stage.",
+    icon: Workflow,
+  },
+  {
+    href: "/contacto",
+    kicker: "Let's talk",
+    title: "Tell us what you need to solve.",
+    text: "You don't need to have the scope defined. We start by understanding the problem.",
+    icon: MessageSquareText,
+  },
+];
+
+type HomeApproachProps = {
+  locale?: Locale;
+};
+
+export function HomeApproach({ locale = "es" }: HomeApproachProps) {
+  const t = copy[locale];
+  const items = locale === "en" ? destinosEn : destinos;
+
   return (
     <section className="relative overflow-hidden border-t border-line py-20 sm:py-28">
       <div
@@ -72,14 +146,14 @@ export function HomeApproach() {
           <div className="lg:col-span-5">
             <Reveal>
               <SectionHeading
-                eyebrow="Cómo pensamos"
+                eyebrow={t.eyebrow}
                 title={
                   <>
-                    Tu problema no tiene que encajar en una{" "}
-                    <span className="text-gradient">categoría.</span>
+                    {t.titleLead}
+                    <span className="text-gradient">{t.titleAccent}</span>
                   </>
                 }
-                description="No vendemos un servicio cerrado ni tenemos un stack único. Entendemos el contexto, elegimos las herramientas y construimos la solución que mejor responda a tu negocio."
+                description={t.description}
               />
             </Reveal>
 
@@ -89,18 +163,14 @@ export function HomeApproach() {
                   aria-hidden="true"
                   className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-yellow"
                 />
-                <p className="text-sm leading-relaxed text-muted">
-                  Si tu sistema actual está en Java, .NET, PHP, Python o algo que
-                  ya nadie recuerda: lo entendemos, lo integramos y lo hacemos
-                  evolucionar.
-                </p>
+                <p className="text-sm leading-relaxed text-muted">{t.note}</p>
               </div>
             </Reveal>
           </div>
 
           <div className="lg:col-span-7">
             <div className="grid gap-4 sm:grid-cols-2">
-              {destinos.map((destino, index) => {
+              {items.map((destino, index) => {
                 const Icon = destino.icon;
                 const destacado = index === 3;
 
@@ -108,7 +178,7 @@ export function HomeApproach() {
                   <Reveal key={destino.href} delay={index * 80} className="h-full">
                     <TiltCard className="h-full">
                       <Link
-                        href={destino.href}
+                        href={localeHref(locale, destino.href)}
                         className={`group tech-corners relative flex h-full flex-col overflow-hidden rounded-2xl border p-5 transition-colors duration-500 hover:border-line-strong sm:p-6 ${
                           destacado
                             ? "border-brand-yellow/20 bg-brand-yellow/[0.04]"
@@ -146,7 +216,7 @@ export function HomeApproach() {
                         </p>
 
                         <span className="mt-auto inline-flex items-center gap-2 pt-5 text-xs font-medium text-brand-yellow">
-                          Explorar
+                          {t.explore}
                           <ArrowUpRight
                             className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                             aria-hidden="true"
@@ -166,28 +236,21 @@ export function HomeApproach() {
             <ScrollDrift distance={10}>
               <div className="flex flex-col gap-5 border-y border-line py-8 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                  <p className="mono-label">Sin stack fijo</p>
+                  <p className="mono-label">{t.techEyebrow}</p>
                   <TextReveal
                     as="p"
-                    text={[
-                      { text: "Si se puede programar," },
-                      {
-                        text: "podemos construirlo.",
-                        className: "text-gradient",
-                      },
-                    ]}
+                    text={t.techTitle}
                     className="display-title mt-4 max-w-2xl text-[clamp(2rem,3.6vw,3.25rem)]"
                   />
                 </div>
                 <p className="max-w-sm text-sm leading-relaxed text-muted">
-                  El lenguaje, la plataforma y la arquitectura se definen en
-                  función del problema. No al revés.
+                  {t.techDescription}
                 </p>
               </div>
             </ScrollDrift>
           </Reveal>
 
-          <TechMarquee items={tecnologias} className="mt-2" />
+          <TechMarquee items={getTecnologias(locale)} className="mt-2" />
         </div>
       </div>
     </section>

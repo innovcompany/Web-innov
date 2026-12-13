@@ -5,8 +5,52 @@ import { TextReveal } from "@/components/motion/text-reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { HeroCanvas } from "@/components/visual/hero-canvas";
 import { lenguajes } from "@/content/tecnologias";
+import { localeHref, type Locale } from "@/lib/i18n";
 
-export function Hero() {
+const copy = {
+  es: {
+    badge: "Software a medida",
+    meta: "Tecnología actual · Stack a medida",
+    title: [
+      { text: "Software a medida," },
+      { text: "sin límites.", className: "text-gradient" },
+    ],
+    description:
+      "Trabajamos con tecnologías actuales y el stack que tu negocio realmente necesita. Si ya tenés un sistema, lo integramos y lo modernizamos sin frenar tu operación.",
+    primaryCta: "Hablemos de tu proyecto",
+    secondaryCta: "Ver capacidades",
+    thinkAria: "Conocer cómo pensamos",
+    think: "Conocé cómo pensamos",
+    location: "Argentina · Proyectos remotos",
+    stack: "Stack a medida",
+    support: "Soporte continuo",
+  },
+  en: {
+    badge: "Custom software",
+    meta: "Current technology · Tailored stack",
+    title: [
+      { text: "Custom software," },
+      { text: "without limits.", className: "text-gradient" },
+    ],
+    description:
+      "We work with current technologies and the stack your business actually needs. If you already have a system, we integrate and modernize it without stopping your operation.",
+    primaryCta: "Let's talk about your project",
+    secondaryCta: "See capabilities",
+    thinkAria: "Learn how we think",
+    think: "See how we think",
+    location: "Argentina · Remote projects",
+    stack: "Tailored stack",
+    support: "Ongoing support",
+  },
+} as const;
+
+type HeroProps = {
+  locale?: Locale;
+};
+
+export function Hero({ locale = "es" }: HeroProps) {
+  const t = copy[locale];
+
   return (
     <section
       id="inicio"
@@ -19,11 +63,11 @@ export function Hero() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,139,53,0.16),transparent_62%)] blur-2xl"
+        className="pointer-events-none absolute -top-32 left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,139,53,0.16),transparent_62%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-40 h-[26rem] w-[26rem] animate-drift rounded-full bg-[radial-gradient(circle,rgba(201,35,40,0.14),transparent_65%)] blur-2xl"
+        className="pointer-events-none absolute top-1/3 -right-40 h-[26rem] w-[26rem] animate-drift rounded-full bg-[radial-gradient(circle,rgba(201,35,40,0.14),transparent_65%)]"
       />
       <div
         aria-hidden="true"
@@ -49,11 +93,11 @@ export function Hero() {
                 className="h-1.5 w-1.5 rounded-full bg-gradient-brand"
               />
               <span className="font-mono text-[10px] tracking-[0.22em] text-muted uppercase">
-                Software a medida
+                {t.badge}
               </span>
             </span>
             <span className="font-mono text-[10px] tracking-[0.18em] text-dim uppercase">
-              Cualquier lenguaje · Cualquier industria
+              {t.meta}
             </span>
           </div>
 
@@ -61,10 +105,8 @@ export function Hero() {
             <TextReveal
               as="h1"
               id="hero-title"
-              text={[
-                { text: "Software a medida," },
-                { text: "sin límites.", className: "text-gradient" },
-              ]}
+              priority
+              text={t.title}
               className="display-title text-[clamp(1.55rem,6.6vw,2.4rem)] lg:whitespace-nowrap lg:text-[clamp(2.6rem,4.3vw,3.3rem)]"
             />
           </ScrollDrift>
@@ -72,8 +114,7 @@ export function Hero() {
           <div className="mt-8 grid gap-9 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <ScrollDrift distance={9}>
               <p className="max-w-2xl text-[1.02rem] leading-relaxed text-muted sm:text-lg">
-                No importa el lenguaje, la plataforma ni la industria: entendemos
-                tu negocio y construimos la solución exacta que necesitás.
+                {t.description}
               </p>
 
               <div className="mt-7 flex flex-wrap gap-2">
@@ -90,15 +131,18 @@ export function Hero() {
 
             <ScrollDrift distance={7} className="lg:pb-1">
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                <ButtonLink href="/contacto">
-                  Hablemos de tu proyecto
+                <ButtonLink href={localeHref(locale, "/contacto")}>
+                  {t.primaryCta}
                   <ArrowUpRight
                     className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     aria-hidden="true"
                   />
                 </ButtonLink>
-                <ButtonLink href="/servicios" variant="outline">
-                  Ver capacidades
+                <ButtonLink
+                  href={localeHref(locale, "/servicios")}
+                  variant="outline"
+                >
+                  {t.secondaryCta}
                   <ArrowRight
                     className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                     aria-hidden="true"
@@ -113,8 +157,8 @@ export function Hero() {
       <div className="shell relative mt-10">
         <div className="flex flex-col gap-5 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
           <a
-            href="/empresa"
-            aria-label="Conocer cómo pensamos"
+            href={localeHref(locale, "/empresa")}
+            aria-label={t.thinkAria}
             className="group inline-flex items-center gap-3"
           >
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-colors group-hover:border-line-strong group-hover:text-paper">
@@ -124,7 +168,7 @@ export function Hero() {
               />
             </span>
             <span className="font-mono text-[10px] tracking-[0.2em] text-dim uppercase transition-colors group-hover:text-muted">
-              Conocé cómo pensamos
+              {t.think}
             </span>
           </a>
 
@@ -134,10 +178,10 @@ export function Hero() {
                 aria-hidden="true"
                 className="h-1 w-1 animate-pulse-soft rounded-full bg-brand-yellow"
               />
-              Argentina · Proyectos remotos
+              {t.location}
             </span>
-            <span>Stack agnóstico</span>
-            <span>Software a medida</span>
+            <span>{t.stack}</span>
+            <span>{t.support}</span>
           </div>
         </div>
       </div>

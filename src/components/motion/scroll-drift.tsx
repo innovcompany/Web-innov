@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef, type ReactNode } from "react";
+import { useScrollDrift } from "@/components/motion/use-scroll-drift";
+import type { ReactNode } from "react";
 
 type ScrollDriftProps = {
   children: ReactNode;
@@ -25,25 +25,15 @@ export function ScrollDrift({
   from,
   to,
 }: ScrollDriftProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reducedMotion = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 95%", "end 10%"],
+  const ref = useScrollDrift<HTMLDivElement>({
+    from: from ?? distance,
+    to: to ?? -distance,
+    axis,
   });
-  const value = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [from ?? distance, to ?? -distance],
-  );
 
   return (
-    <motion.div
-      ref={ref}
-      className={className}
-      style={axis === "x" ? { x: reducedMotion ? 0 : value } : { y: reducedMotion ? 0 : value }}
-    >
+    <div ref={ref} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }

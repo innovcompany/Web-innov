@@ -13,7 +13,12 @@ import Link from "next/link";
 
 import { Reveal } from "@/components/motion/reveal";
 import { TiltCard } from "@/components/motion/tilt-card";
-import { servicios, type ServicioIconKey } from "@/content/servicios";
+import {
+  getServicios,
+  servicioHref,
+  type ServicioIconKey,
+} from "@/content/servicios";
+import { localeHref, type Locale } from "@/lib/i18n";
 
 const icons: Record<ServicioIconKey, LucideIcon> = {
   code: Code2,
@@ -25,7 +30,39 @@ const icons: Record<ServicioIconKey, LucideIcon> = {
   compass: Compass,
 };
 
-export function ServicesOverview() {
+const copy = {
+  es: {
+    eyebrow: "Capacidades",
+    title: "Siete formas de empezar.",
+    titleDim: " Una sola lógica: resolver el problema.",
+    badge: "Tecnología a medida",
+    detail: "Conocer el servicio",
+    serviceOf: (index: number, total: number) =>
+      `Servicio ${index} de ${total}`,
+    note: "¿Tu necesidad no aparece en esta lista? También trabajamos en proyectos que combinan varias de estas capacidades o que requieren un abordaje distinto.",
+    cta: "Contanos el caso",
+  },
+  en: {
+    eyebrow: "Capabilities",
+    title: "Seven ways to start.",
+    titleDim: " One single logic: solve the problem.",
+    badge: "Tailored technology",
+    detail: "View service",
+    serviceOf: (index: number, total: number) =>
+      `Service ${index} of ${total}`,
+    note: "Your need isn't on this list? We also work on projects that combine several of these capabilities or require a different approach.",
+    cta: "Tell us about it",
+  },
+} as const;
+
+type ServicesOverviewProps = {
+  locale?: Locale;
+};
+
+export function ServicesOverview({ locale = "es" }: ServicesOverviewProps) {
+  const t = copy[locale];
+  const servicios = getServicios(locale);
+
   return (
     <section className="relative overflow-hidden py-20 sm:py-28">
       <div
@@ -41,10 +78,10 @@ export function ServicesOverview() {
         <Reveal variant="fade">
           <div className="flex flex-col justify-between gap-5 border-b border-line pb-8 sm:flex-row sm:items-end">
             <div>
-              <p className="mono-label">Capacidades</p>
+              <p className="mono-label">{t.eyebrow}</p>
               <p className="mt-4 max-w-2xl font-display text-2xl font-medium tracking-[-0.03em] text-paper sm:text-3xl">
-                Siete formas de empezar.{" "}
-                <span className="text-dim">Una sola lógica: resolver el problema.</span>
+                {t.title}
+                <span className="text-dim">{t.titleDim}</span>
               </p>
             </div>
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] text-dim uppercase">
@@ -52,7 +89,7 @@ export function ServicesOverview() {
                 aria-hidden="true"
                 className="h-1 w-1 animate-pulse-soft rounded-full bg-brand-yellow"
               />
-              Stack agnóstico
+              {t.badge}
             </span>
           </div>
         </Reveal>
@@ -105,17 +142,17 @@ export function ServicesOverview() {
                       ))}
                     </ul>
                     <Link
-                      href={`/servicios/${servicio.id}`}
+                      href={servicioHref(locale, servicio)}
                       className="relative mt-6 inline-flex items-center gap-2 self-start text-sm font-medium text-brand-yellow"
                     >
-                      Conocer el servicio
+                      {t.detail}
                       <ArrowUpRight
                         className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </Link>
                     <span className="sr-only">
-                      Servicio {index + 1} de {servicios.length}
+                      {t.serviceOf(index + 1, servicios.length)}
                     </span>
                   </article>
                 </TiltCard>
@@ -127,15 +164,13 @@ export function ServicesOverview() {
         <Reveal delay={120}>
           <div className="tech-corners mt-6 flex flex-col gap-4 rounded-2xl border border-line bg-white/[0.025] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <p className="max-w-2xl text-sm leading-relaxed text-muted">
-              ¿Tu necesidad no aparece en esta lista? También trabajamos en
-              proyectos que combinan varias de estas capacidades o que requieren
-              un abordaje distinto.
+              {t.note}
             </p>
             <Link
-              href="/contacto"
+              href={localeHref(locale, "/contacto")}
               className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-brand-yellow"
             >
-              Contanos el caso
+              {t.cta}
               <ArrowUpRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"

@@ -1,20 +1,94 @@
 import { cn } from "@/lib/cn";
 import type { ProyectoPreview } from "@/content/proyectos";
+import type { Locale } from "@/lib/i18n";
 
 type ProjectVisualProps = {
   preview: ProyectoPreview;
   accent: readonly [string, string];
   className?: string;
+  locale?: Locale;
+};
+
+type Labels = {
+  demo: string;
+  dashboardLabel: string;
+  open: string;
+  inProgress: string;
+  closed: string;
+  activity: string;
+  pipelineLabel: string;
+  request: string;
+  validation: string;
+  assignment: string;
+  notification: string;
+  waiting: string;
+  portalLabel: string;
+  name: string;
+  email: string;
+  message: string;
+  send: string;
+  received: string;
+  done: string;
+  adminAccess: string;
+};
+
+const labels: Record<Locale, Labels> = {
+  es: {
+    demo: "demo",
+    dashboardLabel: "panel · operaciones",
+    open: "abiertos",
+    inProgress: "en curso",
+    closed: "cerrados",
+    activity: "actividad",
+    pipelineLabel: "pipeline · automatización",
+    request: "solicitud",
+    validation: "validación",
+    assignment: "asignación",
+    notification: "notificación",
+    waiting: "en espera",
+    portalLabel: "portal · consultas",
+    name: "nombre",
+    email: "email",
+    message: "mensaje",
+    send: "enviar consulta",
+    received: "recibida",
+    done: "finalizada",
+    adminAccess: "acceso admin",
+  },
+  en: {
+    demo: "demo",
+    dashboardLabel: "operations · panel",
+    open: "open",
+    inProgress: "in progress",
+    closed: "closed",
+    activity: "activity",
+    pipelineLabel: "pipeline · automation",
+    request: "request",
+    validation: "validation",
+    assignment: "assignment",
+    notification: "notification",
+    waiting: "waiting",
+    portalLabel: "portal · inquiries",
+    name: "name",
+    email: "email",
+    message: "message",
+    send: "send inquiry",
+    received: "received",
+    done: "completed",
+    adminAccess: "admin access",
+  },
 };
 
 function Shell({
   children,
   label,
   accent,
+  t,
 }: {
   children: React.ReactNode;
   label: string;
   accent: readonly [string, string];
+  t: Labels;
 }) {
   return (
     <div
@@ -34,7 +108,7 @@ function Shell({
         <span className="font-mono text-[8px] tracking-[0.16em] text-white/35 uppercase">
           {label}
         </span>
-        <span className="font-mono text-[8px] text-white/25">demo</span>
+        <span className="font-mono text-[8px] text-white/25">{t.demo}</span>
       </div>
       <div className="absolute inset-x-0 top-[30px] bottom-0">{children}</div>
       <div
@@ -45,17 +119,23 @@ function Shell({
   );
 }
 
-function DashboardVisual({ accent }: { accent: readonly [string, string] }) {
+function DashboardVisual({
+  accent,
+  t,
+}: {
+  accent: readonly [string, string];
+  t: Labels;
+}) {
   const bars = [42, 68, 34, 82, 56, 74, 48, 88, 62, 78, 51, 92];
 
   return (
-    <Shell label="panel · operaciones" accent={accent}>
+    <Shell label={t.dashboardLabel} accent={accent} t={t}>
       <div className="flex h-full flex-col gap-2.5 p-3">
         <div className="grid grid-cols-3 gap-2">
           {[
-            { label: "abiertos", value: "24" },
-            { label: "en curso", value: "08" },
-            { label: "cerrados", value: "132" },
+            { label: t.open, value: "24" },
+            { label: t.inProgress, value: "08" },
+            { label: t.closed, value: "132" },
           ].map((stat) => (
             <div
               key={stat.label}
@@ -75,7 +155,7 @@ function DashboardVisual({ accent }: { accent: readonly [string, string] }) {
           <div className="flex-1 rounded-md border border-white/[0.07] bg-black/25 p-2">
             <div className="flex items-center justify-between">
               <span className="font-mono text-[7px] tracking-[0.12em] text-white/35 uppercase">
-                actividad
+                {t.activity}
               </span>
               <span className="h-1 w-8 rounded-full bg-white/10" />
             </div>
@@ -96,10 +176,10 @@ function DashboardVisual({ accent }: { accent: readonly [string, string] }) {
 
           <div className="hidden w-[38%] flex-col gap-1.5 sm:flex">
             {[
-              ["INN-4821", "en curso"],
-              ["INN-4820", "abierto"],
-              ["INN-4819", "cerrado"],
-              ["INN-4818", "abierto"],
+              ["INN-4821", t.inProgress],
+              ["INN-4820", t.open],
+              ["INN-4819", t.closed],
+              ["INN-4818", t.open],
             ].map(([id, state], index) => (
               <div
                 key={id}
@@ -120,11 +200,17 @@ function DashboardVisual({ accent }: { accent: readonly [string, string] }) {
   );
 }
 
-function PipelineVisual({ accent }: { accent: readonly [string, string] }) {
-  const steps = ["solicitud", "validación", "asignación", "notificación"];
+function PipelineVisual({
+  accent,
+  t,
+}: {
+  accent: readonly [string, string];
+  t: Labels;
+}) {
+  const steps = [t.request, t.validation, t.assignment, t.notification];
 
   return (
-    <Shell label="pipeline · automatización" accent={accent}>
+    <Shell label={t.pipelineLabel} accent={accent} t={t}>
       <div className="flex h-full flex-col justify-center gap-3 px-4">
         {steps.map((step, index) => (
           <div key={step} className="relative flex items-center gap-3">
@@ -155,7 +241,7 @@ function PipelineVisual({ accent }: { accent: readonly [string, string] }) {
                 className="font-mono text-[7px]"
                 style={{ color: index <= 2 ? accent[0] : "rgba(255,255,255,0.25)" }}
               >
-                {index <= 2 ? "ok" : "en espera"}
+                {index <= 2 ? "ok" : t.waiting}
               </span>
             </div>
           </div>
@@ -165,12 +251,18 @@ function PipelineVisual({ accent }: { accent: readonly [string, string] }) {
   );
 }
 
-function PortalVisual({ accent }: { accent: readonly [string, string] }) {
+function PortalVisual({
+  accent,
+  t,
+}: {
+  accent: readonly [string, string];
+  t: Labels;
+}) {
   return (
-    <Shell label="portal · consultas" accent={accent}>
+    <Shell label={t.portalLabel} accent={accent} t={t}>
       <div className="grid h-full grid-cols-5 gap-2 p-3">
         <div className="col-span-3 flex flex-col gap-1.5">
-          {["nombre", "email"].map((field) => (
+          {[t.name, t.email].map((field) => (
             <div
               key={field}
               className="rounded-md border border-white/[0.08] bg-white/[0.02] px-2 py-1.5"
@@ -184,7 +276,7 @@ function PortalVisual({ accent }: { accent: readonly [string, string] }) {
 
           <div className="flex-1 rounded-md border border-white/[0.08] bg-white/[0.02] px-2 py-1.5">
             <p className="font-mono text-[6px] tracking-[0.14em] text-white/30 uppercase">
-              mensaje
+              {t.message}
             </p>
             <div className="mt-1.5 space-y-1">
               <div className="h-1 w-full rounded-full bg-white/10" />
@@ -197,7 +289,7 @@ function PortalVisual({ accent }: { accent: readonly [string, string] }) {
             className="rounded-md px-2 py-1.5 text-center font-mono text-[7px] font-semibold tracking-[0.1em] text-black uppercase"
             style={{ backgroundImage: `linear-gradient(110deg, ${accent[0]}, ${accent[1]})` }}
           >
-            enviar consulta
+            {t.send}
           </div>
         </div>
 
@@ -210,12 +302,12 @@ function PortalVisual({ accent }: { accent: readonly [string, string] }) {
               >
                 ✓
               </span>
-              <span className="font-mono text-[6px] text-white/50">recibida</span>
+              <span className="font-mono text-[6px] text-white/50">{t.received}</span>
             </div>
             <p className="mt-1 font-mono text-[6px] text-white/30">INN-2401</p>
           </div>
 
-          {["en proceso", "finalizada"].map((state, index) => (
+          {[t.inProgress, t.done].map((state, index) => (
             <div
               key={state}
               className="rounded-md border border-white/[0.06] px-2 py-1.5"
@@ -234,7 +326,7 @@ function PortalVisual({ accent }: { accent: readonly [string, string] }) {
                 className="h-1 w-1 rounded-full"
                 style={{ background: accent[1] }}
               />
-              <span className="font-mono text-[6px] text-white/35">acceso admin</span>
+              <span className="font-mono text-[6px] text-white/35">{t.adminAccess}</span>
             </div>
           </div>
         </div>
@@ -243,12 +335,19 @@ function PortalVisual({ accent }: { accent: readonly [string, string] }) {
   );
 }
 
-export function ProjectVisual({ preview, accent, className }: ProjectVisualProps) {
+export function ProjectVisual({
+  preview,
+  accent,
+  className,
+  locale = "es",
+}: ProjectVisualProps) {
+  const t = labels[locale];
+
   return (
     <div className={cn("relative overflow-hidden", className)}>
-      {preview === "dashboard" ? <DashboardVisual accent={accent} /> : null}
-      {preview === "pipeline" ? <PipelineVisual accent={accent} /> : null}
-      {preview === "portal" ? <PortalVisual accent={accent} /> : null}
+      {preview === "dashboard" ? <DashboardVisual accent={accent} t={t} /> : null}
+      {preview === "pipeline" ? <PipelineVisual accent={accent} t={t} /> : null}
+      {preview === "portal" ? <PortalVisual accent={accent} t={t} /> : null}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_60%,rgba(0,0,0,0.55))]"

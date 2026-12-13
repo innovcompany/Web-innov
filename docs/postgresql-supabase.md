@@ -40,9 +40,9 @@ clave devuelve la consulta existente sin insertar registros duplicados.
 
 ## Esquema
 
-La migración versionada está en:
+Las migraciones versionadas están en:
 
-`supabase/migrations/202612110001_init_consultas.sql`
+`supabase/migrations/`
 
 Incluye:
 
@@ -58,6 +58,27 @@ Incluye:
 
 La tabla `consultas` usa `whatsapp` como columna PostgreSQL. El contrato
 actual conserva `telefono` para compatibilidad con el formulario.
+
+## Postulaciones y CVs
+
+La migración `202612130001_postulaciones_cv_privado.sql` crea:
+
+- tabla `postulaciones`, sin acceso directo para `anon` ni `authenticated`;
+- bucket privado `postulaciones-cv`, limitado a PDF/DOCX de hasta 10 MB;
+- funciones RPC disponibles sólo para `service_role`;
+- fecha de vencimiento a 12 meses y función para procesar registros vencidos;
+- configuración `search_path` explícita para las funciones del proyecto.
+
+El endpoint público valida campos, consentimiento, extensión, MIME, firma
+inicial y tamaño. Los CVs nunca se publican: sólo el panel autenticado puede
+solicitar una URL firmada de descarga con vigencia de 60 segundos. La
+eliminación automática corre diariamente a las 04:00 UTC desde el Worker.
+No se ejecutó análisis antimalware sobre los archivos.
+
+La tabla tiene RLS habilitado y no tiene políticas para usuarios finales:
+el acceso se realiza exclusivamente en el servidor con `service_role`.
+Supabase confirmó que `anon` y `authenticated` no pueden leer la tabla ni
+ejecutar sus funciones RPC. No se crearon postulaciones ni archivos de prueba.
 
 ## Variables privadas
 
@@ -91,9 +112,9 @@ Opciones:
 3. Confirmar tablas, índices, funciones y RLS.
 4. Aplicarla a producción sólo después de autorización.
 
-La migración actual ya fue aplicada al proyecto
-`boemwehdzermyicmjcuu` durante la configuración remota. La aplicación local
-no debe volver a aplicarla automáticamente.
+Las migraciones inicial y de postulaciones están aplicadas al proyecto
+`boemwehdzermyicmjcuu`. La aplicación local no debe volver a aplicarlas
+automáticamente.
 
 No ejecutar la migración contra producción sin revisión y autorización.
 
@@ -132,8 +153,11 @@ No modificar `.env.local` con credenciales inventadas.
 
 ## RLS
 
-RLS está habilitado en las tres tablas. No se crean políticas para `anon` ni
-`authenticated`. El backend server-only usa `service_role`, que bypasses RLS.
+RLS está habilitado en las tablas de consultas y postulaciones. No se crean
+políticas para `anon` ni `authenticated`. El backend server-only usa
+`service_role`, que bypasses RLS. Las advertencias de Supabase sobre tablas
+con RLS sin políticas son intencionales; los índices de postulaciones todavía
+no tienen uso porque no hay postulaciones de producción.
 
 Esto evita que el formulario público consulte las tablas directamente.
 
@@ -157,9 +181,10 @@ Antes de producción:
 
 ## Estado
 
-- Implementado: adaptador, migración, RLS, funciones RPC y prueba automatizada.
-- Aplicado: migración en el proyecto `boemwehdzermyicmjcuu`.
-- Probado: pendiente hasta configurar `SUPABASE_SERVICE_ROLE_KEY` y ejecutar
-  `npm run test:supabase`.
-- Pendiente de configuración: clave `service_role` privada.
-- Pendiente de autorización: prueba de inserción y eliminación en Supabase.
+- Implementado y aplicado: adaptador, migraciones, RLS, funciones RPC,
+  almacenamiento privado de CV y retención.
+- Verificado: bucket privado, límites de tamaño/MIME, cero postulaciones de
+  prueba y permisos restringidos a `service_role`.
+- Pendiente: probar el panel con una sesión administrativa real y observar la
+  ejecución del Cron en producción.
+- Las pruebas de CV locales no crean registros ni archivos en Supabase.

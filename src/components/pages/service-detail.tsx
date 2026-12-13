@@ -6,15 +6,67 @@ import { ScrollDrift } from "@/components/motion/scroll-drift";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { PageCta } from "@/components/pages/page-cta";
 import { ButtonLink } from "@/components/ui/button";
-import { serviceDetails } from "@/content/service-details";
-import { type Servicio } from "@/content/servicios";
+import { getServiceDetail } from "@/content/service-details";
+import { servicioHref, type Servicio } from "@/content/servicios";
+import { localeHref, type Locale } from "@/lib/i18n";
+
+const copy = {
+  es: {
+    breadcrumbAria: "Ruta de navegación",
+    home: "Inicio",
+    services: "Servicios",
+    service: (index: string) => `Servicio ${index} / 07`,
+    consult: "Consultar por este servicio",
+    problemsLabel: "Problemas que resolvemos",
+    problemsTitle: "Cuando la operación necesita una respuesta concreta.",
+    benefits: "Beneficios",
+    includedLabel: "Soluciones incluidas",
+    includedTitle: "Alcance adaptable al contexto del proyecto.",
+    scopeLabel: "Alcance y entregables",
+    scopeTitle: "Qué puede formar parte del trabajo.",
+    scopeNote:
+      "El alcance exacto se acuerda después del relevamiento. No se incluyen tiempos, garantías ni resultados que no hayan sido definidos.",
+    possibleScope: "Alcance posible",
+    possibleDeliverables: "Entregables posibles",
+    processLabel: "Proceso de trabajo",
+    faqTitle: "Preguntas frecuentes",
+    ctaTitle: "¿Este servicio se ajusta a lo que necesitás?",
+    ctaDesc:
+      "Contanos el contexto actual, la necesidad y las restricciones. Después del relevamiento podremos definir un alcance concreto.",
+  },
+  en: {
+    breadcrumbAria: "Breadcrumb",
+    home: "Home",
+    services: "Services",
+    service: (index: string) => `Service ${index} / 07`,
+    consult: "Ask about this service",
+    problemsLabel: "Problems we solve",
+    problemsTitle: "When the operation needs a concrete answer.",
+    benefits: "Benefits",
+    includedLabel: "Included solutions",
+    includedTitle: "Scope that adapts to the project context.",
+    scopeLabel: "Scope and deliverables",
+    scopeTitle: "What may be part of the work.",
+    scopeNote:
+      "The exact scope is agreed after the assessment. No timelines, guarantees or results are included unless they have been defined.",
+    possibleScope: "Possible scope",
+    possibleDeliverables: "Possible deliverables",
+    processLabel: "Work process",
+    faqTitle: "Frequently asked questions",
+    ctaTitle: "Does this service fit what you need?",
+    ctaDesc:
+      "Tell us the current context, the need and the constraints. After the assessment we can define a concrete scope.",
+  },
+} as const;
 
 type ServiceDetailProps = {
   service: Servicio;
+  locale?: Locale;
 };
 
-export function ServiceDetail({ service }: ServiceDetailProps) {
-  const detail = serviceDetails[service.id];
+export function ServiceDetail({ service, locale = "es" }: ServiceDetailProps) {
+  const t = copy[locale];
+  const detail = getServiceDetail(locale, service.id);
   if (!detail) return null;
 
   return (
@@ -31,17 +83,23 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
           <div className="scan-beam" />
         </div>
         <div className="shell relative">
-          <nav aria-label="Ruta de navegación">
+          <nav aria-label={t.breadcrumbAria}>
             <ol className="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.14em] text-dim uppercase">
               <li>
-                <Link href="/" className="transition-colors hover:text-paper">
-                  Inicio
+                <Link
+                  href={localeHref(locale, "/")}
+                  className="transition-colors hover:text-paper"
+                >
+                  {t.home}
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link href="/servicios" className="transition-colors hover:text-paper">
-                  Servicios
+                <Link
+                  href={localeHref(locale, "/servicios")}
+                  className="transition-colors hover:text-paper"
+                >
+                  {t.services}
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
@@ -52,12 +110,13 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
           </nav>
 
           <Reveal variant="fade">
-            <p className="mono-label mt-8">Servicio {service.index} / 07</p>
+            <p className="mono-label mt-8">{t.service(service.index)}</p>
           </Reveal>
 
           <ScrollDrift className="mt-6" from={14} to={-10}>
             <TextReveal
               as="h1"
+              priority
               text={service.title}
               className="max-w-4xl text-[clamp(2.7rem,7vw,5.5rem)] leading-[0.98] font-semibold tracking-[-0.052em]"
             />
@@ -75,9 +134,9 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
           </Reveal>
           <Reveal variant="scale" delay={340} className="mt-8">
             <ButtonLink
-              href={`/contacto?servicio=${encodeURIComponent(service.id)}`}
+              href={`${localeHref(locale, "/contacto")}?servicio=${encodeURIComponent(service.id)}`}
             >
-              Consultar por este servicio
+              {t.consult}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
           </Reveal>
@@ -87,10 +146,10 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
       <section className="py-20 sm:py-24">
         <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-7">
-            <p className="mono-label">Problemas que resolvemos</p>
+            <p className="mono-label">{t.problemsLabel}</p>
             <TextReveal
               as="h2"
-              text="Cuando la operación necesita una respuesta concreta."
+              text={t.problemsTitle}
               className="mt-5 text-3xl font-semibold tracking-[-0.035em]"
             />
             <ul className="mt-8 flex flex-col gap-4">
@@ -104,7 +163,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
           </Reveal>
           <Reveal variant="right" delay={140} className="lg:col-span-5">
             <div className="tech-corners relative overflow-hidden rounded-2xl border border-line bg-white/[0.025] p-6">
-              <p className="mono-label">Beneficios</p>
+              <p className="mono-label">{t.benefits}</p>
               <ul className="mt-5 flex flex-col gap-4">
                 {detail.benefits.map((benefit) => (
                   <li key={benefit} className="flex gap-3 text-sm leading-relaxed text-white/75">
@@ -121,11 +180,11 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
       <section className="border-y border-line bg-white/[0.015] py-20 sm:py-24">
         <div className="shell">
           <Reveal variant="fade">
-            <p className="mono-label">Soluciones incluidas</p>
+            <p className="mono-label">{t.includedLabel}</p>
           </Reveal>
           <TextReveal
             as="h2"
-            text="Alcance adaptable al contexto del proyecto."
+            text={t.includedTitle}
             className="mt-5 max-w-3xl text-3xl font-semibold tracking-[-0.035em] sm:text-4xl"
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -146,21 +205,18 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
       <section className="py-20 sm:py-24">
         <div className="shell grid gap-10 lg:grid-cols-12">
           <Reveal variant="left" className="lg:col-span-5">
-            <p className="mono-label">Alcance y entregables</p>
+            <p className="mono-label">{t.scopeLabel}</p>
             <TextReveal
               as="h2"
-              text="Qué puede formar parte del trabajo."
+              text={t.scopeTitle}
               className="mt-5 text-3xl font-semibold tracking-[-0.035em]"
             />
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              El alcance exacto se acuerda después del relevamiento. No se incluyen
-              tiempos, garantías ni resultados que no hayan sido definidos.
-            </p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">{t.scopeNote}</p>
           </Reveal>
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
             <Reveal variant="up" delay={80}>
               <div className="tech-corners relative h-full overflow-hidden rounded-xl border border-line p-5">
-                <h3 className="text-sm font-semibold">Alcance posible</h3>
+                <h3 className="text-sm font-semibold">{t.possibleScope}</h3>
                 <ul className="mt-4 flex flex-col gap-3">
                   {detail.scope.map((item) => (
                     <li key={item} className="text-xs leading-relaxed text-muted">{item}</li>
@@ -170,7 +226,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
             </Reveal>
             <Reveal variant="up" delay={160}>
               <div className="tech-corners relative h-full overflow-hidden rounded-xl border border-line p-5">
-                <h3 className="text-sm font-semibold">Entregables posibles</h3>
+                <h3 className="text-sm font-semibold">{t.possibleDeliverables}</h3>
                 <ul className="mt-4 flex flex-col gap-3">
                   {detail.deliverables.map((item) => (
                     <li key={item} className="text-xs leading-relaxed text-muted">{item}</li>
@@ -185,7 +241,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
       <section className="border-y border-line py-20 sm:py-24">
         <div className="shell">
           <Reveal variant="fade">
-            <p className="mono-label">Proceso de trabajo</p>
+            <p className="mono-label">{t.processLabel}</p>
           </Reveal>
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {detail.process.map((step, index) => (
@@ -220,7 +276,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
             <CircleHelp className="h-5 w-5 text-brand-yellow" aria-hidden="true" />
             <TextReveal
               as="h2"
-              text="Preguntas frecuentes"
+              text={t.faqTitle}
               className="mt-5 text-3xl font-semibold tracking-[-0.035em]"
             />
           </Reveal>
@@ -239,10 +295,7 @@ export function ServiceDetail({ service }: ServiceDetailProps) {
         </div>
       </section>
 
-      <PageCta
-        title="¿Este servicio se ajusta a lo que necesitás?"
-        description="Contanos el contexto actual, la necesidad y las restricciones. Después del relevamiento podremos definir un alcance concreto."
-      />
+      <PageCta title={t.ctaTitle} description={t.ctaDesc} locale={locale} />
     </>
   );
 }

@@ -1,7 +1,10 @@
-import { servicioOptions } from "@/content/servicios";
+import { getServicioOptions } from "@/content/servicios";
 
 export function servicioLabel(value: string): string {
-  return servicioOptions.find((option) => option.value === value)?.label ?? value;
+  return (
+    getServicioOptions().find((option) => option.value === value)?.label ??
+    value
+  );
 }
 
 const dateFormatter = new Intl.DateTimeFormat("es-AR", {

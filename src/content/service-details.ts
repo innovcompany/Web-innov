@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n";
+
 export type ServiceDetail = {
   hero: string;
   description: string;
@@ -298,59 +300,59 @@ export const serviceDetails: Readonly<Record<string, ServiceDetail>> = {
     ],
   },
   "mantenimiento-soporte": {
-    hero: "Continuidad operativa para soluciones que deben seguir funcionando.",
+    hero: "Un plan mensual para que tu sistema no se detenga.",
     description:
-      "Acompañamos soluciones existentes con mantenimiento preventivo y correctivo, actualizaciones, monitoreo cuando corresponde y asistencia ante incidencias.",
+      "El soporte técnico continuo es la forma de que la solución siga siendo confiable mientras el negocio cambia. Trabajamos con planes mensuales que combinan monitoreo, mantenimiento preventivo, atención de incidencias y horas para mejoras evolutivas.",
     problems: [
       "Actualizaciones pendientes generan riesgo técnico.",
       "No existe un proceso claro para resolver incidencias.",
       "El sistema depende del conocimiento de una sola persona.",
     ],
     benefits: [
-      "Menos interrupciones y mejor previsibilidad.",
-      "Historial claro de cambios e incidencias.",
-      "Un proceso definido para evolucionar la solución.",
+      "Menos interrupciones y mejor previsibilidad operativa.",
+      "Historial claro de cambios, incidencias y decisiones.",
+      "Un equipo técnico disponible sin tener que contratar uno interno.",
     ],
     included: [
       "Revisión del estado actual",
+      "Monitoreo y mantenimiento preventivo",
       "Actualizaciones y correcciones",
-      "Monitoreo cuando corresponda",
-      "Asistencia y documentación",
+      "Horas mensuales para mejoras",
     ],
     scope: [
-      "Mantenimiento preventivo",
-      "Corrección de incidencias",
+      "Soporte mensual con SLA",
+      "Mantenimiento preventivo y correctivo",
       "Actualizaciones de seguridad",
       "Mejoras evolutivas acordadas",
     ],
     deliverables: [
-      "Diagnóstico técnico",
-      "Registro de intervenciones",
+      "Diagnóstico técnico inicial",
+      "Registro mensual de intervenciones",
       "Plan de actualizaciones",
       "Recomendaciones de continuidad",
     ],
     process: [
       "Revisar estado, dependencias y riesgos.",
-      "Priorizar incidencias y actualizaciones.",
+      "Acordar alcance, canales y tiempos de respuesta.",
       "Intervenir con cambios controlados.",
-      "Documentar y planificar evolución.",
+      "Documentar, medir y planificar la evolución.",
     ],
-    technologies: ["CI/CD", "Monitoreo", "Backups", "Seguridad", "Logs"],
+    technologies: ["Monitoreo", "Backups", "CI/CD", "Seguridad", "Logs"],
     faqs: [
+      {
+        question: "¿El soporte es un pago mensual?",
+        answer:
+          "Sí. Trabajamos con un plan mensual que combina monitoreo, mantenimiento e horas de mejora. El alcance y los tiempos de respuesta se acuerdan antes de empezar.",
+      },
       {
         question: "¿Pueden mantener cualquier sistema?",
         answer:
-          "No siempre. Primero evaluamos tecnología, documentación, dependencias y acceso al entorno.",
+          "No siempre. Primero evaluamos tecnología, documentación, dependencias y acceso al entorno para definir si podemos hacernos cargo.",
       },
       {
         question: "¿Qué incluye el monitoreo?",
         answer:
-          "Depende del proyecto. Puede incluir disponibilidad, errores, recursos o alertas específicas.",
-      },
-      {
-        question: "¿Se acuerdan tiempos de respuesta?",
-        answer:
-          "Sí, cuando el alcance de soporte lo contempla. Los tiempos y canales se definen según el proyecto.",
+          "Depende del proyecto. Puede incluir disponibilidad, errores, recursos o alertas específicas, con un canal definido para cada tipo de incidente.",
       },
     ],
   },
@@ -412,3 +414,412 @@ export const serviceDetails: Readonly<Record<string, ServiceDetail>> = {
     ],
   },
 };
+
+export const serviceDetailsEn: Readonly<Record<string, ServiceDetail>> = {
+  "desarrollo-web": {
+    hero: "Professional, fast interfaces built to convert.",
+    description:
+      "We create corporate sites, landing pages and custom digital experiences. The solution is designed around the commercial message, content needs and conversion goals.",
+    problems: [
+      "An outdated web presence does not clearly explain what the company offers.",
+      "A template limits the site's identity, content and evolution.",
+      "Speed, accessibility or SEO issues undermine trust and reach.",
+    ],
+    benefits: [
+      "A clear, consistent experience on desktop, tablet and mobile.",
+      "Content organized so the value proposition is understood quickly.",
+      "A technical base ready for performance, SEO and future integrations.",
+    ],
+    included: [
+      "Information architecture and user journey",
+      "Responsive design and visual system",
+      "Frontend development and technical setup",
+      "Required integrations and quality testing",
+    ],
+    scope: [
+      "Institutional and corporate sites",
+      "Commercial pages and landing pages",
+      "Custom digital experiences",
+      "Multi-section content and forms",
+    ],
+    deliverables: [
+      "Responsive interface",
+      "Source code and documentation",
+      "Technical SEO setup",
+      "Launch checklist",
+    ],
+    process: [
+      "Define goals, audience and content.",
+      "Design structure, journeys and visual system.",
+      "Build, test and optimize.",
+      "Launch and document maintenance criteria.",
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Technical SEO"],
+    faqs: [
+      {
+        question: "Do you work with an existing template?",
+        answer:
+          "If the project already has a valid base, we can evaluate it. If it limits the experience or evolution, we propose a custom implementation.",
+      },
+      {
+        question: "Is content included?",
+        answer:
+          "The scope of copywriting and content production is defined per project. We can structure content and collaborate on its preparation.",
+      },
+      {
+        question: "How is the timeline defined?",
+        answer:
+          "It depends on scope, number of pages, available content and integrations. It is agreed after the discovery stage.",
+      },
+    ],
+  },
+  "sistemas-a-medida": {
+    hero: "A system that reflects how your company works.",
+    description:
+      "We design administrative platforms, control panels and multi-user systems tailored to specific processes. The priority is reducing scattered tasks and making the state of operations visible.",
+    problems: [
+      "Information spread across spreadsheets, messages and disconnected tools.",
+      "Processes that depend on memory or a single person.",
+      "Difficulty tracking owners, statuses and changes.",
+    ],
+    benefits: [
+      "Centralized information that is easier to consult.",
+      "Flows consistent with real roles and responsibilities.",
+      "A base that can grow with new operations and modules.",
+    ],
+    included: [
+      "Process and data discovery",
+      "User, role and permission model",
+      "Operational screens and dashboards",
+      "Testing, documentation and rollout",
+    ],
+    scope: [
+      "Administrative and customer management",
+      "Control dashboards",
+      "Internal processes and approvals",
+      "Multi-user tools",
+    ],
+    deliverables: [
+      "Functional system model",
+      "Interface and workflow",
+      "Defined access and permissions",
+      "Operations documentation",
+    ],
+    process: [
+      "Map processes, data and roles.",
+      "Prioritize modules and business rules.",
+      "Build iterations with validation.",
+      "Implement, train and support.",
+    ],
+    technologies: ["Next.js", "TypeScript", "APIs", "PostgreSQL", "Zod"],
+    faqs: [
+      {
+        question: "Can it replace a spreadsheet?",
+        answer:
+          "Yes. We first assess what data, rules and controls the process needs to decide whether a custom application offers advantages.",
+      },
+      {
+        question: "Can the system have different users?",
+        answer:
+          "Yes, if the scope requires it. Roles, permissions and access rules are defined per project.",
+      },
+      {
+        question: "What happens if the process changes?",
+        answer:
+          "The architecture is documented to make adjustments and evolution easier. The scope of each change is agreed before development.",
+      },
+    ],
+  },
+  automatizaciones: {
+    hero: "Automate repetitive tasks without turning them into a black box.",
+    description:
+      "We analyze manual processes and design automated flows with clear rules, tracking and error handling. Every automation is built on the real process, not on a generic recipe.",
+    problems: [
+      "Copying data between tools takes time and creates errors.",
+      "Recurring tasks depend on manual reminders.",
+      "There is no visibility into when an execution fails.",
+    ],
+    benefits: [
+      "Less manual intervention in repeatable tasks.",
+      "Clear records of every execution and its status.",
+      "More consistent processes that are easier to review.",
+    ],
+    included: [
+      "Task map and automation points",
+      "Business rules and validations",
+      "Integrations and notifications",
+      "Logging, alerts and documentation",
+    ],
+    scope: [
+      "Information processing",
+      "Approval flows",
+      "Automated notifications",
+      "Scheduled executions",
+    ],
+    deliverables: [
+      "Flow diagram",
+      "Implemented automation",
+      "Error handling and retries",
+      "Operations documentation",
+    ],
+    process: [
+      "Identify repetitive tasks and exceptions.",
+      "Design rules, inputs and outputs.",
+      "Implement and test normal and error cases.",
+      "Monitor and adjust based on real usage.",
+    ],
+    technologies: ["Node.js", "REST APIs", "Webhooks", "Cron", "Zod"],
+    faqs: [
+      {
+        question: "Can every task be automated?",
+        answer:
+          "No. We assess repetition, required judgement, risk and data availability before recommending an automation.",
+      },
+      {
+        question: "What happens if an integration fails?",
+        answer:
+          "The design includes logging, alerts and, where appropriate, retries. The response depends on the integrated service.",
+      },
+      {
+        question: "Can the flow be changed later?",
+        answer:
+          "Yes. Rules and steps are documented so they can evolve with the process.",
+      },
+    ],
+  },
+  integraciones: {
+    hero: "Connect tools and make information travel with judgement.",
+    description:
+      "We design integrations between existing platforms to avoid scattered data and disconnected processes. Contracts, responsibilities and error handling are defined before connecting systems.",
+    problems: [
+      "Teams enter the same information into several platforms.",
+      "Data does not arrive on time or becomes outdated.",
+      "An existing integration fails without clear alerts.",
+    ],
+    benefits: [
+      "Information synchronized according to explicit rules.",
+      "Less manual entry and duplication.",
+      "Greater visibility into errors and exchange statuses.",
+    ],
+    included: [
+      "Evaluation of APIs and tools",
+      "Contract and flow design",
+      "Connectors, webhooks and synchronization",
+      "Testing, observability and documentation",
+    ],
+    scope: [
+      "Connection between applications",
+      "Data synchronization",
+      "Exchange automation",
+      "Reconciliation and error handling",
+    ],
+    deliverables: [
+      "Integration map",
+      "Implemented connectors",
+      "Validation rules",
+      "Monitoring and documentation",
+    ],
+    process: [
+      "Analyze systems, data and limits of each platform.",
+      "Define contracts and error scenarios.",
+      "Implement and test with controlled data.",
+      "Launch, monitor and document.",
+    ],
+    technologies: ["REST", "GraphQL", "Webhooks", "OAuth", "JSON"],
+    faqs: [
+      {
+        question: "Do we need an official API?",
+        answer:
+          "Not always, but there must be a safe and stable way to exchange data. We evaluate alternatives and their limits.",
+      },
+      {
+        question: "Can a legacy tool be integrated?",
+        answer:
+          "It depends on its capabilities. We can analyze options such as APIs, exports, files or direct connections.",
+      },
+      {
+        question: "Does the integration work in real time?",
+        answer:
+          "It can be synchronous, event-driven or scheduled. The choice depends on the service and the required level of freshness.",
+      },
+    ],
+  },
+  "open-source": {
+    hero: "Open Source with evaluation, implementation and professional support.",
+    description:
+      "We evaluate Open Source solutions according to each project's context and implement them when they provide a real advantage. The work includes configuration, customization, deployment and maintenance.",
+    problems: [
+      "The company wants to control its data and reduce vendor dependency.",
+      "A promising Open Source tool exists, but there is no judgement on how to deploy it.",
+      "The solution needs customization and integration with the current environment.",
+    ],
+    benefits: [
+      "Greater control over data, configuration and evolution.",
+      "Decisions based on real requirements, not only on licensing.",
+      "A documented, maintainable implementation.",
+    ],
+    included: [
+      "Evaluation of alternatives",
+      "Configuration and customization",
+      "Integration with existing systems",
+      "Deployment and maintenance",
+    ],
+    scope: [
+      "Tool selection",
+      "Implementation and configuration",
+      "Extensions or modules",
+      "Infrastructure and support",
+    ],
+    deliverables: [
+      "Technical comparison",
+      "Configured environment",
+      "Documented customizations",
+      "Update plan",
+    ],
+    process: [
+      "Define needs and constraints.",
+      "Compare options and total costs.",
+      "Configure, integrate and test.",
+      "Deploy and agree on maintenance.",
+    ],
+    technologies: ["Linux", "Docker", "PostgreSQL", "Git", "CI/CD"],
+    faqs: [
+      {
+        question: "Does Open Source mean there is no cost?",
+        answer:
+          "No. There may be infrastructure, implementation, customization, support and maintenance costs.",
+      },
+      {
+        question: "Which solution would you recommend?",
+        answer:
+          "There is no universal option. The recommendation depends on the process, team, infrastructure and constraints.",
+      },
+      {
+        question: "Can you maintain an existing installation?",
+        answer:
+          "Yes, if we can review its state, dependencies and configuration. The scope is defined after an assessment.",
+      },
+    ],
+  },
+  "mantenimiento-soporte": {
+    hero: "A monthly plan so your system never stops.",
+    description:
+      "Ongoing technical support is how the solution stays reliable while the business changes. We work with monthly plans that combine monitoring, preventive maintenance, incident handling and hours for evolutionary improvements.",
+    problems: [
+      "Pending updates create technical risk.",
+      "There is no clear process for resolving incidents.",
+      "The system depends on one person's knowledge.",
+    ],
+    benefits: [
+      "Fewer interruptions and better operational predictability.",
+      "A clear history of changes, incidents and decisions.",
+      "A technical team available without hiring one in-house.",
+    ],
+    included: [
+      "Review of the current state",
+      "Monitoring and preventive maintenance",
+      "Updates and fixes",
+      "Monthly hours for improvements",
+    ],
+    scope: [
+      "Monthly support with SLA",
+      "Preventive and corrective maintenance",
+      "Security updates",
+      "Agreed evolutionary improvements",
+    ],
+    deliverables: [
+      "Initial technical diagnosis",
+      "Monthly intervention log",
+      "Update plan",
+      "Continuity recommendations",
+    ],
+    process: [
+      "Review state, dependencies and risks.",
+      "Agree on scope, channels and response times.",
+      "Intervene with controlled changes.",
+      "Document, measure and plan evolution.",
+    ],
+    technologies: ["Monitoring", "Backups", "CI/CD", "Security", "Logs"],
+    faqs: [
+      {
+        question: "Is support a monthly fee?",
+        answer:
+          "Yes. We work with a monthly plan that combines monitoring, maintenance and improvement hours. Scope and response times are agreed before starting.",
+      },
+      {
+        question: "Can you maintain any system?",
+        answer:
+          "Not always. We first assess technology, documentation, dependencies and access to the environment to define whether we can take it on.",
+      },
+      {
+        question: "What does monitoring include?",
+        answer:
+          "It depends on the project. It may include availability, errors, resources or specific alerts, with a defined channel for each type of incident.",
+      },
+    ],
+  },
+  "consultoria-tecnologica": {
+    hero: "Technical decisions aligned with real goals.",
+    description:
+      "We support analysis, planning and tool selection so technology investment has a clear direction. The result is a grounded roadmap, not a list of products.",
+    problems: [
+      "The company needs to go digital but does not know where to start.",
+      "Current technology does not work as it should.",
+      "Several areas propose solutions without a shared architecture.",
+    ],
+    benefits: [
+      "A shared view of the problem and priorities.",
+      "Technical and operational risks made visible.",
+      "Justified architecture and tooling decisions.",
+    ],
+    included: [
+      "Interviews and needs analysis",
+      "Technology evaluation",
+      "Planning and prioritization",
+      "Recommendations and support",
+    ],
+    scope: [
+      "Process diagnosis",
+      "Architecture and tool selection",
+      "Digitalization plan",
+      "Execution support",
+    ],
+    deliverables: [
+      "Diagnosis report",
+      "Prioritized recommendations",
+      "Roadmap",
+      "Decision criteria",
+    ],
+    process: [
+      "Understand context, goals and constraints.",
+      "Analyze existing processes and technology.",
+      "Compare alternatives and risks.",
+      "Define a concrete roadmap.",
+    ],
+    technologies: ["Architecture", "Audit", "Roadmap", "Security", "Data"],
+    faqs: [
+      {
+        question: "Does consulting include development?",
+        answer:
+          "It can include an execution stage if agreed. The initial scope is defined according to the need.",
+      },
+      {
+        question: "Do you recommend a specific tool?",
+        answer:
+          "Only when the option fits the context. Recommendations are based on requirements and constraints.",
+      },
+      {
+        question: "What information do you need?",
+        answer:
+          "Processes, goals, current tools, constraints and expectations. The depth depends on the scope.",
+      },
+    ],
+  },
+};
+
+export function getServiceDetail(
+  locale: Locale = "es",
+  id: string,
+): ServiceDetail | undefined {
+  return (locale === "en" ? serviceDetailsEn : serviceDetails)[id];
+}

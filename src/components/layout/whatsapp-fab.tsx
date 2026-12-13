@@ -1,9 +1,15 @@
 import { MessageCircle, Phone } from "lucide-react";
 
 import { whatsappHref } from "@/content/site";
+import { getUi } from "@/content/ui";
+import type { Locale } from "@/lib/i18n";
 
-export function WhatsAppFab() {
-  const href = whatsappHref();
+type WhatsAppFabProps = {
+  locale?: Locale;
+};
+
+export function WhatsAppFab({ locale = "es" }: WhatsAppFabProps) {
+  const href = whatsappHref(locale);
   if (!href) return null;
 
   return (
@@ -11,7 +17,7 @@ export function WhatsAppFab() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Escribinos por WhatsApp"
+      aria-label={getUi(locale).whatsapp}
       className="group fixed right-5 bottom-5 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full bg-gradient-brand text-ink shadow-[0_18px_45px_-14px_rgba(229,139,53,0.65)] transition-transform duration-300 [transition-timing-function:var(--ease-brand)] hover:-translate-y-0.5 hover:brightness-110 focus-visible:-translate-y-0.5 sm:right-7 sm:bottom-7"
     >
       <span
@@ -24,9 +30,6 @@ export function WhatsAppFab() {
         strokeWidth={2.2}
         aria-hidden="true"
       />
-      <span className="pointer-events-none absolute right-full mr-3 hidden rounded-full border border-line bg-black/85 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] whitespace-nowrap text-paper uppercase opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100 md:block">
-        WhatsApp
-      </span>
     </a>
   );
 }

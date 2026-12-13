@@ -7,23 +7,29 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "dev": "next dev --webpack",
     "build": "next build --webpack",
+    "dev": "next dev --webpack",
     "start": "next start",
     "lint": "eslint . --quiet",
     "typecheck": "tsc --noEmit",
     "check": "npm run -s lint && npm run -s typecheck",
+    "test:postulaciones": "node --experimental-strip-types --test scripts/test-postulaciones.mjs",
+    "test:notificaciones": "node --experimental-strip-types --test scripts/test-notificaciones.mjs",
     "test:supabase": "node scripts/test-supabase.mjs",
     "cache:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File \"./scripts/onedrive-cache.ps1\"",
     "cache:verify": "powershell -NoProfile -ExecutionPolicy Bypass -File \"./scripts/onedrive-cache.ps1\" -Verify",
     "deps:install": "powershell -NoProfile -ExecutionPolicy Bypass -File \"./scripts/deps.ps1\"",
     "predev": "npm run cache:setup",
-    "prebuild": "npm run cache:setup"
+    "prebuild": "node scripts/prepare-build.mjs",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
+    "@opennextjs/cloudflare": "^1.21.0",
     "clsx": "^2.1.1",
     "lucide-react": "^0.548.0",
-    "motion": "^12.23.26",
     "next": "^16.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -38,6 +44,10 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.2",
     "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.173.1"
+  },
+  "overrides": {
+    "terser": "5.51.4"
   }
 }

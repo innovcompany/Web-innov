@@ -4,18 +4,25 @@ import { Reveal } from "@/components/motion/reveal";
 import { ScrollDrift } from "@/components/motion/scroll-drift";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { ButtonLink } from "@/components/ui/button";
+import { localeHref, type Locale } from "@/lib/i18n";
 
 type PageCtaProps = {
   eyebrow?: string;
   title: string;
   description: string;
+  locale?: Locale;
 };
 
 export function PageCta({
-  eyebrow = "Contacto",
+  eyebrow,
   title,
   description,
+  locale = "es",
 }: PageCtaProps) {
+  const eyebrowLabel = eyebrow ?? (locale === "en" ? "Contact" : "Contacto");
+  const ctaLabel =
+    locale === "en" ? "Start a conversation" : "Iniciar conversación";
+
   return (
     <section className="relative overflow-hidden border-t border-line py-24 sm:py-28">
       <div
@@ -35,7 +42,7 @@ export function PageCta({
               aria-hidden="true"
               className="pointer-events-none absolute -top-24 -right-16 h-56 w-56 rounded-full bg-brand-orange/[0.08] blur-3xl"
             />
-            <p className="mono-label">{eyebrow}</p>
+            <p className="mono-label">{eyebrowLabel}</p>
             <ScrollDrift className="mt-5" from={12} to={-10}>
               <TextReveal
                 as="h2"
@@ -50,8 +57,8 @@ export function PageCta({
                 </p>
               </Reveal>
               <Reveal variant="scale" delay={260} className="shrink-0">
-                <ButtonLink href="/contacto">
-                  Iniciar conversación
+                <ButtonLink href={localeHref(locale, "/contacto")}>
+                  {ctaLabel}
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </ButtonLink>
               </Reveal>

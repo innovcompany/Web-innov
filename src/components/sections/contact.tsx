@@ -11,24 +11,69 @@ import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import {
   contact,
+  getContactLocation,
   mailtoHref,
   phoneHref,
   whatsappHref,
 } from "@/content/site";
+import type { Locale } from "@/lib/i18n";
 
-const pasos = [
-  "Recibimos tu consulta y le asignamos un número de referencia.",
-  "La revisamos y te respondemos al email que indicaste.",
-  "Si hay match, coordinamos una conversación para definir el alcance.",
-] as const;
+const copy = {
+  es: {
+    eyebrow: "Contacto",
+    titleLead: "Hablemos de tu ",
+    titleAccent: "proyecto.",
+    description:
+      "Contanos qué necesitás. Si el proyecto encaja con lo que hacemos, te proponemos un próximo paso concreto.",
+    whatsappValue: "Escribinos directo",
+    phoneLabel: "Teléfono",
+    baseLabel: "Base",
+    noChannels:
+      "Los canales directos no están configurados. Podés dejar tu consulta con el formulario.",
+    noWhatsapp:
+      "WhatsApp no está disponible. Podés escribirnos por email o dejar tu consulta con el formulario.",
+    noEmail:
+      "El email no está disponible. Podés escribirnos por WhatsApp o dejar tu consulta con el formulario.",
+    next: "Qué pasa después",
+    steps: [
+      "Recibimos tu consulta y le asignamos un número de referencia.",
+      "La revisamos y te respondemos al email que indicaste.",
+      "Si hay match, coordinamos una conversación para definir el alcance.",
+    ],
+  },
+  en: {
+    eyebrow: "Contact",
+    titleLead: "Let's talk about your ",
+    titleAccent: "project.",
+    description:
+      "Tell us what you need. If the project fits what we do, we propose a concrete next step.",
+    whatsappValue: "Message us directly",
+    phoneLabel: "Phone",
+    baseLabel: "Base",
+    noChannels:
+      "Direct channels are not configured. You can leave your inquiry using the form.",
+    noWhatsapp:
+      "WhatsApp is not available. You can email us or leave your inquiry using the form.",
+    noEmail:
+      "Email is not available. You can message us on WhatsApp or leave your inquiry using the form.",
+    next: "What happens next",
+    steps: [
+      "We receive your inquiry and assign it a reference number.",
+      "We review it and reply to the email you provided.",
+      "If there is a match, we set up a conversation to define scope.",
+    ],
+  },
+} as const;
 
 type ContactProps = {
   initialService?: string;
+  locale?: Locale;
 };
 
-export function Contact({ initialService }: ContactProps) {
-  const whatsapp = whatsappHref();
-  const email = mailtoHref("Consulta desde innov.company");
+export function Contact({ initialService, locale = "es" }: ContactProps) {
+  const t = copy[locale];
+  const whatsapp = whatsappHref(locale);
+  const email = mailtoHref("Consulta desde innov.company", locale);
   const phone = phoneHref();
   const hasEmail = Boolean(email);
   const hasWhatsapp = Boolean(whatsapp);
@@ -56,17 +101,17 @@ export function Contact({ initialService }: ContactProps) {
       </div>
 
       <div className="shell relative">
-        <Reveal>
+        <Reveal immediate>
           <SectionHeading
             as="h1"
-            eyebrow="Contacto"
+            eyebrow={t.eyebrow}
             title={
               <>
-                Hablemos de tu{" "}
-                <span className="text-gradient">proyecto.</span>
+                {t.titleLead}
+                <span className="text-gradient">{t.titleAccent}</span>
               </>
             }
-            description="Contanos qué necesitás. Si el proyecto encaja con lo que hacemos, te proponemos un próximo paso concreto."
+            description={t.description}
           />
         </Reveal>
 
@@ -108,7 +153,7 @@ export function Contact({ initialService }: ContactProps) {
                         <span className="font-mono text-[9px] tracking-[0.16em] text-dim uppercase">
                           WhatsApp
                         </span>
-                        <span className="text-sm text-paper">Escribinos directo</span>
+                        <span className="text-sm text-paper">{t.whatsappValue}</span>
                       </span>
                     </span>
                     <ArrowUpRight
@@ -130,7 +175,7 @@ export function Contact({ initialService }: ContactProps) {
                       />
                       <span className="flex flex-col">
                         <span className="font-mono text-[9px] tracking-[0.16em] text-dim uppercase">
-                          Teléfono
+                          {t.phoneLabel}
                         </span>
                         <span className="text-sm text-paper">
                           {contact.phone}
@@ -148,28 +193,27 @@ export function Contact({ initialService }: ContactProps) {
                   <MapPin className="h-4 w-4 text-brand-yellow" aria-hidden="true" />
                   <span className="flex flex-col">
                     <span className="font-mono text-[9px] tracking-[0.16em] text-dim uppercase">
-                      Base
+                      {t.baseLabel}
                     </span>
-                    <span className="text-sm text-paper">{contact.location}</span>
+                    <span className="text-sm text-paper">
+                      {getContactLocation(locale)}
+                    </span>
                   </span>
                 </div>
 
                 {!hasEmail && !hasWhatsapp && !hasPhone ? (
                   <p className="rounded-xl border border-dashed border-line px-4 py-3 text-xs leading-relaxed text-dim">
-                    Los canales directos no están configurados. Podés dejar tu
-                    consulta con el formulario.
+                    {t.noChannels}
                   </p>
                 ) : null}
                 {hasEmail && !hasWhatsapp && hasPhone ? (
                   <p className="rounded-xl border border-dashed border-line px-4 py-3 text-xs leading-relaxed text-dim">
-                    WhatsApp no está disponible. Podés escribirnos por email o
-                    dejar tu consulta con el formulario.
+                    {t.noWhatsapp}
                   </p>
                 ) : null}
                 {!hasEmail && hasWhatsapp && hasPhone ? (
                   <p className="rounded-xl border border-dashed border-line px-4 py-3 text-xs leading-relaxed text-dim">
-                    El email no está disponible. Podés escribirnos por WhatsApp
-                    o dejar tu consulta con el formulario.
+                    {t.noEmail}
                   </p>
                 ) : null}
               </div>
@@ -177,9 +221,9 @@ export function Contact({ initialService }: ContactProps) {
 
             <Reveal delay={200}>
               <div className="mt-10">
-                <p className="mono-label">Qué pasa después</p>
+                <p className="mono-label">{t.next}</p>
                 <ol className="mt-5 flex flex-col gap-4">
-                  {pasos.map((paso, index) => (
+                  {t.steps.map((paso, index) => (
                     <li key={paso} className="flex gap-3 text-[0.8275rem] leading-relaxed text-muted">
                       <span className="mt-0.5 font-mono text-[10px] text-brand-orange">
                         {String(index + 1).padStart(2, "0")}
@@ -195,8 +239,9 @@ export function Contact({ initialService }: ContactProps) {
           <div className="lg:col-span-7">
             <Reveal delay={80}>
               <ContactForm
-                key={initialService ?? "sin-servicio"}
+                key={`${locale}-${initialService ?? "sin-servicio"}`}
                 initialService={initialService}
+                locale={locale}
               />
             </Reveal>
           </div>

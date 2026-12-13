@@ -22,14 +22,14 @@ export type Consentimiento = {
 };
 
 export type AtribucionConsulta = {
-  urlOrigen?: string;
-  paginaEntrada?: string;
-  utmSource?: string;
-  utmMedium?: string;
-  utmCampaign?: string;
-  utmContent?: string;
-  utmTerm?: string;
-  canalContacto?: "formulario";
+  urlOrigen?: string | null;
+  paginaEntrada?: string | null;
+  utmSource?: string | null;
+  utmMedium?: string | null;
+  utmCampaign?: string | null;
+  utmContent?: string | null;
+  utmTerm?: string | null;
+  canalContacto?: "formulario" | null;
 };
 
 export type Consulta = {

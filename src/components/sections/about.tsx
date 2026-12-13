@@ -2,27 +2,44 @@ import { Compass, Sparkles, Target, Telescope } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { nosotros } from "@/content/nosotros";
+import { getNosotros } from "@/content/nosotros";
+import type { Locale } from "@/lib/i18n";
 
-const pilares = [
-  {
-    icon: Target,
-    title: "Misión",
-    text: nosotros.mision,
+const copy = {
+  es: {
+    titleLead: "Un equipo de ingeniería con mirada de ",
+    titleAccent: "negocio.",
+    pillars: ["Misión", "Visión", "Filosofía"],
+    values: "Valores",
+    valuesIntro: "Lo que sostiene cada decisión que tomamos.",
+    method: "Cómo trabajamos",
+    methodKicker: "Método, no improvisación",
   },
-  {
-    icon: Telescope,
-    title: "Visión",
-    text: nosotros.vision,
+  en: {
+    titleLead: "An engineering team with a business ",
+    titleAccent: "perspective.",
+    pillars: ["Mission", "Vision", "Philosophy"],
+    values: "Values",
+    valuesIntro: "What underpins every decision we make.",
+    method: "How we work",
+    methodKicker: "Method, not improvisation",
   },
-  {
-    icon: Compass,
-    title: "Filosofía",
-    text: nosotros.filosofia,
-  },
-] as const;
+} as const;
 
-export function About() {
+type AboutProps = {
+  locale?: Locale;
+};
+
+export function About({ locale = "es" }: AboutProps) {
+  const t = copy[locale];
+  const nosotros = getNosotros(locale);
+
+  const pilares = [
+    { icon: Target, title: t.pillars[0], text: nosotros.mision },
+    { icon: Telescope, title: t.pillars[1], text: nosotros.vision },
+    { icon: Compass, title: t.pillars[2], text: nosotros.filosofia },
+  ] as const;
+
   return (
     <section id="nosotros" className="relative overflow-hidden py-24 sm:py-32">
       <div
@@ -36,8 +53,8 @@ export function About() {
             eyebrow={nosotros.eyebrow}
             title={
               <>
-                Un equipo de desarrollo con mirada de{" "}
-                <span className="text-gradient">negocio.</span>
+                {t.titleLead}
+                <span className="text-gradient">{t.titleAccent}</span>
               </>
             }
             description={nosotros.intro}
@@ -101,9 +118,9 @@ export function About() {
         <div className="mt-20 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <Reveal>
-              <h3 className="mono-label">Valores</h3>
+              <h3 className="mono-label">{t.values}</h3>
               <p className="mt-4 max-w-xs text-lg leading-snug font-medium tracking-tight text-paper">
-                Lo que sostiene cada decisión que tomamos.
+                {t.valuesIntro}
               </p>
             </Reveal>
           </div>
@@ -139,10 +156,10 @@ export function About() {
           <div className="mt-16 rounded-2xl border border-line bg-[linear-gradient(180deg,rgba(255,255,255,0.03),transparent)] p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="text-sm font-semibold tracking-tight text-paper">
-                Cómo trabajamos
+                {t.method}
               </h3>
               <span className="font-mono text-[10px] tracking-[0.18em] text-dim uppercase">
-                Método, no improvisación
+                {t.methodKicker}
               </span>
             </div>
 

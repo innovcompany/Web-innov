@@ -1,43 +1,19 @@
 import { NextResponse } from "next/server";
 
-import { site } from "@/content/site";
 import { crearConsentimiento } from "@/lib/consultas/consentimiento";
 import { hashIp, crearConsulta } from "@/lib/consultas/store";
 import { parseConsulta } from "@/lib/consultas/validation";
-import { rateLimit } from "@/lib/rate-limit";
+import { enviarAvisoAdministrativo } from "@/lib/email/notifications";
+import { cloudflareRateLimit, rateLimit } from "@/lib/rate-limit";
+import { getClientIp, isAllowedOrigin } from "@/lib/request-security";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-function getClientIp(request: Request): string | null {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-
-  return request.headers.get("x-real-ip")?.trim() ?? null;
-}
 
 function clean(value: string): string {
   return value
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, " ")
     .trim();
-}
-
-function isAllowedOrigin(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-
-  try {
-    const originHost = new URL(origin).host;
-    const requestHost = request.headers.get("host");
-    const siteHost = new URL(site.url).host;
-
-    return originHost === requestHost || originHost === siteHost;
-  } catch {
-    return false;
-  }
 }
 
 export async function POST(request: Request) {
@@ -95,7 +71,21 @@ export async function POST(request: Request) {
     );
   }
 
-  const ip = getClientIp(request);
+  const ip = getClientIp(request.headers);
+  const edgeLimited = await cloudflareRateLimit(
+    `contacto:${ip ?? "anonimo"}`,
+    "form",
+  );
+  if (!edgeLimited) {
+    return NextResponse.json(
+      {
+        ok: false,
+        message: "Recibimos varias consultas desde esta conexión. Esperá un minuto antes de volver a enviar.",
+      },
+      { status: 429, headers: { "Retry-After": "60" } },
+    );
+  }
+
   const limited = rateLimit(`contacto:${ip ?? "anonimo"}`, 5, 10 * 60 * 1000);
 
   if (!limited.ok) {
@@ -139,6 +129,21 @@ export async function POST(request: Request) {
         referer: request.headers.get("referer")?.slice(0, 300) ?? undefined,
       },
     );
+
+    try {
+      await enviarAvisoAdministrativo({
+        kind: "consulta",
+        id: consulta.id,
+        nombre: consulta.nombre,
+        email: consulta.email,
+        servicio: consulta.servicio,
+      });
+    } catch (notificationError) {
+      console.error(
+        "[contacto] La consulta se guardó, pero no se pudo enviar el aviso.",
+        notificationError,
+      );
+    }
 
     return NextResponse.json(
       { ok: true, id: consulta.id },

@@ -1,56 +1,61 @@
 import type { MetadataRoute } from "next";
 
-import { proyectos } from "@/content/proyectos";
-import { servicios } from "@/content/servicios";
-import { site } from "@/content/site";
+import { getProyectos } from "@/content/proyectos";
+import { getServicios } from "@/content/servicios";
+import { getSite } from "@/content/site";
+import { localeHref } from "@/lib/i18n";
 import { SITEMAP_LAST_MODIFIED } from "@/lib/seo";
+
+type ChangeFrequency = NonNullable<
+  MetadataRoute.Sitemap[number]["changeFrequency"]
+>;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(SITEMAP_LAST_MODIFIED);
+  const site = getSite("es");
+
+  const absolute = (path: string) =>
+    `${site.url}${path === "/" ? "" : path}`;
+
+  const pair = (
+    esPath: string,
+    priority: number,
+    changeFrequency: ChangeFrequency,
+  ): MetadataRoute.Sitemap => {
+    const esUrl = absolute(esPath);
+    const enUrl = absolute(localeHref("en", esPath));
+    const languages = { es: esUrl, en: enUrl, "x-default": esUrl };
+
+    return [
+      {
+        url: esUrl,
+        lastModified,
+        changeFrequency,
+        priority,
+        alternates: { languages },
+      },
+      {
+        url: enUrl,
+        lastModified,
+        changeFrequency,
+        priority,
+        alternates: { languages },
+      },
+    ];
+  };
 
   return [
-    {
-      url: site.url,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    ...[
-      "empresa",
-      "servicios",
-      "proyectos",
-      "metodologia",
-      "contacto",
-      "trabaja-con-nosotros",
-    ].map((pathname) => ({
-      url: `${site.url}/${pathname}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    ...servicios.map((servicio) => ({
-      url: `${site.url}/servicios/${servicio.id}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-    ...proyectos.map((proyecto) => ({
-      url: `${site.url}/proyectos/${proyecto.slug}`,
-      lastModified,
-      changeFrequency: "yearly" as const,
-      priority: 0.6,
-    })),
-    {
-      url: `${site.url}/privacidad`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: `${site.url}/terminos`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
+    ...pair("/", 1, "monthly"),
+    ...["/empresa", "/servicios", "/proyectos", "/metodologia", "/contacto", "/trabaja-con-nosotros", "/pagos"].flatMap(
+      (path) => pair(path, 0.8, "monthly"),
+    ),
+    ...getServicios("es").flatMap((servicio) =>
+      pair(`/servicios/${servicio.id}`, 0.7, "monthly"),
+    ),
+    ...getProyectos("es").flatMap((proyecto) =>
+      pair(`/proyectos/${proyecto.slug}`, 0.6, "yearly"),
+    ),
+    ...pair("/privacidad", 0.3, "yearly"),
+    ...pair("/terminos", 0.3, "yearly"),
   ];
 }

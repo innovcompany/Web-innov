@@ -1,0 +1,52 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": "workers/entry.ts",
+  "name": "innov-web",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": [
+    "global_fetch_strictly_public",
+    "nodejs_compat"
+  ],
+  "keep_vars": true,
+  "vars": {
+    "CONSULTAS_STORE": "postgres",
+    "SUPABASE_TIMEOUT_MS": "10000"
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "innov-web"
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "ratelimits": [
+    {
+      "name": "INNOV_FORM_RATE_LIMITER",
+      "namespace_id": "89140517",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    },
+    {
+      "name": "INNOV_LOGIN_RATE_LIMITER",
+      "namespace_id": "89140518",
+      "simple": {
+        "limit": 6,
+        "period": 60
+      }
+    }
+  ],
+  "triggers": {
+    "crons": ["0 4 * * *"]
+  },
+  "observability": {
+    "enabled": true
+  }
+}

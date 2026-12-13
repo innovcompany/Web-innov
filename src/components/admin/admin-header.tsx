@@ -2,7 +2,7 @@ import { ArrowLeft, ExternalLink, LogOut } from "lucide-react";
 import Link from "next/link";
 
 import { Logo } from "@/components/ui/logo";
-import { logoutAction } from "@/app/admin/actions";
+import { logoutAction } from "@/app/(es)/admin/actions";
 
 type AdminHeaderProps = {
   logoUrl: string | null;

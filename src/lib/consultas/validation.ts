@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-import { servicioOptions } from "@/content/servicios";
+import { getServicioOptions } from "@/content/servicios";
 
-const servicioValues = servicioOptions.map((option) => option.value) as [
+const servicioValues = getServicioOptions().map((option) => option.value) as [
   string,
   ...string[],
 ];

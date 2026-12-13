@@ -2,11 +2,15 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
+import { cn } from "@/lib/cn";
+
 type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
   variant?: "up" | "fade" | "left" | "right" | "scale" | "blur";
+  /** Renderiza visible desde el primer paint (contenido above-the-fold). */
+  immediate?: boolean;
 };
 
 /**
@@ -19,10 +23,13 @@ export function Reveal({
   className,
   delay = 0,
   variant = "up",
+  immediate = false,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (immediate) return;
+
     const element = ref.current;
     if (!element) return;
 
@@ -47,13 +54,13 @@ export function Reveal({
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [immediate]);
 
   return (
     <div
       ref={ref}
       data-reveal={variant}
-      className={className}
+      className={cn(immediate && "is-visible", className)}
       style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
     >
       {children}

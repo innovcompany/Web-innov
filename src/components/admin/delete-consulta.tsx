@@ -2,7 +2,7 @@
 
 import { Trash2 } from "lucide-react";
 
-import { eliminarConsultaAction } from "@/app/admin/actions";
+import { eliminarConsultaAction } from "@/app/(es)/admin/actions";
 
 export function DeleteConsultaButton({ id }: { id: string }) {
   return (

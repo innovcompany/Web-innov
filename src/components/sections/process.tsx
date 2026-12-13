@@ -4,10 +4,38 @@ import { useEffect, useRef, useState } from "react";
 
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { proceso } from "@/content/proceso";
+import { getProceso } from "@/content/proceso";
 import { cn } from "@/lib/cn";
+import type { Locale } from "@/lib/i18n";
 
-export function Process() {
+const copy = {
+  es: {
+    eyebrow: "Metodología",
+    titleLead: "Un proceso claro, de la idea a la ",
+    titleAccent: "evolución.",
+    description:
+      "Cinco etapas que ordenan el trabajo y reducen el riesgo de construir algo que no se necesita.",
+    current: "Etapa actual",
+    stagesAria: "Etapas del proceso",
+  },
+  en: {
+    eyebrow: "Methodology",
+    titleLead: "A clear process, from idea to ",
+    titleAccent: "evolution.",
+    description:
+      "Five stages that organize the work and reduce the risk of building something that isn't needed.",
+    current: "Current stage",
+    stagesAria: "Process stages",
+  },
+} as const;
+
+type ProcessProps = {
+  locale?: Locale;
+};
+
+export function Process({ locale = "es" }: ProcessProps) {
+  const t = copy[locale];
+  const proceso = getProceso(locale);
   const [active, setActive] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -33,30 +61,22 @@ export function Process() {
     );
 
     for (const step of steps) observer.observe(step);
+
     return () => observer.disconnect();
-  }, []);
+  }, [proceso]);
 
   const current = proceso[active] ?? proceso[0];
 
   const goTo = (index: number) => {
     const step = proceso[index];
     if (!step) return;
-    const element = document.getElementById(`paso-${step.index}`);
-    if (!element) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    element.scrollIntoView({
-      behavior: reduced ? "auto" : "smooth",
-      block: "center",
-    });
+    document
+      .getElementById(`paso-${step.index}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-    <section id="metodologia" className="relative overflow-hidden py-24 sm:py-32">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-line-strong to-transparent"
-      />
+    <section id="metodologia" className="relative overflow-hidden border-t border-line py-24 sm:py-32">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-20 -left-24 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(230,198,76,0.08),transparent_65%)] blur-2xl"
@@ -65,21 +85,21 @@ export function Process() {
       <div ref={containerRef} className="shell relative">
         <Reveal>
           <SectionHeading
-            eyebrow="Metodología"
+            eyebrow={t.eyebrow}
             title={
               <>
-                Un proceso claro, de la idea a la{" "}
-                <span className="text-gradient">evolución.</span>
+                {t.titleLead}
+                <span className="text-gradient">{t.titleAccent}</span>
               </>
             }
-            description="Cinco etapas que ordenan el trabajo y reducen el riesgo de construir algo que no se necesita."
+            description={t.description}
           />
         </Reveal>
 
         <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="hidden lg:col-span-4 lg:block">
             <Reveal variant="left" className="sticky top-28">
-              <p className="mono-label">Etapa actual</p>
+              <p className="mono-label">{t.current}</p>
 
               <div className="mt-5 flex items-end gap-3">
                 <span className="text-gradient font-display text-[5.5rem] leading-none font-semibold tracking-[-0.06em]">
@@ -105,7 +125,7 @@ export function Process() {
                 ))}
               </div>
 
-              <nav aria-label="Etapas del proceso" className="mt-8">
+              <nav aria-label={t.stagesAria} className="mt-8">
                 <ul className="flex flex-col gap-1">
                   {proceso.map((paso, index) => {
                     const isActive = index === active;

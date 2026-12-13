@@ -5,9 +5,50 @@ import { Reveal } from "@/components/motion/reveal";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ProjectVisual } from "@/components/visual/project-visual";
-import { proyectos } from "@/content/proyectos";
+import { estadoLabel, getProyectos } from "@/content/proyectos";
+import { localeHref, type Locale } from "@/lib/i18n";
 
-export function Projects() {
+const copy = {
+  es: {
+    eyebrow: "Proyectos",
+    titleLead: "Productos ",
+    titleAccent: "propios",
+    titleTail: " y laboratorio.",
+    description:
+      "Construimos nuestros propios productos con el mismo estándar que aplicamos en cada cliente. Además, exploramos ideas en demos internas claramente identificadas.",
+    badge: "Proyectos propios + demos",
+    detail: "Ver detalle",
+    detailAria: (title: string) => `Ver detalle de ${title}`,
+    confidentiality: "Confidencialidad por defecto",
+    confidentialityText:
+      "No publicamos nombres, datos ni capturas de clientes. La confidencialidad es parte del servicio. Los proyectos que ves son nuestros: los construimos, los usamos y los mantenemos con el mismo estándar que ofrecemos.",
+    cta: "Hablemos de tu proyecto",
+  },
+  en: {
+    eyebrow: "Projects",
+    titleLead: "Our own ",
+    titleAccent: "products",
+    titleTail: " and lab.",
+    description:
+      "We build our own products with the same standard we apply to every client. We also explore ideas in clearly labeled internal demos.",
+    badge: "Own projects + demos",
+    detail: "View details",
+    detailAria: (title: string) => `View details of ${title}`,
+    confidentiality: "Confidentiality by default",
+    confidentialityText:
+      "We do not publish client names, data or screenshots. Confidentiality is part of the service. The projects you see are ours: we build them, use them and maintain them with the same standard we offer.",
+    cta: "Let's talk about your project",
+  },
+} as const;
+
+type ProjectsProps = {
+  locale?: Locale;
+};
+
+export function Projects({ locale = "es" }: ProjectsProps) {
+  const t = copy[locale];
+  const proyectos = getProyectos(locale);
+
   return (
     <section id="proyectos" className="relative overflow-hidden py-24 sm:py-32">
       <div
@@ -23,21 +64,23 @@ export function Projects() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <Reveal>
             <SectionHeading
-              eyebrow="Proyectos"
+              eyebrow={t.eyebrow}
               align="center"
               title={
                 <>
-                  Laboratorio <span className="text-gradient">INNOV</span>
+                  {t.titleLead}
+                  <span className="text-gradient">{t.titleAccent}</span>
+                  {t.titleTail}
                 </>
               }
-              description="Demostraciones propias donde exploramos interfaces, flujos y arquitecturas. Casos de clientes: sólo con autorización expresa."
+              description={t.description}
             />
           </Reveal>
 
           <Reveal delay={120}>
             <span className="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-[10px] tracking-[0.16em] text-dim uppercase">
               <span aria-hidden="true" className="h-1 w-1 rounded-full bg-brand-yellow" />
-              Datos ficticios
+              {t.badge}
             </span>
           </Reveal>
         </div>
@@ -60,11 +103,18 @@ export function Projects() {
                     <ProjectVisual
                       preview={proyecto.preview}
                       accent={proyecto.accent}
+                      locale={locale}
                       className="h-full w-full transition-transform duration-700 [transition-timing-function:var(--ease-brand)] group-hover:scale-[1.03]"
                     />
 
-                    <span className="absolute top-3 right-3 z-10 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 font-mono text-[9px] tracking-[0.14em] text-white/70 uppercase backdrop-blur">
-                      {proyecto.estado}
+                    <span
+                      className={`absolute top-3 right-3 z-10 rounded-full border px-2.5 py-1 font-mono text-[9px] tracking-[0.14em] uppercase backdrop-blur ${
+                        proyecto.estado === "propio"
+                          ? "border-brand-yellow/30 bg-brand-yellow/10 text-brand-yellow"
+                          : "border-white/10 bg-black/60 text-white/70"
+                      }`}
+                    >
+                      {estadoLabel(locale, proyecto.estado)}
                     </span>
                   </div>
 
@@ -94,7 +144,7 @@ export function Projects() {
 
                     <div className="mt-6 flex items-center justify-between border-t border-line pt-4">
                       <span className="text-xs font-medium text-white/75 transition-colors group-hover:text-paper">
-                        Ver detalle
+                        {t.detail}
                       </span>
                       <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 group-hover:border-brand-orange/50 group-hover:text-brand-yellow">
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -103,9 +153,9 @@ export function Projects() {
                   </div>
 
                   <Link
-                    href={`/proyectos/${proyecto.slug}`}
+                    href={localeHref(locale, `/proyectos/${proyecto.slug}`)}
                     className="absolute inset-0 z-30 rounded-2xl"
-                    aria-label={`Ver detalle de ${proyecto.title}`}
+                    aria-label={t.detailAria(proyecto.title)}
                   />
                 </article>
               </TiltCard>
@@ -122,20 +172,20 @@ export function Projects() {
                 aria-hidden="true"
               />
               <div>
-                <p className="text-sm font-medium text-paper">Sobre los casos reales</p>
+                <p className="text-sm font-medium text-paper">
+                  {t.confidentiality}
+                </p>
                 <p className="mt-1 max-w-xl text-[0.8275rem] leading-relaxed text-muted">
-                  No publicamos nombres, métricas ni capturas de clientes sin
-                  autorización. Si querés conocer trabajos concretos, podemos
-                  compartirlos en una conversación privada.
+                  {t.confidentialityText}
                 </p>
               </div>
             </div>
 
             <Link
-              href="/contacto"
+              href={localeHref(locale, "/contacto")}
               className="group inline-flex shrink-0 items-center gap-2 text-sm font-medium text-brand-yellow"
             >
-              Conversemos
+              {t.cta}
               <ArrowUpRight
                 className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"

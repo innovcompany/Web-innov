@@ -5,6 +5,8 @@
  * el canal correspondiente queda oculto.
  */
 
+import type { Locale } from "@/lib/i18n";
+
 function normalizeSiteUrl(value: string | undefined): string | null {
   const raw = value?.trim();
   if (!raw) return null;
@@ -68,12 +70,16 @@ function normalizeHttpUrl(value: string | undefined): string | null {
 
 const rawUrl = normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
-export const site = {
+const siteBase = {
   name: "INNOV",
   legalName: "INNOV.company",
-  url: rawUrl ?? "https://innov.company",
+  url: rawUrl ?? "https://innov-web.innov-company10.workers.dev",
   locale: "es_AR",
   lang: "es",
+} as const;
+
+export const site = {
+  ...siteBase,
   tagline: "Software a medida, sin límites",
   description:
     "En INNOV desarrollamos software a medida para empresas. Nos adaptamos al contexto de cada cliente y trabajamos con cualquier lenguaje, plataforma o arquitectura que el problema requiera.",
@@ -94,6 +100,35 @@ export const site = {
   ],
 } as const;
 
+export const siteEn = {
+  ...siteBase,
+  locale: "en_US",
+  lang: "en",
+  tagline: "Custom software, without limits",
+  description:
+    "At INNOV we build custom software for companies. We adapt to each client's context and work with whatever language, platform or architecture the problem requires.",
+  shortDescription: "Custom software for companies, with any language and stack.",
+  foundingLocation: "Argentina",
+  keywords: [
+    "custom software",
+    "custom software development",
+    "web development",
+    "custom management systems",
+    "process automation",
+    "technology integrations",
+    "technology consulting",
+    "enterprise software",
+    "any programming language",
+    "Argentina",
+  ],
+} as const;
+
+export type SiteContent = typeof site | typeof siteEn;
+
+export function getSite(locale: Locale = "es"): SiteContent {
+  return locale === "en" ? siteEn : site;
+}
+
 export type NavItem = {
   label: string;
   href: string;
@@ -111,8 +146,27 @@ export const navigation: readonly NavItem[] = [
     label: "Trabajá con nosotros",
     href: "/trabaja-con-nosotros",
   },
+  { id: "pagos", label: "Pagos", href: "/pagos" },
   { id: "contacto", label: "Contacto", href: "/contacto" },
 ] as const;
+
+export const navigationEn: readonly NavItem[] = [
+  { id: "inicio", label: "Home", href: "/" },
+  { id: "empresa", label: "Company", href: "/empresa" },
+  { id: "servicios", label: "Services", href: "/servicios" },
+  { id: "proyectos", label: "Projects", href: "/proyectos" },
+  { id: "metodologia", label: "Methodology", href: "/metodologia" },
+  { id: "talento", label: "Careers", href: "/trabaja-con-nosotros" },
+  { id: "pagos", label: "Payments", href: "/pagos" },
+  { id: "contacto", label: "Contact", href: "/contacto" },
+] as const;
+
+export const mercadoPagoPaymentUrl =
+  "https://link.mercadopago.com.ar/leandrosposito";
+
+export function getNavigation(locale: Locale = "es"): readonly NavItem[] {
+  return locale === "en" ? navigationEn : navigation;
+}
 
 function digitsOnly(value: string | undefined): string {
   return (value ?? "").replace(/\D/g, "");
@@ -137,6 +191,16 @@ export const contact = {
   location: "Argentina · Trabajo remoto",
 } as const;
 
+export const contactCopyEn = {
+  whatsappMessage:
+    "Hi INNOV, I'd like to tell you about a project I have in mind.",
+  location: "Argentina · Remote work",
+} as const;
+
+export function getContactLocation(locale: Locale = "es"): string {
+  return locale === "en" ? contactCopyEn.location : contact.location;
+}
+
 export type SocialLink = {
   label: string;
   href: string;
@@ -159,14 +223,23 @@ export const socialLinks: readonly SocialLink[] = [
   },
 ].filter((link) => link.href.length > 0);
 
-export function whatsappHref(): string | null {
+export function whatsappHref(locale: Locale = "es"): string | null {
   if (!contact.whatsapp) return null;
-  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappMessage)}`;
+  const message =
+    locale === "en" ? contactCopyEn.whatsappMessage : contact.whatsappMessage;
+  return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-export function mailtoHref(subject = "Consulta desde innov.company"): string | null {
+export function mailtoHref(
+  subject = "Consulta desde innov.company",
+  locale: Locale = "es",
+): string | null {
   if (!contact.email) return null;
-  return `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
+  const localizedSubject =
+    locale === "en" && subject === "Consulta desde innov.company"
+      ? "Inquiry from innov.company"
+      : subject;
+  return `mailto:${contact.email}?subject=${encodeURIComponent(localizedSubject)}`;
 }
 
 export function phoneHref(): string | null {
@@ -178,3 +251,12 @@ export const legalLinks = [
   { label: "Política de privacidad", href: "/privacidad" },
   { label: "Términos de uso", href: "/terminos" },
 ] as const;
+
+export const legalLinksEn = [
+  { label: "Privacy Policy", href: "/privacidad" },
+  { label: "Terms of Use", href: "/terminos" },
+] as const;
+
+export function getLegalLinks(locale: Locale = "es") {
+  return locale === "en" ? legalLinksEn : legalLinks;
+}

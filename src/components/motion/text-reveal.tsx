@@ -16,6 +16,12 @@ type TextRevealProps = {
   delay?: number;
   stagger?: number;
   id?: string;
+  /**
+   * Para títulos above-the-fold (hero). Se renderiza visible desde el primer
+   * paint y anima solo con CSS, sin esperar a la hidratación. Evita que el
+   * elemento LCP quede oculto hasta que corre el JavaScript.
+   */
+  priority?: boolean;
 };
 
 /**
@@ -29,10 +35,13 @@ export function TextReveal({
   delay = 0,
   stagger = 55,
   id,
+  priority = false,
 }: TextRevealProps) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (priority) return;
+
     const element = ref.current;
     if (!element) return;
 
@@ -55,7 +64,7 @@ export function TextReveal({
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [priority]);
 
   const parts: readonly TextRevealPart[] =
     typeof text === "string" ? [{ text }] : text;
@@ -68,12 +77,20 @@ export function TextReveal({
   );
   const plainText = parts.map((part) => part.text).join(" ");
 
+  const rootClassName = [
+    "text-reveal",
+    priority ? "text-reveal--priority is-visible" : "",
+    className ?? "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <Tag
       ref={ref as never}
       id={id}
       aria-label={plainText}
-      className={className ? `text-reveal ${className}` : "text-reveal"}
+      className={rootClassName}
     >
       {words.map(({ word, className: wordClassName }, index) => (
         <span

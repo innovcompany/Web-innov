@@ -1,3 +1,5 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+
 type Bucket = {
   count: number;
   resetAt: number;
@@ -5,10 +7,22 @@ type Bucket = {
 
 const buckets = new Map<string, Bucket>();
 
+export async function cloudflareRateLimit(
+  key: string,
+  scope: "form" | "login",
+  delta = 1,
+): Promise<boolean> {
+  const { env } = await getCloudflareContext({ async: true });
+  const limiter =
+    scope === "form"
+      ? env.INNOV_FORM_RATE_LIMITER
+      : env.INNOV_LOGIN_RATE_LIMITER;
+  const result = await limiter.limit({ key, delta });
+  return result.success;
+}
+
 /**
- * Limitador en memoria (ventana fija). Suficiente para una instancia única.
- * En un despliegue con múltiples instancias hay que reemplazarlo por un
- * almacén compartido (Redis / Upstash).
+ * Respaldo local por instancia; la limitación distribuida vive en Cloudflare.
  */
 export function rateLimit(
   key: string,

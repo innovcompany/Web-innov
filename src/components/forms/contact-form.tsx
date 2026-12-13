@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
   CheckCircle2,
@@ -17,9 +16,10 @@ import {
   type FormEvent,
 } from "react";
 
-import { servicioOptions } from "@/content/servicios";
+import { getServicioOptions } from "@/content/servicios";
 import { whatsappHref } from "@/content/site";
 import { cn } from "@/lib/cn";
+import { localeHref, type Locale } from "@/lib/i18n";
 import type { AtribucionConsulta } from "@/lib/consultas/tipos";
 
 type FormValues = {
@@ -48,6 +48,104 @@ const INITIAL_VALUES: FormValues = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+\d][\d\s().-]{5,}$/;
+
+const copy = {
+  es: {
+    formTitle: "Formulario de contacto",
+    required: "* obligatorio",
+    name: "Nombre y apellido",
+    namePlaceholder: "Tu nombre",
+    company: "Empresa",
+    companyPlaceholder: "Nombre de la empresa",
+    email: "Email",
+    emailPlaceholder: "nombre@empresa.com",
+    phone: "Teléfono",
+    phonePlaceholder: "+54 11 0000 0000",
+    service: "Servicio de interés",
+    servicePlaceholder: "Elegí una opción",
+    message: "Descripción del proyecto",
+    messagePlaceholder:
+      "Contanos qué necesitás, qué tenés hoy y qué te gustaría lograr.",
+    messageHelp: "Mínimo 20 caracteres.",
+    privacyPrefix: "Acepto la ",
+    privacyLink: "política de privacidad",
+    privacySuffix:
+      " y el tratamiento de mis datos para responder esta consulta.",
+    submit: "Enviar consulta",
+    sending: "Enviando consulta…",
+    successTitle: "Recibimos tu consulta.",
+    successBodyBefore: "La guardamos en nuestro sistema con el número de referencia ",
+    successBodyAfter:
+      ". El equipo va a revisarla y responderte al email que indicaste.",
+    again: "Enviar otra consulta",
+    footerNote:
+      "Tus datos se guardan en nuestro sistema y no se comparten con terceros.",
+    whatsappPrefix: "También podés escribirnos por ",
+    whatsappSuffix: ".",
+    fixFields: "Revisá los campos marcados antes de enviar.",
+    genericError: "No pudimos registrar la consulta. Intentá nuevamente.",
+    connectionError:
+      "No pudimos conectar con el servidor. Revisá tu conexión e intentá nuevamente.",
+    errors: {
+      nombre: "Ingresá tu nombre y apellido.",
+      nombreLong: "El nombre es demasiado largo.",
+      empresa: "El nombre de la empresa es demasiado largo.",
+      email: "Ingresá un email válido.",
+      telefono: "Ingresá un teléfono válido.",
+      servicio: "Elegí el servicio que te interesa.",
+      mensaje: "Contanos un poco más sobre el proyecto (mínimo 20 caracteres).",
+      mensajeLong: "El mensaje supera los 2000 caracteres.",
+      acepta: "Tenés que aceptar la política de privacidad.",
+    },
+  },
+  en: {
+    formTitle: "Contact form",
+    required: "* required",
+    name: "Full name",
+    namePlaceholder: "Your name",
+    company: "Company",
+    companyPlaceholder: "Company name",
+    email: "Email",
+    emailPlaceholder: "name@company.com",
+    phone: "Phone",
+    phonePlaceholder: "+1 555 000 0000",
+    service: "Service of interest",
+    servicePlaceholder: "Choose an option",
+    message: "Project description",
+    messagePlaceholder:
+      "Tell us what you need, what you have today and what you'd like to achieve.",
+    messageHelp: "Minimum 20 characters.",
+    privacyPrefix: "I accept the ",
+    privacyLink: "privacy policy",
+    privacySuffix: " and the processing of my data to answer this inquiry.",
+    submit: "Send inquiry",
+    sending: "Sending inquiry…",
+    successTitle: "We received your inquiry.",
+    successBodyBefore: "We saved it in our system with reference number ",
+    successBodyAfter:
+      ". The team will review it and reply to the email you provided.",
+    again: "Send another inquiry",
+    footerNote:
+      "Your data is stored in our system and is not shared with third parties.",
+    whatsappPrefix: "You can also message us on ",
+    whatsappSuffix: ".",
+    fixFields: "Check the marked fields before sending.",
+    genericError: "We couldn't register the inquiry. Please try again.",
+    connectionError:
+      "We couldn't reach the server. Check your connection and try again.",
+    errors: {
+      nombre: "Enter your first and last name.",
+      nombreLong: "The name is too long.",
+      empresa: "The company name is too long.",
+      email: "Enter a valid email.",
+      telefono: "Enter a valid phone number.",
+      servicio: "Choose the service you're interested in.",
+      mensaje: "Tell us a bit more about the project (minimum 20 characters).",
+      mensajeLong: "The message exceeds 2000 characters.",
+      acepta: "You must accept the privacy policy.",
+    },
+  },
+} as const;
 
 function readUtmParam(
   params: URLSearchParams,
@@ -84,39 +182,40 @@ function getAtribucion(): AtribucionConsulta {
   };
 }
 
-function validate(values: FormValues): FieldErrors {
+function validate(values: FormValues, locale: Locale): FieldErrors {
   const errors: FieldErrors = {};
+  const e = copy[locale].errors;
 
   if (values.nombre.trim().length < 2) {
-    errors.nombre = "Ingresá tu nombre y apellido.";
+    errors.nombre = e.nombre;
   } else if (values.nombre.trim().length > 80) {
-    errors.nombre = "El nombre es demasiado largo.";
+    errors.nombre = e.nombreLong;
   }
 
   if (values.empresa.trim().length > 100) {
-    errors.empresa = "El nombre de la empresa es demasiado largo.";
+    errors.empresa = e.empresa;
   }
 
   if (!EMAIL_RE.test(values.email.trim())) {
-    errors.email = "Ingresá un email válido.";
+    errors.email = e.email;
   }
 
   if (values.telefono.trim().length > 0 && !PHONE_RE.test(values.telefono.trim())) {
-    errors.telefono = "Ingresá un teléfono válido.";
+    errors.telefono = e.telefono;
   }
 
   if (!values.servicio) {
-    errors.servicio = "Elegí el servicio que te interesa.";
+    errors.servicio = e.servicio;
   }
 
   if (values.mensaje.trim().length < 20) {
-    errors.mensaje = "Contanos un poco más sobre el proyecto (mínimo 20 caracteres).";
+    errors.mensaje = e.mensaje;
   } else if (values.mensaje.trim().length > 2000) {
-    errors.mensaje = "El mensaje supera los 2000 caracteres.";
+    errors.mensaje = e.mensajeLong;
   }
 
   if (!values.acepta) {
-    errors.acepta = "Tenés que aceptar la política de privacidad.";
+    errors.acepta = e.acepta;
   }
 
   return errors;
@@ -127,9 +226,15 @@ const inputBase =
 
 type ContactFormProps = {
   initialService?: string;
+  locale?: Locale;
 };
 
-export function ContactForm({ initialService }: ContactFormProps) {
+export function ContactForm({
+  initialService,
+  locale = "es",
+}: ContactFormProps) {
+  const t = copy[locale];
+  const servicioOptions = getServicioOptions(locale);
   const [values, setValues] = useState<FormValues>({
     ...INITIAL_VALUES,
     servicio: initialService ?? "",
@@ -146,7 +251,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
     startedAt.current = Date.now();
   }, []);
 
-  const whatsapp = whatsappHref();
+  const whatsapp = whatsappHref(locale);
 
   const ensureIdempotencyKey = () => {
     if (!idempotencyKey.current) {
@@ -173,12 +278,12 @@ export function ContactForm({ initialService }: ContactFormProps) {
     event.preventDefault();
     if (status === "submitting") return;
 
-    const nextErrors = validate(values);
+    const nextErrors = validate(values, locale);
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length > 0) {
       setStatus("error");
-      setMessage("Revisá los campos marcados antes de enviar.");
+      setMessage(t.fixFields);
       return;
     }
 
@@ -205,13 +310,26 @@ export function ContactForm({ initialService }: ContactFormProps) {
 
       if (!response.ok || !payload || payload.ok !== true) {
         const fieldErrors = payload && "fieldErrors" in payload ? payload.fieldErrors : undefined;
-        if (fieldErrors) setErrors(fieldErrors);
+        if (fieldErrors) {
+          if (locale === "en") {
+            // El servidor responde en español; en inglés usamos los mensajes
+            // equivalentes del cliente a partir de las claves.
+            const localized: FieldErrors = {};
+            for (const key of Object.keys(fieldErrors) as (keyof FormValues)[]) {
+              const fallback = validate(values, "en")[key];
+              if (fallback) localized[key] = fallback;
+            }
+            setErrors(localized);
+          } else {
+            setErrors(fieldErrors);
+          }
+        }
 
         setStatus("error");
         setMessage(
-          payload && "message" in payload && payload.message
+          locale === "es" && payload && "message" in payload && payload.message
             ? payload.message
-            : "No pudimos registrar la consulta. Intentá nuevamente.",
+            : t.genericError,
         );
         return;
       }
@@ -223,9 +341,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
       setErrors({});
     } catch {
       setStatus("error");
-      setMessage(
-        "No pudimos conectar con el servidor. Revisá tu conexión e intentá nuevamente.",
-      );
+      setMessage(t.connectionError);
     }
   };
 
@@ -245,16 +361,11 @@ export function ContactForm({ initialService }: ContactFormProps) {
       />
 
       <div className="relative overflow-hidden rounded-2xl border border-line bg-surface/70 p-6 backdrop-blur-xl sm:p-8">
-        <AnimatePresence mode="wait">
-          {status === "success" && reference ? (
-            <motion.div
-              key="success"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="flex min-h-[28rem] flex-col items-start justify-center"
-            >
+        {status === "success" && reference ? (
+          <div
+            key="success"
+            className="form-swap flex min-h-[28rem] flex-col items-start justify-center"
+          >
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-brand-yellow/30 bg-brand-yellow/10">
                 <CheckCircle2
                   className="h-7 w-7 text-brand-yellow"
@@ -264,13 +375,13 @@ export function ContactForm({ initialService }: ContactFormProps) {
               </span>
 
               <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em] text-paper">
-                Recibimos tu consulta.
+                {t.successTitle}
               </h3>
 
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-                La guardamos en nuestro sistema con el número de referencia{" "}
-                <span className="font-mono text-xs text-brand-yellow">{reference}</span>.
-                El equipo va a revisarla y responderte al email que indicaste.
+                {t.successBodyBefore}
+                <span className="font-mono text-xs text-brand-yellow">{reference}</span>
+                {t.successBodyAfter}
               </p>
 
               <button
@@ -278,32 +389,29 @@ export function ContactForm({ initialService }: ContactFormProps) {
                 onClick={restart}
                 className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-paper underline-offset-4 hover:underline"
               >
-                Enviar otra consulta
+                {t.again}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
-            </motion.div>
+            </div>
           ) : (
-            <motion.form
+            <form
               key="form"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
+              method="post"
               onSubmit={submit}
               noValidate
-              className="flex flex-col gap-5"
+              className="form-swap flex flex-col gap-5"
             >
               <div className="flex items-center justify-between gap-4">
-                <p className="mono-label">Formulario de contacto</p>
+                <p className="mono-label">{t.formTitle}</p>
                 <span className="font-mono text-[10px] tracking-[0.14em] text-dim uppercase">
-                  * obligatorio
+                  {t.required}
                 </span>
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="nombre" className="mb-2 block text-xs font-medium text-white/75">
-                    Nombre y apellido <span className="text-brand-orange">*</span>
+                    {t.name} <span className="text-brand-orange">*</span>
                   </label>
                   <input
                     id="nombre"
@@ -320,7 +428,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
                         ? "border-brand-red/60 focus:border-brand-red"
                         : "border-line focus:border-brand-yellow/60",
                     )}
-                    placeholder="Tu nombre"
+                    placeholder={t.namePlaceholder}
                   />
                   {errors.nombre ? (
                     <p id="error-nombre" role="alert" className="mt-1.5 text-xs text-brand-red">
@@ -331,7 +439,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
 
                 <div>
                   <label htmlFor="empresa" className="mb-2 block text-xs font-medium text-white/75">
-                    Empresa
+                    {t.company}
                   </label>
                   <input
                     id="empresa"
@@ -348,7 +456,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
                         ? "border-brand-red/60 focus:border-brand-red"
                         : "border-line focus:border-brand-yellow/60",
                     )}
-                    placeholder="Nombre de la empresa"
+                    placeholder={t.companyPlaceholder}
                   />
                   {errors.empresa ? (
                     <p id="error-empresa" role="alert" className="mt-1.5 text-xs text-brand-red">
@@ -359,7 +467,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
 
                 <div>
                   <label htmlFor="email" className="mb-2 block text-xs font-medium text-white/75">
-                    Email <span className="text-brand-orange">*</span>
+                    {t.email} <span className="text-brand-orange">*</span>
                   </label>
                   <input
                     id="email"
@@ -377,7 +485,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
                         ? "border-brand-red/60 focus:border-brand-red"
                         : "border-line focus:border-brand-yellow/60",
                     )}
-                    placeholder="nombre@empresa.com"
+                    placeholder={t.emailPlaceholder}
                   />
                   {errors.email ? (
                     <p id="error-email" role="alert" className="mt-1.5 text-xs text-brand-red">
@@ -388,7 +496,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
 
                 <div>
                   <label htmlFor="telefono" className="mb-2 block text-xs font-medium text-white/75">
-                    Teléfono
+                    {t.phone}
                   </label>
                   <input
                     id="telefono"
@@ -406,7 +514,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
                         ? "border-brand-red/60 focus:border-brand-red"
                         : "border-line focus:border-brand-yellow/60",
                     )}
-                    placeholder="+54 11 0000 0000"
+                    placeholder={t.phonePlaceholder}
                   />
                   {errors.telefono ? (
                     <p id="error-telefono" role="alert" className="mt-1.5 text-xs text-brand-red">
@@ -418,7 +526,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
 
               <div>
                 <label htmlFor="servicio" className="mb-2 block text-xs font-medium text-white/75">
-                  Servicio de interés <span className="text-brand-orange">*</span>
+                  {t.service} <span className="text-brand-orange">*</span>
                 </label>
                 <div className="relative">
                   <select
@@ -438,7 +546,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
                     )}
                   >
                     <option value="" disabled>
-                      Elegí una opción
+                      {t.servicePlaceholder}
                     </option>
                     {servicioOptions.map((option) => (
                       <option key={option.value} value={option.value} className="bg-void text-paper">
@@ -460,7 +568,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
 
               <div>
                 <label htmlFor="mensaje" className="mb-2 block text-xs font-medium text-white/75">
-                  Descripción del proyecto <span className="text-brand-orange">*</span>
+                  {t.message} <span className="text-brand-orange">*</span>
                 </label>
                 <textarea
                   id="mensaje"
@@ -477,7 +585,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
                       ? "border-brand-red/60 focus:border-brand-red"
                       : "border-line focus:border-brand-yellow/60",
                   )}
-                  placeholder="Contanos qué necesitás, qué tenés hoy y qué te gustaría lograr."
+                  placeholder={t.messagePlaceholder}
                 />
                 <div className="mt-1.5 flex items-start justify-between gap-4">
                   {errors.mensaje ? (
@@ -486,7 +594,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
                     </p>
                   ) : (
                     <p id="ayuda-mensaje" className="text-xs text-dim">
-                      Mínimo 20 caracteres.
+                      {t.messageHelp}
                     </p>
                   )}
                   <span className="shrink-0 font-mono text-[10px] text-dim">
@@ -507,11 +615,11 @@ export function ContactForm({ initialService }: ContactFormProps) {
                     className="mt-0.5 h-4 w-4 shrink-0 accent-[#e6c64c]"
                   />
                   <span>
-                    Acepto la{" "}
-                    <Link href="/privacidad" className="text-brand-yellow underline-offset-2 hover:underline">
-                      política de privacidad
-                    </Link>{" "}
-                    y el tratamiento de mis datos para responder esta consulta.
+                    {t.privacyPrefix}
+                    <Link href={localeHref(locale, "/privacidad")} className="text-brand-yellow underline-offset-2 hover:underline">
+                      {t.privacyLink}
+                    </Link>
+                    {t.privacySuffix}
                   </span>
                 </label>
                 {errors.acepta ? (
@@ -545,7 +653,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
                       {whatsapp && status === "error" ? (
                         <>
                           {" "}
-                          También podés escribirnos por{" "}
+                          {t.whatsappPrefix}
                           <a
                             href={whatsapp}
                             target="_blank"
@@ -554,7 +662,7 @@ export function ContactForm({ initialService }: ContactFormProps) {
                           >
                             WhatsApp
                           </a>
-                          .
+                          {t.whatsappSuffix}
                         </>
                       ) : null}
                     </div>
@@ -570,11 +678,11 @@ export function ContactForm({ initialService }: ContactFormProps) {
                 {status === "submitting" ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    Enviando consulta…
+                    {t.sending}
                   </>
                 ) : (
                   <>
-                    Enviar consulta
+                    {t.submit}
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
                       aria-hidden="true"
@@ -584,12 +692,11 @@ export function ContactForm({ initialService }: ContactFormProps) {
               </button>
 
               <p className="text-center text-[11px] leading-relaxed text-dim">
-                Tus datos se guardan en nuestro sistema y no se comparten con terceros.
+                {t.footerNote}
               </p>
-            </motion.form>
+            </form>
           )}
-        </AnimatePresence>
+        </div>
       </div>
-    </div>
-  );
+    );
 }

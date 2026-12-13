@@ -3,7 +3,7 @@
 import { Loader2, LockKeyhole } from "lucide-react";
 import { useActionState } from "react";
 
-import { loginAction, type LoginState } from "@/app/admin/actions";
+import { loginAction, type LoginState } from "@/app/(es)/admin/actions";
 
 const initialState: LoginState = {};
 

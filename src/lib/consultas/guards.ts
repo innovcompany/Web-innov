@@ -24,7 +24,9 @@ export function isAtribucion(value: unknown): value is AtribucionConsulta {
   if (!isRecord(value)) return false;
 
   const optionalString = (key: string) =>
-    value[key] === undefined || typeof value[key] === "string";
+    value[key] === undefined ||
+    value[key] === null ||
+    typeof value[key] === "string";
 
   return (
     optionalString("urlOrigen") &&

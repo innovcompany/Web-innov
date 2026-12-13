@@ -1,21 +1,33 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { navigation, contact, whatsappHref } from "@/content/site";
 import { Logo } from "@/components/ui/logo";
 import { ButtonLink } from "@/components/ui/button";
+import {
+  contact,
+  getContactLocation,
+  getNavigation,
+  whatsappHref,
+} from "@/content/site";
+import { getUi } from "@/content/ui";
 import { cn } from "@/lib/cn";
+import { localeHref, type Locale } from "@/lib/i18n";
 
 type HeaderProps = {
   logoUrl: string | null;
+  locale: Locale;
 };
 
-export function Header({ logoUrl }: HeaderProps) {
+export function Header({ logoUrl, locale }: HeaderProps) {
   const pathname = usePathname();
+  const ui = getUi(locale);
+  const navigation = getNavigation(locale).map((item) => ({
+    ...item,
+    href: localeHref(locale, item.href),
+  }));
   const [scrolled, setScrolled] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
   const [menu, setMenu] = useState({ path: pathname, open: false });
@@ -128,7 +140,12 @@ export function Header({ logoUrl }: HeaderProps) {
 
   const close = useCallback(() => setOpen(false), [setOpen]);
 
-  const whatsapp = whatsappHref();
+  const whatsapp = whatsappHref(locale);
+
+  const isActive = (href: string) =>
+    href === "/" || href === "/en"
+      ? pathname === href
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <>
@@ -140,28 +157,29 @@ export function Header({ logoUrl }: HeaderProps) {
             className="pointer-events-auto relative z-10"
           />
 
-          <motion.nav
-            aria-label="Navegación principal"
-            initial={false}
-            animate={navHidden ? { y: -88, opacity: 0 } : { y: 0, opacity: 1 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          <nav
+            aria-label={ui.navLabel}
+            style={{
+              transform: navHidden
+                ? "translate3d(0, -88px, 0)"
+                : "translate3d(0, 0, 0)",
+              opacity: navHidden ? 0 : 1,
+            }}
             className={cn(
-              "pointer-events-auto hidden items-center gap-0.5 rounded-full border px-1.5 py-1.5 backdrop-blur-xl transition-colors duration-500 lg:flex",
+              "pointer-events-auto hidden items-center gap-0.5 rounded-full border px-1.5 py-1.5 backdrop-blur-xl transition-[transform,opacity,background-color,border-color] duration-[450ms] [transition-timing-function:var(--ease-brand)] lg:flex",
               scrolled
                 ? "border-line-strong bg-black/80 shadow-[0_18px_50px_-30px_rgba(0,0,0,0.9)]"
                 : "border-line bg-black/45",
             )}
           >
             {navigation.map((item) => {
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              const active = isActive(item.href);
 
               return (
                 <a
                   key={item.id}
                   href={item.href}
+                  hrefLang={locale}
                   aria-current={active ? "true" : undefined}
                   className={cn(
                     "group relative rounded-full px-3 py-2 text-[0.78rem] transition-colors duration-300 xl:text-[0.8125rem]",
@@ -183,13 +201,13 @@ export function Header({ logoUrl }: HeaderProps) {
             })}
 
             <ButtonLink
-              href="/contacto"
+              href={localeHref(locale, "/contacto")}
               className="ml-1.5 px-4 py-2 text-[0.78rem] xl:text-[0.8125rem]"
             >
-              Hablemos
+              {ui.talk}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
-          </motion.nav>
+          </nav>
 
           <button
             ref={buttonRef}
@@ -197,7 +215,7 @@ export function Header({ logoUrl }: HeaderProps) {
             onClick={() => setOpen((value) => !value)}
             aria-expanded={open}
             aria-controls="menu-movil"
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={open ? ui.menuClose : ui.menuOpen}
             className="pointer-events-auto relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line-strong bg-black/60 text-paper backdrop-blur-xl transition-colors hover:bg-white/[0.08] lg:hidden"
           >
             {open ? (
@@ -209,111 +227,96 @@ export function Header({ logoUrl }: HeaderProps) {
         </div>
       </div>
 
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            ref={menuRef}
-            id="menu-movil"
-            key="menu-movil"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Menú móvil"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl lg:hidden"
-          >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-grid opacity-[0.16] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]"
-            />
-            <div className="shell relative flex h-full flex-col justify-between pt-28 pb-10">
-              <nav aria-label="Navegación móvil">
-                <ul className="flex flex-col">
-                  {navigation.map((item, index) => {
-                    const active =
-                      item.href === "/"
-                        ? pathname === "/"
-                        : pathname === item.href || pathname.startsWith(`${item.href}/`);
+      {open ? (
+        <div
+          ref={menuRef}
+          id="menu-movil"
+          role="dialog"
+          aria-modal="true"
+          aria-label={ui.menuDialog}
+          className="menu-overlay fixed inset-0 z-50 bg-black/95 backdrop-blur-xl lg:hidden"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-grid opacity-[0.16] [mask-image:radial-gradient(ellipse_at_top,black,transparent_75%)]"
+          />
+          <div className="shell relative flex h-full flex-col justify-between pt-28 pb-10">
+            <nav aria-label={ui.navMobile}>
+              <ul className="flex flex-col">
+                {navigation.map((item, index) => {
+                  const active = isActive(item.href);
 
-                    return (
-                      <motion.li
-                        key={item.id}
-                        initial={{ opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{
-                          delay: 0.06 + index * 0.05,
-                          duration: 0.5,
-                          ease: [0.16, 1, 0.3, 1],
-                        }}
-                        className="border-b border-line/70"
+                  return (
+                    <li
+                      key={item.id}
+                      style={{ animationDelay: `${0.06 + index * 0.05}s` }}
+                      className="menu-item border-b border-line/70"
+                    >
+                      <a
+                        ref={index === 0 ? firstLinkRef : undefined}
+                        href={item.href}
+                        hrefLang={locale}
+                        onClick={close}
+                        aria-current={active ? "page" : undefined}
+                        className="group flex items-baseline justify-between gap-4 py-4"
                       >
-                        <a
-                          ref={index === 0 ? firstLinkRef : undefined}
-                          href={item.href}
-                          onClick={close}
-                          aria-current={active ? "page" : undefined}
-                          className="group flex items-baseline justify-between gap-4 py-4"
+                        <span
+                          className={cn(
+                            "font-display text-[clamp(1.55rem,6.5vw,2.25rem)] font-medium tracking-[-0.04em] transition-colors group-hover:text-brand-yellow",
+                            active ? "text-brand-yellow" : "text-paper",
+                          )}
                         >
-                          <span
-                            className={cn(
-                              "font-display text-[clamp(1.55rem,6.5vw,2.25rem)] font-medium tracking-[-0.04em] transition-colors group-hover:text-brand-yellow",
-                              active ? "text-brand-yellow" : "text-paper",
-                            )}
-                          >
-                            {item.label}
-                          </span>
-                          <span className="font-mono text-[10px] tracking-[0.2em] text-dim">
-                            {String(index + 1).padStart(2, "0")}
-                          </span>
-                        </a>
-                      </motion.li>
-                    );
-                  })}
-                </ul>
-              </nav>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.35, duration: 0.5 }}
-                className="flex flex-col gap-4"
-              >
-                <div className="hairline" aria-hidden="true" />
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-col gap-1">
-                    <span className="mono-label">Contacto</span>
-                    {contact.email ? (
-                      <a
-                        href={`mailto:${contact.email}`}
-                        className="text-sm text-paper underline-offset-4 hover:underline"
-                      >
-                        {contact.email}
+                          {item.label}
+                        </span>
+                        <span className="font-mono text-[10px] tracking-[0.2em] text-dim">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
                       </a>
-                    ) : (
-                      <span className="text-sm text-muted">{contact.location}</span>
-                    )}
-                  </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
 
-                  <div className="flex items-center gap-3">
-                    {whatsapp ? (
-                      <a
-                        href={whatsapp}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-brand-yellow underline-offset-4 hover:underline"
-                      >
-                        WhatsApp
-                      </a>
-                    ) : null}
-                  </div>
+            <div
+              style={{ animationDelay: "0.35s" }}
+              className="menu-item flex flex-col gap-4"
+            >
+              <div className="hairline" aria-hidden="true" />
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-col gap-1">
+                  <span className="mono-label">{ui.contact}</span>
+                  {contact.email ? (
+                    <a
+                      href={`mailto:${contact.email}`}
+                      className="text-sm text-paper underline-offset-4 hover:underline"
+                    >
+                      {contact.email}
+                    </a>
+                  ) : (
+                    <span className="text-sm text-muted">
+                      {getContactLocation(locale)}
+                    </span>
+                  )}
                 </div>
-              </motion.div>
+
+                <div className="flex items-center gap-3">
+                  {whatsapp ? (
+                    <a
+                      href={whatsapp}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-brand-yellow underline-offset-4 hover:underline"
+                    >
+                      WhatsApp
+                    </a>
+                  ) : null}
+                </div>
+              </div>
             </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+          </div>
+        </div>
+      ) : null}
     </>
   );
 }

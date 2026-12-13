@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowUpRight,
   Code2,
@@ -17,8 +16,13 @@ import { useState } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { servicios, type ServicioIconKey } from "@/content/servicios";
+import {
+  getServicios,
+  servicioHref,
+  type ServicioIconKey,
+} from "@/content/servicios";
 import { cn } from "@/lib/cn";
+import { localeHref, type Locale } from "@/lib/i18n";
 
 const icons: Record<ServicioIconKey, LucideIcon> = {
   code: Code2,
@@ -30,7 +34,38 @@ const icons: Record<ServicioIconKey, LucideIcon> = {
   compass: Compass,
 };
 
-export function Services() {
+const copy = {
+  es: {
+    eyebrow: "Servicios",
+    titleLead: "Capacidad técnica para cada etapa de tu ",
+    titleAccent: "proyecto.",
+    description:
+      "Desde un sitio institucional hasta un sistema de gestión completo. Elegimos la tecnología en función del problema, no al revés.",
+    areas: "07 áreas de trabajo",
+    includes: "Qué incluye",
+    seeService: "Ver servicio",
+    askService: "Consultar por este servicio",
+  },
+  en: {
+    eyebrow: "Services",
+    titleLead: "Technical capability for every stage of your ",
+    titleAccent: "project.",
+    description:
+      "From an institutional website to a complete management system. We choose technology based on the problem, not the other way around.",
+    areas: "07 areas of work",
+    includes: "What's included",
+    seeService: "View service",
+    askService: "Ask about this service",
+  },
+} as const;
+
+type ServicesProps = {
+  locale?: Locale;
+};
+
+export function Services({ locale = "es" }: ServicesProps) {
+  const t = copy[locale];
+  const servicios = getServicios(locale);
   const [activeId, setActiveId] = useState<string>(servicios[0]?.id ?? "");
 
   const active = servicios.find((servicio) => servicio.id === activeId) ?? servicios[0];
@@ -53,20 +88,20 @@ export function Services() {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <Reveal>
             <SectionHeading
-              eyebrow="Servicios"
+              eyebrow={t.eyebrow}
               title={
                 <>
-                  Capacidad técnica para cada etapa de tu{" "}
-                  <span className="text-gradient">proyecto.</span>
+                  {t.titleLead}
+                  <span className="text-gradient">{t.titleAccent}</span>
                 </>
               }
-              description="Desde un sitio institucional hasta un sistema de gestión completo. Elegimos la tecnología en función del problema, no al revés."
+              description={t.description}
             />
           </Reveal>
 
           <Reveal delay={120}>
             <span className="font-mono text-[10px] tracking-[0.2em] text-dim uppercase">
-              07 áreas de trabajo
+              {t.areas}
             </span>
           </Reveal>
         </div>
@@ -202,80 +237,74 @@ export function Services() {
                   className="pointer-events-none absolute -top-16 -right-10 h-44 w-44 rounded-full bg-brand-orange/[0.09] blur-3xl"
                 />
 
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={active.id}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative p-7"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/[0.03]">
-                        <ActiveIcon
-                          className="h-5 w-5 text-brand-yellow"
-                          strokeWidth={1.6}
-                          aria-hidden="true"
-                        />
-                      </span>
-                      <span className="font-mono text-[10px] tracking-[0.2em] text-dim">
-                        {active.index} / 07
-                      </span>
-                    </div>
+                <div key={`${locale}-${active.id}`} className="panel-swap relative p-7">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-white/[0.03]">
+                      <ActiveIcon
+                        className="h-5 w-5 text-brand-yellow"
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="font-mono text-[10px] tracking-[0.2em] text-dim">
+                      {active.index} / 07
+                    </span>
+                  </div>
 
-                    <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em] text-paper">
-                      {active.title}
-                    </h3>
-                    <p className="mt-3 text-[0.875rem] leading-relaxed text-muted">
-                      {active.description}
-                    </p>
+                  <h3 className="mt-6 text-2xl font-semibold tracking-[-0.03em] text-paper">
+                    {active.title}
+                  </h3>
+                  <p className="mt-3 text-[0.875rem] leading-relaxed text-muted">
+                    {active.description}
+                  </p>
 
-                    <h4 className="mono-label mt-7">Qué incluye</h4>
-                    <ul className="mt-3 flex flex-col gap-2">
-                      {active.entregables.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2.5 text-[0.8275rem] text-white/75"
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="mt-1.5 h-1 w-1 shrink-0 bg-gradient-brand"
-                          />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-6 flex flex-wrap gap-1.5">
-                      {active.stack.map((tag) => (
+                  <h4 className="mono-label mt-7">{t.includes}</h4>
+                  <ul className="mt-3 flex flex-col gap-2">
+                    {active.entregables.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-[0.8275rem] text-white/75"
+                      >
                         <span
-                          key={tag}
-                          className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-dim"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                          aria-hidden="true"
+                          className="mt-1.5 h-1 w-1 shrink-0 bg-gradient-brand"
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
 
-                    <div className="mt-7 flex flex-col gap-2">
-                      <ButtonLink
-                        href={`/servicios/${active.id}`}
-                        className="w-full px-5 py-3 text-[0.8125rem]"
+                  <div className="mt-6 flex flex-wrap gap-1.5">
+                    {active.stack.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] tracking-[0.08em] text-dim"
                       >
-                        Ver servicio
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </ButtonLink>
-                      <ButtonLink
-                        href={`/contacto?servicio=${encodeURIComponent(active.id)}`}
-                        variant="outline"
-                        className="w-full px-5 py-3 text-[0.8125rem]"
-                      >
-                        Consultar por este servicio
-                      </ButtonLink>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-7 flex flex-col gap-2">
+                    <ButtonLink
+                      href={servicioHref(locale, active)}
+                      className="w-full px-5 py-3 text-[0.8125rem]"
+                    >
+                      {t.seeService}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </ButtonLink>
+                    <ButtonLink
+                      href={localeHref(
+                        locale,
+                        `/contacto?servicio=${encodeURIComponent(active.id)}`,
+                      )}
+                      variant="outline"
+                      className="w-full px-5 py-3 text-[0.8125rem]"
+                    >
+                      {t.askService}
+                    </ButtonLink>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

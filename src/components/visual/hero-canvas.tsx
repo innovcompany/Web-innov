@@ -55,13 +55,16 @@ export function HeroCanvas() {
     let nodes: Node[] = [];
     let frame = 0;
     let lastTime = 0;
+    let lastPaint = 0;
+    let idleHandle = 0;
+    let idleCancel: (() => void) | null = null;
     let visible = true;
     let staticDrawn = false;
 
     const getNodeCount = (w: number): number => {
-      if (w < 640) return 26;
-      if (w < 1024) return 42;
-      return 68;
+      if (w < 640) return 20;
+      if (w < 1024) return 30;
+      return 48;
     };
 
     const seed = () => {
@@ -80,7 +83,7 @@ export function HeroCanvas() {
       const rect = canvas.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
       canvas.width = Math.max(1, Math.floor(width * dpr));
       canvas.height = Math.max(1, Math.floor(height * dpr));
@@ -96,7 +99,7 @@ export function HeroCanvas() {
     const drawFrame = (delta: number) => {
       context.clearRect(0, 0, width, height);
 
-      const maxDistance = Math.min(190, Math.max(120, width * 0.12));
+      const maxDistance = Math.min(170, Math.max(110, width * 0.1));
       const maxDistanceSq = maxDistance * maxDistance;
 
       for (const node of nodes) {
@@ -168,32 +171,72 @@ export function HeroCanvas() {
     const loop = (time: number) => {
       if (!visible) return;
 
+      // ~30 fps: el movimiento es lento y no necesita 60 fps.
+      if (time - lastPaint < 33) {
+        frame = requestAnimationFrame(loop);
+        return;
+      }
+
       if (!lastTime) lastTime = time;
       const delta = Math.min(3, (time - lastTime) / 16.667);
       lastTime = time;
+      lastPaint = time;
 
       drawFrame(delta);
       frame = requestAnimationFrame(loop);
     };
 
-    const start = () => {
+    const run = () => {
       if (reducedMotion) {
         drawStatic();
         return;
       }
       cancelAnimationFrame(frame);
       lastTime = 0;
+      lastPaint = 0;
       frame = requestAnimationFrame(loop);
     };
 
     const stop = () => {
       cancelAnimationFrame(frame);
+      if (idleCancel) {
+        idleCancel();
+        idleCancel = null;
+      }
+    };
+
+    // Arranca cuando el navegador está libre: evita pelear con la hidratación
+    // y el primer paint (TBT/LCP) en equipos lentos.
+    const scheduleStart = () => {
+      if (reducedMotion) {
+        drawStatic();
+        return;
+      }
+
+      stop();
+
+      if (typeof window.requestIdleCallback === "function") {
+        idleHandle = window.requestIdleCallback(
+          () => {
+            idleCancel = null;
+            if (visible && !document.hidden) run();
+          },
+          { timeout: 1200 },
+        );
+        idleCancel = () => window.cancelIdleCallback(idleHandle);
+      } else {
+        idleHandle = window.setTimeout(() => {
+          idleCancel = null;
+          if (visible && !document.hidden) run();
+        }, 250);
+        idleCancel = () => window.clearTimeout(idleHandle);
+      }
     };
 
     const onVisibility = () => {
       visible = !document.hidden;
       if (visible && !reducedMotion) {
-        start();
+        scheduleStart();
       } else {
         stop();
       }
@@ -206,7 +249,7 @@ export function HeroCanvas() {
 
         visible = entry.isIntersecting && !document.hidden;
         if (visible && !reducedMotion) {
-          start();
+          scheduleStart();
         } else {
           stop();
         }
@@ -219,14 +262,14 @@ export function HeroCanvas() {
     if (!reducedMotion) {
       observer.observe(canvas);
       document.addEventListener("visibilitychange", onVisibility);
-      start();
+      scheduleStart();
     }
 
     const resizeObserver = new ResizeObserver(() => {
       const rect = canvas.getBoundingClientRect();
       if (rect.width === width && rect.height === height) return;
       resize();
-      if (!reducedMotion && visible) start();
+      if (!reducedMotion && visible) scheduleStart();
     });
 
     resizeObserver.observe(canvas);

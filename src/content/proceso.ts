@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/i18n";
+
 export type PasoProceso = {
   index: string;
   title: string;
@@ -41,10 +43,57 @@ export const proceso: readonly PasoProceso[] = [
   },
   {
     index: "05",
-    title: "Acompañamos y optimizamos",
+    title: "Acompañamos y damos soporte",
     summary: "El sistema sigue evolucionando después del lanzamiento.",
     detail:
-      "Medimos cómo se usa, resolvemos incidencias y planificamos mejoras. El objetivo es que la solución siga siendo útil a medida que el negocio cambia.",
-    items: ["Monitoreo y soporte", "Mejoras evolutivas", "Documentación actualizada"],
+      "Medimos cómo se usa, resolvemos incidencias y planificamos mejoras con un plan de soporte mensual. El objetivo es que la solución siga siendo útil y confiable a medida que el negocio cambia.",
+    items: ["Soporte técnico mensual", "Monitoreo y mejoras evolutivas", "Documentación actualizada"],
   },
-] as const;
+];
+
+export const procesoEn: readonly PasoProceso[] = [
+  {
+    index: "01",
+    title: "We get to know your business",
+    summary: "We understand the context before talking about technology.",
+    detail:
+      "We map how the organization works, who is involved and what goals the project pursues. Without this step, any solution is a guess.",
+    items: ["Discovery meetings", "Map of actors and processes", "Goals and constraints"],
+  },
+  {
+    index: "02",
+    title: "We analyze your needs",
+    summary: "We turn problems into a concrete scope.",
+    detail:
+      "We organize requirements, identify risks and prioritize. We define what gets built first and which criteria determine that it is well solved.",
+    items: ["Scope definition", "Impact-based prioritization", "Acceptance criteria"],
+  },
+  {
+    index: "03",
+    title: "We design the solution",
+    summary: "Architecture, experience and visual system.",
+    detail:
+      "We design the technical structure and the interface together. We prototype the key screens to validate the flow before writing production code.",
+    items: ["Technical architecture", "Interface prototypes", "Validation with the client"],
+  },
+  {
+    index: "04",
+    title: "We build and implement",
+    summary: "Careful code, visible deliveries and production release.",
+    detail:
+      "We build in short cycles, with reviews and test environments. Every delivery is validated and documented before moving to production.",
+    items: ["Iterative development", "Testing and code review", "Controlled deployment"],
+  },
+  {
+    index: "05",
+    title: "We support and evolve it",
+    summary: "The system keeps evolving after launch.",
+    detail:
+      "We measure how it is used, resolve incidents and plan improvements with a monthly support plan. The goal is for the solution to remain useful and reliable as the business changes.",
+    items: ["Monthly technical support", "Monitoring and evolutionary improvements", "Up-to-date documentation"],
+  },
+];
+
+export function getProceso(locale: Locale = "es"): readonly PasoProceso[] {
+  return locale === "en" ? procesoEn : proceso;
+}

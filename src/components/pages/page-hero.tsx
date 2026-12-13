@@ -4,6 +4,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { ScrollDrift } from "@/components/motion/scroll-drift";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { ButtonLink } from "@/components/ui/button";
+import { localeHref, type Locale } from "@/lib/i18n";
 
 type PageHeroProps = {
   eyebrow: string;
@@ -11,15 +12,19 @@ type PageHeroProps = {
   description: string;
   cta?: string;
   ctaHref?: string;
+  locale?: Locale;
 };
 
 export function PageHero({
   eyebrow,
   title,
   description,
-  cta = "Hablemos de tu proyecto",
+  cta,
   ctaHref = "/contacto",
+  locale = "es",
 }: PageHeroProps) {
+  const ctaLabel = cta ?? (locale === "en" ? "Let's talk" : "Hablemos de tu proyecto");
+
   return (
     <section className="relative overflow-hidden border-b border-line pt-32 pb-20 sm:pt-36 sm:pb-24">
       <div
@@ -28,7 +33,7 @@ export function PageHero({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-[28rem] w-[66rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,139,53,0.13),transparent_64%)] blur-3xl"
+        className="pointer-events-none absolute top-0 left-1/2 h-[28rem] w-[66rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,139,53,0.13),transparent_64%)]"
       />
       <div
         aria-hidden="true"
@@ -38,12 +43,13 @@ export function PageHero({
       </div>
 
       <div className="shell relative">
-        <Reveal variant="fade">
+        <Reveal variant="fade" immediate>
           <p className="mono-label">{eyebrow}</p>
         </Reveal>
         <ScrollDrift className="mt-6" from={16} to={-12}>
           <TextReveal
             as="h1"
+            priority
             text={title}
             className="display-title w-full max-w-5xl text-balance text-[clamp(2.3rem,4.2vw,3.6rem)]"
           />
@@ -58,8 +64,8 @@ export function PageHero({
           </ScrollDrift>
           <ScrollDrift distance={6} className="shrink-0">
             <Reveal variant="scale" delay={320}>
-              <ButtonLink href={ctaHref}>
-                {cta}
+              <ButtonLink href={localeHref(locale, ctaHref)}>
+                {ctaLabel}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </ButtonLink>
             </Reveal>

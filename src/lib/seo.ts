@@ -1,14 +1,20 @@
-import { servicios, type Servicio } from "@/content/servicios";
-import { contact, site, socialLinks } from "@/content/site";
+import { getServicios, servicioHref, type Servicio } from "@/content/servicios";
+import { contact, getSite, socialLinks } from "@/content/site";
+import { type Locale } from "@/lib/i18n";
 
 export const SITEMAP_LAST_MODIFIED = "2026-12-12T00:00:00Z";
 
 export function absoluteUrl(pathname = "/"): string {
   const clean = pathname.startsWith("/") ? pathname : `/${pathname}`;
-  return `${site.url}${clean === "/" ? "" : clean}`;
+  return `${getSite("es").url}${clean === "/" ? "" : clean}`;
 }
 
-export function organizationJsonLd(): Record<string, unknown> {
+export function organizationJsonLd(
+  locale: Locale = "es",
+): Record<string, unknown> {
+  const site = getSite(locale);
+  const servicios = getServicios(locale);
+
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -26,14 +32,16 @@ export function organizationJsonLd(): Record<string, unknown> {
   };
 }
 
-export function websiteJsonLd(): Record<string, unknown> {
+export function websiteJsonLd(locale: Locale = "es"): Record<string, unknown> {
+  const site = getSite(locale);
+
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${site.url}/#sitio`,
     name: site.legalName,
-    url: site.url,
-    inLanguage: "es-AR",
+    url: locale === "en" ? `${site.url}/en` : site.url,
+    inLanguage: locale === "en" ? "en-US" : "es-AR",
     publisher: { "@id": `${site.url}/#organizacion` },
   };
 }
@@ -54,10 +62,11 @@ export function breadcrumbJsonLd(
 }
 
 export function serviceJsonLd(
+  locale: Locale,
   service: Servicio,
   description: string,
 ): Record<string, unknown> {
-  const url = absoluteUrl(`/servicios/${service.id}`);
+  const url = absoluteUrl(servicioHref(locale, service));
 
   return {
     "@context": "https://schema.org",
@@ -66,7 +75,8 @@ export function serviceJsonLd(
     name: service.title,
     description,
     url,
-    provider: { "@id": `${site.url}/#organizacion` },
+    inLanguage: locale === "en" ? "en-US" : "es-AR",
+    provider: { "@id": `${getSite(locale).url}/#organizacion` },
   };
 }
 

@@ -3,8 +3,70 @@ import { ArrowUpRight, FileText, MessageSquareText, Users } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { localeHref, type Locale } from "@/lib/i18n";
 
-export function Careers() {
+const copy = {
+  es: {
+    eyebrow: "Talento",
+    titleLead: "Trabajá con ",
+    titleAccent: "nosotros.",
+    description:
+      "Si te interesa formar parte de un equipo que trabaja con criterio, aprendizaje continuo y proyectos reales, contanos quién sos. Todos los puestos requieren inglés profesional.",
+    cards: [
+      {
+        icon: Users,
+        title: "Un equipo cercano",
+        text: "Trabajamos con comunicación directa, responsabilidad compartida y decisiones claras.",
+      },
+      {
+        icon: FileText,
+        title: "Postulación simple",
+        text: "Seleccioná tu currículum y compartí el área en la que te gustaría participar.",
+      },
+      {
+        icon: MessageSquareText,
+        title: "Preguntas específicas",
+        text: "Podés consultar sobre perfiles, modalidades, procesos o cualquier duda del equipo.",
+      },
+    ],
+    note: "Prepará tu currículum y contanos qué te gustaría hacer. Desde la página de postulación podés dejar tu pregunta específica.",
+    cta: "Ir a la postulación",
+  },
+  en: {
+    eyebrow: "Talent",
+    titleLead: "Work ",
+    titleAccent: "with us.",
+    description:
+      "If you want to be part of a team that works with judgement, continuous learning and real projects, tell us who you are. All roles require professional English.",
+    cards: [
+      {
+        icon: Users,
+        title: "A close team",
+        text: "We work with direct communication, shared responsibility and clear decisions.",
+      },
+      {
+        icon: FileText,
+        title: "Simple application",
+        text: "Select your CV and share the area you would like to be part of.",
+      },
+      {
+        icon: MessageSquareText,
+        title: "Specific questions",
+        text: "You can ask about roles, working modes, processes or any question for the team.",
+      },
+    ],
+    note: "Prepare your CV and tell us what you would like to do. On the application page you can leave your specific question.",
+    cta: "Go to application",
+  },
+} as const;
+
+type CareersProps = {
+  locale?: Locale;
+};
+
+export function Careers({ locale = "es" }: CareersProps) {
+  const t = copy[locale];
+
   return (
     <section
       id="trabaja-con-nosotros"
@@ -18,34 +80,19 @@ export function Careers() {
       <div className="shell relative">
         <Reveal>
           <SectionHeading
-            eyebrow="Talento"
+            eyebrow={t.eyebrow}
             title={
               <>
-                Trabajá con <span className="text-gradient">nosotros.</span>
+                {t.titleLead}
+                <span className="text-gradient">{t.titleAccent}</span>
               </>
             }
-            description="Si te interesa formar parte de un equipo que trabaja con criterio, aprendizaje continuo y proyectos reales, contanos quién sos."
+            description={t.description}
           />
         </Reveal>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {[
-            {
-              icon: Users,
-              title: "Un equipo cercano",
-              text: "Trabajamos con comunicación directa, responsabilidad compartida y decisiones claras.",
-            },
-            {
-              icon: FileText,
-              title: "Postulación simple",
-              text: "Seleccioná tu currículum y compartí el área en la que te gustaría participar.",
-            },
-            {
-              icon: MessageSquareText,
-              title: "Preguntas específicas",
-              text: "Podés consultar sobre perfiles, modalidades, procesos o cualquier duda del equipo.",
-            },
-          ].map((item, index) => {
+          {t.cards.map((item, index) => {
             const Icon = item.icon;
 
             return (
@@ -67,11 +114,13 @@ export function Careers() {
         <Reveal delay={120}>
           <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-line bg-white/[0.025] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-              Prepará tu currículum y contanos qué te gustaría hacer. Desde la
-              página de postulación podés dejar tu pregunta específica.
+              {t.note}
             </p>
-            <ButtonLink href="/trabaja-con-nosotros" className="shrink-0">
-              Ir a la postulación
+            <ButtonLink
+              href={localeHref(locale, "/trabaja-con-nosotros")}
+              className="shrink-0"
+            >
+              {t.cta}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </ButtonLink>
           </div>
