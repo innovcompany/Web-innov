@@ -1,61 +1,128 @@
-import { CircleCheck, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, CircleDollarSign, ShieldCheck } from "lucide-react";
 
 import { PageHero } from "@/components/pages/page-hero";
 import { Reveal } from "@/components/motion/reveal";
-import { mercadoPagoPaymentUrl } from "@/content/site";
+import { payoneerPaymentLinks } from "@/content/site";
 import type { Locale } from "@/lib/i18n";
+
+type Currency = "USD" | "EUR";
+
+type CurrencyCopy = {
+  name: string;
+  description: string;
+  pay: string;
+  qrAlt: string;
+};
+
+type PaymentCopy = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  optionsEyebrow: string;
+  optionsTitle: string;
+  optionsDescription: string;
+  flexibleAmount: string;
+  currencies: Record<Currency, CurrencyCopy>;
+  qrCaption: string;
+  amountNote: string;
+  guidanceTitle: string;
+  guidance: readonly string[];
+  securityNote: string;
+};
 
 const copy = {
   es: {
     eyebrow: "Pagos",
-    title: "Pagá a INNOV con Mercado Pago.",
+    title: "Pagá en USD o EUR, de forma simple.",
     description:
-      "Usá el enlace de pago para abonar un importe previamente acordado. Antes de confirmar, revisá el titular, el monto y el concepto que muestra Mercado Pago.",
-    pay: "Abrir Mercado Pago",
-    checksTitle: "Antes de confirmar",
-    checks: [
-      "Acordá con INNOV el importe y el concepto del pago.",
-      "Verificá que los datos del checkout coincidan con lo acordado. Si algo no coincide, no continúes y consultanos.",
-      "Para soporte mensual, confirmá previamente el período y la frecuencia: este enlace no configura por sí solo un débito recurrente.",
+      "Elegí la moneda e ingresá en Payoneer el importe que vas a abonar. La operación se completa fuera de este sitio.",
+    ctaLabel: "Ver opciones de pago",
+    optionsEyebrow: "Pago en dos monedas",
+    optionsTitle: "Seleccioná la moneda del pago",
+    optionsDescription:
+      "Usá el enlace o escaneá el código QR correspondiente. El importe lo ingresás vos en Payoneer.",
+    flexibleAmount: "Importe variable",
+    currencies: {
+      USD: {
+        name: "Dólares estadounidenses",
+        description:
+          "Ingresá el importe acordado en dólares estadounidenses al abrir el pago en Payoneer.",
+        pay: "Continuar con USD",
+        qrAlt: "Código QR de Payoneer para pagos en dólares estadounidenses",
+      },
+      EUR: {
+        name: "Euros",
+        description:
+          "Ingresá el importe acordado en euros al abrir el pago en Payoneer.",
+        pay: "Continuar con EUR",
+        qrAlt: "Código QR de Payoneer para pagos en euros",
+      },
+    },
+    qrCaption: "Escaneá para abrir el pago en Payoneer",
+    amountNote: "Ingresá el importe en la moneda indicada.",
+    guidanceTitle: "Antes de confirmar",
+    guidance: [
+      "Acordá con INNOV el importe que vas a abonar.",
+      "Verificá la moneda, el importe y los datos del destinatario en Payoneer antes de confirmar.",
+      "El sitio no procesa pagos ni confirma automáticamente su recepción. Conservá el comprobante.",
     ],
-    securityTitle: "El pago se procesa en Mercado Pago",
-    security:
-      "Este sitio no solicita ni almacena datos de tarjetas o credenciales de pago. La operación se completa en Mercado Pago y su estado no se confirma automáticamente en esta página.",
     securityNote:
-      "El nombre que aparece como titular depende de la cuenta que gestiona el cobro.",
+      "No autorices pagos recurrentes salvo que INNOV los haya acordado expresamente. Este sitio no solicita ni almacena tus datos de pago.",
   },
   en: {
     eyebrow: "Payments",
-    title: "Pay INNOV with Mercado Pago.",
+    title: "Pay in USD or EUR, with ease.",
     description:
-      "Use the payment link for an amount agreed in advance. Before confirming, check the account holder, amount, and description shown by Mercado Pago.",
-    pay: "Open Mercado Pago",
-    checksTitle: "Before you confirm",
-    checks: [
-      "Agree on the amount and payment description with INNOV.",
-      "Make sure the checkout details match what was agreed. If anything is different, stop and contact us.",
-      "For monthly support, confirm the period and frequency first: this link does not set up recurring billing by itself.",
+      "Choose a currency and enter the amount you want to pay on Payoneer. The transaction takes place outside this website.",
+    ctaLabel: "View payment options",
+    optionsEyebrow: "Two currencies",
+    optionsTitle: "Select your payment currency",
+    optionsDescription:
+      "Use the link or scan the matching QR code. You enter the amount directly on Payoneer.",
+    flexibleAmount: "Flexible amount",
+    currencies: {
+      USD: {
+        name: "US dollars",
+        description:
+          "Enter the agreed amount in US dollars when opening the payment on Payoneer.",
+        pay: "Continue with USD",
+        qrAlt: "Payoneer QR code for payments in US dollars",
+      },
+      EUR: {
+        name: "Euros",
+        description:
+          "Enter the agreed amount in euros when opening the payment on Payoneer.",
+        pay: "Continue with EUR",
+        qrAlt: "Payoneer QR code for payments in euros",
+      },
+    },
+    qrCaption: "Scan to open the payment on Payoneer",
+    amountNote: "Enter the amount in the currency shown.",
+    guidanceTitle: "Before confirming",
+    guidance: [
+      "Agree on the amount with INNOV before paying.",
+      "Check the currency, amount, and recipient details on Payoneer before confirming.",
+      "This website does not process payments or automatically confirm receipt. Keep your receipt.",
     ],
-    securityTitle: "Payments are processed by Mercado Pago",
-    security:
-      "This website does not request or store card details or payment credentials. The transaction is completed on Mercado Pago, and its status is not automatically confirmed on this page.",
     securityNote:
-      "The account holder shown at checkout depends on the account processing the payment.",
+      "Only authorize recurring payments if INNOV has explicitly agreed to them. This website does not request or store your payment details.",
   },
-} as const satisfies Record<
-  Locale,
+} as const satisfies Record<Locale, PaymentCopy>;
+
+const paymentOptions = [
   {
-    eyebrow: string;
-    title: string;
-    description: string;
-    pay: string;
-    checksTitle: string;
-    checks: readonly string[];
-    securityTitle: string;
-    security: string;
-    securityNote: string;
-  }
->;
+    currency: "USD",
+    href: payoneerPaymentLinks.usd,
+    qrSrc: "/images/payments/payoneer-usd.jpg",
+  },
+  {
+    currency: "EUR",
+    href: payoneerPaymentLinks.eur,
+    qrSrc: "/images/payments/payoneer-eur.jpg",
+  },
+] as const;
 
 export function PaymentsPage({ locale }: { locale: Locale }) {
   const content = copy[locale];
@@ -67,28 +134,112 @@ export function PaymentsPage({ locale }: { locale: Locale }) {
         eyebrow={content.eyebrow}
         title={content.title}
         description={content.description}
-        cta={content.pay}
-        ctaHref={mercadoPagoPaymentUrl}
+        cta={content.ctaLabel}
+        ctaHref="#payment-options"
       />
 
-      <section className="shell grid gap-5 py-16 sm:py-20 lg:grid-cols-2">
-        <Reveal variant="up">
-          <div className="h-full rounded-3xl border border-line bg-white/[0.025] p-7 sm:p-9">
+      <section
+        id="payment-options"
+        className="shell scroll-mt-24 py-16 sm:py-20"
+      >
+        <Reveal variant="fade">
+          <div className="max-w-2xl">
+            <p className="mono-label">{content.optionsEyebrow}</p>
+            <h2 className="mt-4 font-display text-2xl font-medium text-paper sm:text-3xl">
+              {content.optionsTitle}
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted">
+              {content.optionsDescription}
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-9 grid gap-5 lg:grid-cols-2">
+          {paymentOptions.map((option, index) => {
+            const currencyCopy = content.currencies[option.currency];
+
+            return (
+              <Reveal
+                key={option.currency}
+                variant="up"
+                delay={index * 100}
+              >
+                <article className="h-full rounded-3xl border border-line bg-white/[0.025] p-6 sm:p-8">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="inline-flex rounded-full border border-line-strong px-3 py-1.5 font-mono text-xs font-semibold tracking-[0.12em] text-brand-yellow">
+                      {option.currency}
+                    </span>
+                    <span className="inline-flex items-center gap-2 text-xs font-medium text-muted">
+                      <CircleDollarSign
+                        className="h-4 w-4 text-brand-orange"
+                        aria-hidden="true"
+                      />
+                      {content.flexibleAmount}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-display text-xl font-medium text-paper sm:text-2xl">
+                    {currencyCopy.name}
+                  </h3>
+                  <p className="mt-3 max-w-lg text-sm leading-relaxed text-muted">
+                    {currencyCopy.description}
+                  </p>
+
+                  <div className="mt-7 flex flex-col gap-6 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="sm:max-w-[15rem]">
+                      <a
+                        href={option.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group relative inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-brand px-5 py-3.5 text-sm font-semibold text-ink transition-[transform,filter,box-shadow] duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_18px_45px_-18px_rgba(229,139,53,0.75)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-yellow"
+                      >
+                        {currencyCopy.pay}
+                        <ArrowUpRight
+                          className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
+                      <p className="mt-3 text-xs leading-relaxed text-dim">
+                        {content.amountNote}
+                      </p>
+                    </div>
+
+                    <figure className="flex shrink-0 flex-col items-center gap-3">
+                      <div className="rounded-2xl bg-white p-2.5 shadow-[0_12px_36px_-18px_rgba(255,255,255,0.5)]">
+                        <Image
+                          src={option.qrSrc}
+                          alt={currencyCopy.qrAlt}
+                          width={256}
+                          height={256}
+                          unoptimized
+                          className="h-40 w-40"
+                        />
+                      </div>
+                      <figcaption className="text-center text-xs text-muted">
+                        {content.qrCaption}
+                      </figcaption>
+                    </figure>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <Reveal variant="up" delay={100}>
+          <aside className="mt-6 rounded-3xl border border-line bg-white/[0.025] p-6 sm:p-8">
             <div className="flex items-center gap-3">
-              <CircleCheck
-                className="h-5 w-5 text-brand-yellow"
+              <ShieldCheck
+                className="h-5 w-5 shrink-0 text-brand-yellow"
                 aria-hidden="true"
               />
-              <h2 className="font-display text-xl font-medium text-paper">
-                {content.checksTitle}
+              <h2 className="font-display text-lg font-medium text-paper">
+                {content.guidanceTitle}
               </h2>
             </div>
-            <ul className="mt-6 flex flex-col gap-4">
-              {content.checks.map((item) => (
-                <li
-                  key={item}
-                  className="flex gap-3 text-sm leading-relaxed text-muted"
-                >
+            <ul className="mt-5 grid gap-3 text-sm leading-relaxed text-muted md:grid-cols-3">
+              {content.guidance.map((item) => (
+                <li key={item} className="flex gap-3">
                   <span
                     className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-orange"
                     aria-hidden="true"
@@ -97,27 +248,10 @@ export function PaymentsPage({ locale }: { locale: Locale }) {
                 </li>
               ))}
             </ul>
-          </div>
-        </Reveal>
-
-        <Reveal variant="up" delay={100}>
-          <div className="h-full rounded-3xl border border-line bg-white/[0.025] p-7 sm:p-9">
-            <div className="flex items-center gap-3">
-              <ShieldCheck
-                className="h-5 w-5 text-brand-yellow"
-                aria-hidden="true"
-              />
-              <h2 className="font-display text-xl font-medium text-paper">
-                {content.securityTitle}
-              </h2>
-            </div>
-            <p className="mt-6 text-sm leading-relaxed text-muted">
-              {content.security}
-            </p>
-            <p className="mt-4 border-t border-line pt-4 text-xs leading-relaxed text-dim">
+            <p className="mt-5 border-t border-line pt-4 text-xs leading-relaxed text-dim">
               {content.securityNote}
             </p>
-          </div>
+          </aside>
         </Reveal>
       </section>
     </>

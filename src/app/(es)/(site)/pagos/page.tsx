@@ -6,7 +6,7 @@ import { languageAlternates } from "@/lib/i18n";
 export const metadata: Metadata = {
   title: "Pagos",
   description:
-    "Pagá a INNOV a través de Mercado Pago. Revisá el titular, el importe y el concepto acordado antes de confirmar.",
+    "Pagá a INNOV en dólares estadounidenses (USD) o euros (EUR) mediante Payoneer. Ingresá el importe y verificá la moneda antes de confirmar.",
   alternates: languageAlternates("es", "/pagos"),
 };
 

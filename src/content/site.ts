@@ -161,8 +161,10 @@ export const navigationEn: readonly NavItem[] = [
   { id: "contacto", label: "Contact", href: "/contacto" },
 ] as const;
 
-export const mercadoPagoPaymentUrl =
-  "https://link.mercadopago.com.ar/leandrosposito";
+export const payoneerPaymentLinks = {
+  usd: "https://link.payoneer.com/Token?t=B2D9EE5DC4404829BD057A38BDC3AA59&src=pl",
+  eur: "https://link.payoneer.com/Token?t=D3FF3DADD35B4E1BA75117EF915BE50F&src=pl",
+} as const;
 
 export function getNavigation(locale: Locale = "es"): readonly NavItem[] {
   return locale === "en" ? navigationEn : navigation;
