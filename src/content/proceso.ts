@@ -94,6 +94,49 @@ export const procesoEn: readonly PasoProceso[] = [
   },
 ];
 
+export const procesoPt: readonly PasoProceso[] = [
+  {
+    index: "01",
+    title: "Conhecemos seu negócio",
+    summary: "Entendemos o contexto antes de falar sobre tecnologia.",
+    detail:
+      "Mapeamos como a organização funciona, quem participa e quais objetivos o projeto busca. Sem essa etapa, qualquer solução seria uma suposição.",
+    items: ["Reuniões de levantamento", "Mapa de pessoas e processos", "Objetivos e restrições"],
+  },
+  {
+    index: "02",
+    title: "Analisamos suas necessidades",
+    summary: "Transformamos problemas em um escopo concreto.",
+    detail:
+      "Organizamos requisitos, identificamos riscos e definimos prioridades, critérios e o que deve ser construído primeiro.",
+    items: ["Definição do escopo", "Priorização por impacto", "Critérios de aceitação"],
+  },
+  {
+    index: "03",
+    title: "Projetamos a solução",
+    summary: "Arquitetura, experiência e sistema visual.",
+    detail:
+      "Projetamos juntos a estrutura técnica e a interface. Criamos protótipos das telas principais para validar os fluxos antes de desenvolver.",
+    items: ["Arquitetura técnica", "Protótipos de interface", "Validação com o cliente"],
+  },
+  {
+    index: "04",
+    title: "Desenvolvemos e implementamos",
+    summary: "Código cuidadoso, entregas visíveis e publicação.",
+    detail:
+      "Desenvolvemos em ciclos curtos, com revisões e ambientes de teste. Cada entrega é validada e documentada antes de ir para produção.",
+    items: ["Desenvolvimento iterativo", "Testes e revisão de código", "Implantação controlada"],
+  },
+  {
+    index: "05",
+    title: "Acompanhamos e oferecemos suporte",
+    summary: "O sistema continua evoluindo após o lançamento.",
+    detail:
+      "Acompanhamos o uso, resolvemos incidentes e planejamos melhorias em um plano mensal de suporte para manter a solução útil e confiável.",
+    items: ["Suporte técnico mensal", "Monitoramento e melhorias", "Documentação atualizada"],
+  },
+];
+
 export function getProceso(locale: Locale = "es"): readonly PasoProceso[] {
-  return locale === "en" ? procesoEn : proceso;
+  return locale === "en" ? procesoEn : locale === "pt" ? procesoPt : proceso;
 }

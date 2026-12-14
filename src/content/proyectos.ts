@@ -10,6 +10,8 @@ export type Proyecto = {
   slug: string;
   /** Slug inglés (URL bajo `/en`). */
   slugEn: string;
+  /** Slug portugués (URL bajo `/pt`). */
+  slugPt?: string;
   title: string;
   kicker: string;
   summary: string;
@@ -243,8 +245,120 @@ export const proyectosEn: readonly Proyecto[] = [
   },
 ];
 
+const projetosPtText: ReadonlyArray<
+  Pick<
+    Proyecto,
+    | "title"
+    | "kicker"
+    | "summary"
+    | "description"
+    | "demoScope"
+    | "capabilities"
+  >
+> = [
+  {
+    title: "INNOV Core",
+    kicker: "Sistema interno de administração · Produto próprio",
+    summary:
+      "Sistema interno desenvolvido para organizar a gestão da INNOV e acompanhar a evolução da nossa operação.",
+    description: [
+      "O INNOV Core é o sistema interno de administração da INNOV. Desenvolvemos a solução para atender às nossas próprias necessidades e organizar o trabalho em um ambiente feito para a nossa operação.",
+      "É um produto próprio em evolução e um exemplo de como desenvolvemos um sistema sob medida a partir de uma necessidade concreta.",
+    ],
+    demoScope: [
+      "Gestão interna da INNOV",
+      "Organização da operação",
+      "Solução desenvolvida sob medida",
+      "Evolução contínua do produto",
+    ],
+    capabilities: ["Gestão interna", "Sistema sob medida", "Evolução contínua"],
+  },
+  {
+    title: "Portal Imobiliário",
+    kicker: "Produto próprio · Plataforma web",
+    summary:
+      "Plataforma imobiliária própria para apresentar imóveis e facilitar consultas em uma experiência web clara.",
+    description: [
+      "Um produto próprio da INNOV que apresenta imóveis em uma plataforma digital e organiza as informações para facilitar a navegação.",
+      "O projeto permite desenvolver uma experiência web focada na apresentação e consulta de imóveis, sem expor informações privadas de terceiros.",
+    ],
+    demoScope: [
+      "Apresentação digital de imóveis",
+      "Informações organizadas para consulta",
+      "Experiência web adaptável",
+      "Produto próprio em evolução",
+    ],
+    capabilities: ["Plataforma imobiliária", "Apresentação de imóveis", "Experiência web"],
+  },
+  {
+    title: "Painel de operações",
+    kicker: "Demonstração · Sistema de gestão",
+    summary:
+      "Painel operacional para acompanhar pedidos, equipes e tempos de resposta em uma única tela.",
+    description: [
+      "Esta demonstração explora como organizar informações quando a operação depende de dados dispersos. O objetivo é permitir que a equipe encontre rapidamente o status de um pedido.",
+      "O painel combina indicadores, listas filtráveis e detalhes por registro. É um protótipo funcional com dados fictícios.",
+    ],
+    demoScope: [
+      "Visão geral com indicadores principais",
+      "Lista filtrável por status e responsável",
+      "Detalhes do registro com histórico",
+      "Design adaptável para desktop e celular",
+    ],
+    capabilities: ["Modelagem de dados", "Status e permissões", "Interfaces operacionais"],
+  },
+  {
+    title: "Fluxo automatizado",
+    kicker: "Demonstração · Automação",
+    summary:
+      "Um processo recebe uma solicitação, valida, notifica a pessoa responsável e registra cada etapa automaticamente.",
+    description: [
+      "A demonstração modela um fluxo de trabalho: uma solicitação chega por formulário, é validada conforme regras de negócio, atribuída a uma pessoa responsável e encaminhada pelo canal adequado.",
+      "O foco está na orquestração, no tratamento de falhas e no acompanhamento do processo. Os dados exibidos são fictícios.",
+    ],
+    demoScope: [
+      "Recebimento e validação de solicitações",
+      "Atribuição automática por regras",
+      "Notificações e registro de eventos",
+      "Painel de acompanhamento",
+    ],
+    capabilities: ["Orquestração", "Integração de APIs", "Observabilidade"],
+  },
+  {
+    title: "Portal de consultas",
+    kicker: "Demonstração · Experiência web",
+    summary:
+      "Portal com formulário validado, acompanhamento de consultas e área administrativa protegida.",
+    description: [
+      "Esta demonstração cobre o ciclo completo de uma consulta: formulário com validações claras, confirmação e gestão em um painel privado com status e busca.",
+      "É a arquitetura utilizada por este site para receber consultas, apresentada como demonstração sem dados de terceiros.",
+    ],
+    demoScope: [
+      "Formulário com validação no cliente e servidor",
+      "Confirmação com número de referência",
+      "Área administrativa com filtros e status",
+      "Proteção de rotas administrativas",
+    ],
+    capabilities: ["Formulários", "Persistência", "Segurança"],
+  },
+];
+
+export const proyectosPt: readonly Proyecto[] = proyectos.map(
+  (project, index) => ({
+    ...project,
+    slugPt: [
+      "innov-core",
+      "portal-imobiliario",
+      "painel-de-operacoes",
+      "fluxo-automatizado",
+      "portal-de-consultas",
+    ][index],
+    ...projetosPtText[index],
+  }),
+);
+
 export function getProyectos(locale: Locale = "es"): readonly Proyecto[] {
-  return locale === "en" ? proyectosEn : proyectos;
+  return locale === "en" ? proyectosEn : locale === "pt" ? proyectosPt : proyectos;
 }
 
 /** Busca por slug del idioma indicado. */
@@ -254,7 +368,11 @@ export function getProyecto(
 ): Proyecto | undefined {
   const list = getProyectos(locale);
   return list.find((proyecto) =>
-    locale === "en" ? proyecto.slugEn === slug : proyecto.slug === slug,
+    locale === "en"
+      ? proyecto.slugEn === slug
+      : locale === "pt"
+        ? proyecto.slugPt === slug
+        : proyecto.slug === slug,
   );
 }
 
@@ -264,24 +382,42 @@ export function getProyectoBySlugEs(slug: string): Proyecto | undefined {
 }
 
 export function estadoLabel(locale: Locale, estado: ProyectoEstado): string {
-  if (estado === "propio") return locale === "en" ? "Own project" : "Proyecto propio";
-  return locale === "en" ? "Internal demo" : "Demo interna";
+  if (estado === "propio")
+    return locale === "en"
+      ? "Own project"
+      : locale === "pt"
+        ? "Projeto próprio"
+        : "Proyecto propio";
+  return locale === "en"
+    ? "Internal demo"
+    : locale === "pt"
+      ? "Demonstração interna"
+      : "Demo interna";
 }
 
 export function tipoLabel(locale: Locale, estado: ProyectoEstado): string {
   return estado === "propio"
     ? locale === "en"
       ? "Own product"
-      : "Producto propio"
+      : locale === "pt"
+        ? "Produto próprio"
+        : "Producto propio"
     : locale === "en"
       ? "Internal demo"
-      : "Demo interna";
+      : locale === "pt"
+        ? "Demonstração interna"
+        : "Demo interna";
 }
 
 export function datosLabel(
   locale: Locale,
   datos: Proyecto["datos"],
 ): string {
-  if (datos === "reales") return locale === "en" ? "Real" : "Reales";
-  return locale === "en" ? "Fictional" : "Ficticios";
+  if (datos === "reales")
+    return locale === "en" ? "Real" : locale === "pt" ? "Reais" : "Reales";
+  return locale === "en"
+    ? "Fictional"
+    : locale === "pt"
+      ? "Fictícios"
+      : "Ficticios";
 }

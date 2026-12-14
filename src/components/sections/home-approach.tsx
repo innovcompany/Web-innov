@@ -89,6 +89,22 @@ const copy = {
     techDescription:
       "We choose the stack based on the problem. If your operation already runs on another technology, we integrate with it and help it evolve.",
   },
+  pt: {
+    eyebrow: "Como pensamos",
+    titleLead: "Seu problema não precisa caber em uma ",
+    titleAccent: "categoria.",
+    description:
+      "Não vendemos um serviço fechado nem temos uma tecnologia única. Entendemos o contexto, escolhemos as ferramentas e construímos a solução mais adequada ao seu negócio. Depois, oferecemos suporte contínuo.",
+    note: "Se seu sistema ficou obsoleto, é difícil de manter ou depende de uma tecnologia pouco utilizada, nós o modernizamos, integramos ao que você já tem e automatizamos processos que consomem seu tempo, sem interromper a operação.",
+    explore: "Explorar",
+    techEyebrow: "Tecnologia atual",
+    techTitle: [
+      { text: "Inovamos com tecnologia atual." },
+      { text: "E nos adaptamos à sua.", className: "text-gradient" },
+    ],
+    techDescription:
+      "Escolhemos a tecnologia conforme o desafio. Se sua operação já utiliza outra, nós nos integramos e ajudamos a fazê-la evoluir.",
+  },
 } as const;
 
 const destinosEn: readonly Destino[] = [
@@ -122,13 +138,44 @@ const destinosEn: readonly Destino[] = [
   },
 ];
 
+const destinosPt: readonly Destino[] = [
+  {
+    href: "/empresa",
+    kicker: "Sobre nós",
+    title: "Quem somos e como pensamos.",
+    text: "Uma equipe de engenharia que entende o negócio antes de escolher a tecnologia.",
+    icon: Compass,
+  },
+  {
+    href: "/servicios",
+    kicker: "Capacidades",
+    title: "O que podemos desenvolver para você.",
+    text: "Produtos, sistemas e integrações que se adaptam à sua operação.",
+    icon: Layers,
+  },
+  {
+    href: "/metodologia",
+    kicker: "Metodologia",
+    title: "Da ideia à evolução.",
+    text: "Um processo claro, com entregas visíveis e decisões documentadas em cada etapa.",
+    icon: Workflow,
+  },
+  {
+    href: "/contacto",
+    kicker: "Vamos conversar",
+    title: "Conte-nos o que você precisa resolver.",
+    text: "Você não precisa ter o escopo definido. Começamos entendendo o problema.",
+    icon: MessageSquareText,
+  },
+];
+
 type HomeApproachProps = {
   locale?: Locale;
 };
 
 export function HomeApproach({ locale = "es" }: HomeApproachProps) {
   const t = copy[locale];
-  const items = locale === "en" ? destinosEn : destinos;
+  const items = locale === "en" ? destinosEn : locale === "pt" ? destinosPt : destinos;
 
   return (
     <section className="relative overflow-hidden border-t border-line py-20 sm:py-28">

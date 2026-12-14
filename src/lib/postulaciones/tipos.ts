@@ -17,7 +17,7 @@ export type Postulacion = {
   cvPath: string;
   cvFileName: string;
   cvSize: number;
-  locale: "es" | "en";
+  locale: "es" | "en" | "pt";
   estado: EstadoPostulacion;
   privacidadVersion: string;
   aceptadoEn: string;

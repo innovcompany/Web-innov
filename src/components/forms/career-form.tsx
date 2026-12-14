@@ -5,7 +5,7 @@ import Link from "next/link";
 import { type FormEvent, useState } from "react";
 
 import { getAreasPostulacion } from "@/content/carreras";
-import type { Locale } from "@/lib/i18n";
+import { localeHref, type Locale } from "@/lib/i18n";
 import { MAX_CV_SIZE } from "@/lib/postulaciones/constantes";
 
 type FormStatus = {
@@ -81,6 +81,40 @@ const copy = {
     },
     success:
       "We received your application. Authorized team members can now review your details and CV.",
+  },
+  pt: {
+    eyebrow: "Candidatura",
+    title: "Conte-nos sobre você",
+    name: "Nome completo *",
+    namePlaceholder: "Seu nome",
+    email: "E-mail *",
+    emailPlaceholder: "nome@email.com",
+    phone: "Telefone",
+    phonePlaceholder: "+55...",
+    area: "Vaga de interesse *",
+    areaPlaceholder: "Escolha uma vaga",
+    cv: "Currículo *",
+    cvHelp:
+      "PDF ou DOCX. Máximo de 10 MB. Seu arquivo é armazenado com segurança e acessado somente pela equipe autorizada.",
+    selected: "Arquivo selecionado:",
+    question: "Pergunta ou comentário",
+    questionPlaceholder:
+      "Conte-nos o que você está buscando ou quais dúvidas tem sobre a vaga.",
+    privacy:
+      "Aceito a política de privacidade e o armazenamento dos meus dados e currículo por até 12 meses para avaliar minha candidatura.",
+    privacyLink: "Ler política",
+    submit: "Enviar candidatura",
+    submitting: "Enviando...",
+    errors: {
+      required: "Preencha os campos obrigatórios.",
+      cvRequired: "Selecione seu currículo antes de enviar.",
+      cvSize: "Seu currículo deve ter no máximo 10 MB.",
+      cvType: "Seu currículo deve estar em formato PDF ou DOCX.",
+      privacy: "Aceite a política de privacidade para continuar.",
+      submit: "Não foi possível enviar sua candidatura. Tente novamente.",
+    },
+    success:
+      "Recebemos sua candidatura. A equipe autorizada poderá analisar seus dados e currículo.",
   },
 } as const;
 
@@ -279,7 +313,7 @@ export function CareerForm({ locale = "es" }: CareerFormProps) {
         <span>
           {t.privacy}{" "}
           <Link
-            href={locale === "en" ? "/en/privacy" : "/privacidad"}
+            href={localeHref(locale, "/privacidad")}
             target="_blank"
             rel="noopener noreferrer"
             className="text-brand-yellow underline underline-offset-2"

@@ -18,7 +18,7 @@ export function LegalPage({
   accent = "yellow",
   version,
 }: LegalPageProps) {
-  const contactLabel = locale === "en" ? "Contact" : "Contacto";
+  const contactLabel = locale === "en" ? "Contact" : locale === "pt" ? "Contato" : "Contacto";
   const gradient =
     accent === "red"
       ? "bg-[radial-gradient(ellipse_at_center,rgba(201,35,40,0.09),transparent_65%)]"

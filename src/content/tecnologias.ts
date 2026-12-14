@@ -50,6 +50,14 @@ export const tecnologiasEn = [
   "Applied AI",
 ] as const;
 
+export const tecnologiasPt = [
+  ...tecnologiasEn.slice(0, 16),
+  "APIs REST",
+  "GraphQL",
+  "Automação",
+  "IA aplicada",
+] as const;
+
 export const lenguajes = [
   "TypeScript",
   "JavaScript",
@@ -62,5 +70,5 @@ export const lenguajes = [
 ] as const;
 
 export function getTecnologias(locale: Locale = "es"): readonly string[] {
-  return locale === "en" ? tecnologiasEn : tecnologias;
+  return locale === "en" ? tecnologiasEn : locale === "pt" ? tecnologiasPt : tecnologias;
 }

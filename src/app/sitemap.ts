@@ -24,7 +24,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ): MetadataRoute.Sitemap => {
     const esUrl = absolute(esPath);
     const enUrl = absolute(localeHref("en", esPath));
-    const languages = { es: esUrl, en: enUrl, "x-default": esUrl };
+    const ptUrl = absolute(localeHref("pt", esPath));
+    const languages = {
+      es: esUrl,
+      en: enUrl,
+      pt: ptUrl,
+      "x-default": esUrl,
+    };
 
     return [
       {
@@ -36,6 +42,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
       {
         url: enUrl,
+        lastModified,
+        changeFrequency,
+        priority,
+        alternates: { languages },
+      },
+      {
+        url: ptUrl,
         lastModified,
         changeFrequency,
         priority,

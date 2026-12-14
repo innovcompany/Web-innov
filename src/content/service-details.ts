@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { getServicios } from "@/content/servicios";
 
 export type ServiceDetail = {
   hero: string;
@@ -817,9 +818,63 @@ export const serviceDetailsEn: Readonly<Record<string, ServiceDetail>> = {
   },
 };
 
+const sharedFaqsPt = [
+  {
+    question: "Como definimos o escopo?",
+    answer:
+      "Após entender o contexto, alinhamos objetivos, prioridades, entregas e restrições antes de iniciar o trabalho.",
+  },
+  {
+    question: "Vocês trabalham com a tecnologia que já utilizamos?",
+    answer:
+      "Sim. Avaliamos a plataforma existente e podemos integrá-la, mantê-la ou propor uma modernização gradual.",
+  },
+  {
+    question: "O suporte está incluído?",
+    answer:
+      "O suporte contínuo pode ser contratado em um plano mensal com escopo e prazos de resposta acordados.",
+  },
+];
+
+const serviceDetailsPt: Readonly<Record<string, ServiceDetail>> =
+  Object.fromEntries(
+    getServicios("pt").map((service) => [
+      service.id,
+      {
+        hero: service.short,
+        description: service.description,
+        problems: [
+          "Processos manuais ou ferramentas desconectadas dificultam a operação.",
+          "A solução atual não acompanha as necessidades da equipe.",
+          "Falta visibilidade para priorizar melhorias e tomar decisões.",
+        ],
+        benefits: [
+          "Uma solução alinhada aos processos e objetivos do negócio.",
+          "Mais clareza sobre informações, responsabilidades e resultados.",
+          "Uma base preparada para manutenção e evolução contínuas.",
+        ],
+        included: service.entregables,
+        scope: service.entregables,
+        deliverables: service.entregables,
+        process: [
+          "Entender o contexto, os objetivos e as restrições.",
+          "Definir escopo, prioridades e critérios de aceitação.",
+          "Implementar, testar e validar a solução.",
+          "Documentar e planejar o suporte e a evolução.",
+        ],
+        technologies: service.stack,
+        faqs: sharedFaqsPt,
+      },
+    ]),
+  );
+
 export function getServiceDetail(
   locale: Locale = "es",
   id: string,
 ): ServiceDetail | undefined {
-  return (locale === "en" ? serviceDetailsEn : serviceDetails)[id];
+  return (locale === "en"
+    ? serviceDetailsEn
+    : locale === "pt"
+      ? serviceDetailsPt
+      : serviceDetails)[id];
 }

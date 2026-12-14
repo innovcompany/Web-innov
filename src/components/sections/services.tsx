@@ -57,6 +57,17 @@ const copy = {
     seeService: "View service",
     askService: "Ask about this service",
   },
+  pt: {
+    eyebrow: "Serviços",
+    titleLead: "Capacidade técnica para cada etapa do seu ",
+    titleAccent: "projeto.",
+    description:
+      "De um site institucional a um sistema de gestão completo. Escolhemos a tecnologia conforme o problema, e não o contrário.",
+    areas: "07 áreas de atuação",
+    includes: "O que inclui",
+    seeService: "Ver serviço",
+    askService: "Consultar sobre este serviço",
+  },
 } as const;
 
 type ServicesProps = {

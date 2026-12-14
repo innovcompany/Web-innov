@@ -58,6 +58,32 @@ const copy = {
     note: "Prepare your CV and tell us what you would like to do. On the application page you can leave your specific question.",
     cta: "Go to application",
   },
+  pt: {
+    eyebrow: "Talentos",
+    titleLead: "Trabalhe ",
+    titleAccent: "conosco.",
+    description:
+      "No momento, recebemos candidaturas apenas para Setter de vendas e Closer de vendas. Inglês profissional é obrigatório para ambas as vagas.",
+    cards: [
+      {
+        icon: Users,
+        title: "Uma equipe próxima",
+        text: "Trabalhamos com comunicação direta, responsabilidade compartilhada e decisões claras.",
+      },
+      {
+        icon: FileText,
+        title: "Candidatura simples",
+        text: "Envie seu currículo e escolha uma das duas vagas abertas.",
+      },
+      {
+        icon: MessageSquareText,
+        title: "Dúvidas específicas",
+        text: "Você pode perguntar sobre os perfis, a modalidade, o processo ou a equipe.",
+      },
+    ],
+    note: "Prepare seu currículo e conte-nos qual das duas vagas combina com seu perfil. Você também pode deixar uma pergunta na página de candidatura.",
+    cta: "Ver vagas",
+  },
 } as const;
 
 type CareersProps = {

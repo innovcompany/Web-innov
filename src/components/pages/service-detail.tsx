@@ -57,6 +57,29 @@ const copy = {
     ctaDesc:
       "Tell us the current context, the need and the constraints. After the assessment we can define a concrete scope.",
   },
+  pt: {
+    breadcrumbAria: "Trilha de navegação",
+    home: "Início",
+    services: "Serviços",
+    service: (index: string) => `Serviço ${index} / 07`,
+    consult: "Consultar sobre este serviço",
+    problemsLabel: "Problemas que resolvemos",
+    problemsTitle: "Quando a operação precisa de uma resposta concreta.",
+    benefits: "Benefícios",
+    includedLabel: "Soluções incluídas",
+    includedTitle: "Escopo adaptado ao contexto do projeto.",
+    scopeLabel: "Escopo e entregas",
+    scopeTitle: "O que pode fazer parte do trabalho.",
+    scopeNote:
+      "O escopo exato é definido após o levantamento. Prazos, garantias ou resultados só são incluídos quando acordados.",
+    possibleScope: "Escopo possível",
+    possibleDeliverables: "Entregas possíveis",
+    processLabel: "Processo de trabalho",
+    faqTitle: "Perguntas frequentes",
+    ctaTitle: "Este serviço atende ao que você precisa?",
+    ctaDesc:
+      "Conte-nos o contexto atual, a necessidade e as restrições. Após o levantamento, poderemos definir um escopo concreto.",
+  },
 } as const;
 
 type ServiceDetailProps = {

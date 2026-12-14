@@ -32,6 +32,13 @@ const copy = {
     rateLimit: "We received several applications from this connection. Please wait one minute.",
     failed: "We could not save your application. Please try again later.",
   },
+  pt: {
+    invalid: "Confira seus dados e o formato do currículo.",
+    file: "Anexe um arquivo PDF ou DOCX de até 10 MB.",
+    rejected: "Não foi possível validar o envio.",
+    rateLimit: "Recebemos várias candidaturas desta conexão. Aguarde um minuto.",
+    failed: "Não foi possível salvar sua candidatura. Tente novamente mais tarde.",
+  },
 } as const;
 
 function failure(message: string, status: number) {

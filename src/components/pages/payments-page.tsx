@@ -109,6 +109,44 @@ const copy = {
     securityNote:
       "Only authorize recurring payments if INNOV has explicitly agreed to them. This website does not request or store your payment details.",
   },
+  pt: {
+    eyebrow: "Pagamentos",
+    title: "Pague em USD ou EUR com simplicidade.",
+    description:
+      "Escolha a moeda e informe na Payoneer o valor que deseja pagar. A transação é concluída fora deste site.",
+    ctaLabel: "Ver opções de pagamento",
+    optionsEyebrow: "Pagamento em duas moedas",
+    optionsTitle: "Selecione a moeda do pagamento",
+    optionsDescription:
+      "Use o link ou escaneie o QR correspondente. Você informa o valor diretamente na Payoneer.",
+    flexibleAmount: "Valor flexível",
+    currencies: {
+      USD: {
+        name: "Dólares americanos",
+        description:
+          "Informe o valor acordado em dólares americanos ao abrir o pagamento na Payoneer.",
+        pay: "Continuar com USD",
+        qrAlt: "Código QR da Payoneer para pagamentos em dólares americanos",
+      },
+      EUR: {
+        name: "Euros",
+        description:
+          "Informe o valor acordado em euros ao abrir o pagamento na Payoneer.",
+        pay: "Continuar com EUR",
+        qrAlt: "Código QR da Payoneer para pagamentos em euros",
+      },
+    },
+    qrCaption: "Escaneie para abrir o pagamento na Payoneer",
+    amountNote: "Informe o valor na moeda indicada.",
+    guidanceTitle: "Antes de confirmar",
+    guidance: [
+      "Combine com a INNOV o valor que será pago.",
+      "Confira a moeda, o valor e os dados do destinatário na Payoneer antes de confirmar.",
+      "Este site não processa pagamentos nem confirma automaticamente o recebimento. Guarde o comprovante.",
+    ],
+    securityNote:
+      "Não autorize pagamentos recorrentes, a menos que tenham sido acordados expressamente com a INNOV. Este site não solicita nem armazena seus dados de pagamento.",
+  },
 } as const satisfies Record<Locale, PaymentCopy>;
 
 const paymentOptions = [

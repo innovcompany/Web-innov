@@ -259,27 +259,45 @@ export const busquedasEn: readonly Busqueda[] = [
   },
 ];
 
+export const busquedasPt: readonly Busqueda[] = [
+  {
+    id: "setter-comercial",
+    title: "Setter de vendas (SDR)",
+    area: "Vendas",
+    seniority: "Júnior · Pleno",
+    modality: "Remoto",
+    summary:
+      "Prospectar e fazer o primeiro contato com potenciais clientes. Você pesquisa empresas, inicia conversas e agenda reuniões para a equipe comercial.",
+    skills: ["Prospecção", "CRM", "Comunicação", "Pesquisa"],
+    idioma: "Inglês profissional",
+  },
+  {
+    id: "closer-ventas",
+    title: "Closer de vendas",
+    area: "Vendas",
+    seniority: "Pleno · Sênior",
+    modality: "Remoto",
+    summary:
+      "Conduzir oportunidades qualificadas, entender os desafios do cliente e fechar contratos de serviços de software com uma abordagem consultiva.",
+    skills: ["Vendas B2B", "Negociação", "CRM", "Propostas"],
+    idioma: "Inglês profissional",
+  },
+];
+
 export function getBusquedas(locale: Locale = "es"): readonly Busqueda[] {
-  return locale === "en" ? busquedasEn : busquedas;
+  const listings = locale === "en" ? busquedasEn : locale === "pt" ? busquedasPt : busquedas;
+  return listings.filter(
+    (busqueda) =>
+      busqueda.id === "setter-comercial" || busqueda.id === "closer-ventas",
+  );
 }
 
 export function getAreasPostulacion(locale: Locale = "es") {
   const list = getBusquedas(locale);
-  return [
-    ...list.map((busqueda) => ({
-      value: busqueda.title,
-      label: `${busqueda.area} · ${busqueda.title}`,
-    })),
-    locale === "en"
-      ? {
-          value: "Other / spontaneous application",
-          label: "Other area / spontaneous application",
-        }
-      : {
-          value: "Otra / Postulación espontánea",
-          label: "Otra área / Postulación espontánea",
-        },
-  ];
+  return list.map((busqueda) => ({
+    value: busqueda.title,
+    label: `${busqueda.area} · ${busqueda.title}`,
+  }));
 }
 
 export const procesoSeleccion = [
@@ -328,6 +346,29 @@ export const procesoSeleccionEn = [
   },
 ] as const;
 
+export const procesoSeleccionPt = [
+  {
+    title: "Candidatura",
+    detail:
+      "Recebemos seu currículo e a vaga de seu interesse. Você não precisa ter tudo definido para falar conosco.",
+  },
+  {
+    title: "Primeira conversa",
+    detail:
+      "Conversamos sobre sua experiência, seus interesses e os projetos dos quais gostaria de participar.",
+  },
+  {
+    title: "Conversa prática",
+    detail:
+      "Uma conversa sobre situações reais de vendas, com espaço para perguntas e sem testes surpresa.",
+  },
+  {
+    title: "Proposta",
+    detail:
+      "Se houver compatibilidade, alinhamos modalidade, responsabilidades e próximos passos com clareza.",
+  },
+] as const;
+
 export const valoresEquipo = [
   "Criterio antes que velocidad",
   "Aprendizaje continuo",
@@ -342,10 +383,25 @@ export const valoresEquipoEn = [
   "Autonomy with support",
 ] as const;
 
+export const valoresEquipoPt = [
+  "Critério antes da velocidade",
+  "Aprendizado contínuo",
+  "Comunicação direta",
+  "Autonomia com apoio",
+] as const;
+
 export function getProcesoSeleccion(locale: Locale = "es") {
-  return locale === "en" ? procesoSeleccionEn : procesoSeleccion;
+  return locale === "en"
+    ? procesoSeleccionEn
+    : locale === "pt"
+      ? procesoSeleccionPt
+      : procesoSeleccion;
 }
 
 export function getValoresEquipo(locale: Locale = "es") {
-  return locale === "en" ? valoresEquipoEn : valoresEquipo;
+  return locale === "en"
+    ? valoresEquipoEn
+    : locale === "pt"
+      ? valoresEquipoPt
+      : valoresEquipo;
 }

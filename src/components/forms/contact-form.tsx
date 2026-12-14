@@ -145,6 +145,53 @@ const copy = {
       acepta: "You must accept the privacy policy.",
     },
   },
+  pt: {
+    formTitle: "Formulário de contato",
+    required: "* obrigatório",
+    name: "Nome completo",
+    namePlaceholder: "Seu nome",
+    company: "Empresa",
+    companyPlaceholder: "Nome da empresa",
+    email: "E-mail",
+    emailPlaceholder: "nome@empresa.com",
+    phone: "Telefone",
+    phonePlaceholder: "+55 11 0000 0000",
+    service: "Serviço de interesse",
+    servicePlaceholder: "Escolha uma opção",
+    message: "Descrição do projeto",
+    messagePlaceholder:
+      "Conte-nos do que você precisa, o que já tem e o que gostaria de alcançar.",
+    messageHelp: "Mínimo de 20 caracteres.",
+    privacyPrefix: "Aceito a ",
+    privacyLink: "política de privacidade",
+    privacySuffix: " e o tratamento dos meus dados para responder a esta consulta.",
+    submit: "Enviar consulta",
+    sending: "Enviando consulta…",
+    successTitle: "Recebemos sua consulta.",
+    successBodyBefore: "Ela foi registrada com o número de referência ",
+    successBodyAfter:
+      ". Nossa equipe vai analisá-la e responder ao e-mail informado.",
+    again: "Enviar outra consulta",
+    footerNote:
+      "Seus dados são armazenados em nosso sistema e não são compartilhados com terceiros.",
+    whatsappPrefix: "Você também pode falar conosco pelo ",
+    whatsappSuffix: ".",
+    fixFields: "Revise os campos destacados antes de enviar.",
+    genericError: "Não foi possível registrar a consulta. Tente novamente.",
+    connectionError:
+      "Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.",
+    errors: {
+      nombre: "Informe seu nome completo.",
+      nombreLong: "O nome é muito longo.",
+      empresa: "O nome da empresa é muito longo.",
+      email: "Informe um e-mail válido.",
+      telefono: "Informe um telefone válido.",
+      servicio: "Escolha o serviço de seu interesse.",
+      mensaje: "Conte-nos mais sobre o projeto (mínimo de 20 caracteres).",
+      mensajeLong: "A mensagem ultrapassa 2.000 caracteres.",
+      acepta: "Você precisa aceitar a política de privacidade.",
+    },
+  },
 } as const;
 
 function readUtmParam(
@@ -311,12 +358,12 @@ export function ContactForm({
       if (!response.ok || !payload || payload.ok !== true) {
         const fieldErrors = payload && "fieldErrors" in payload ? payload.fieldErrors : undefined;
         if (fieldErrors) {
-          if (locale === "en") {
-            // El servidor responde en español; en inglés usamos los mensajes
-            // equivalentes del cliente a partir de las claves.
+          if (locale !== "es") {
+            // El servidor responde en español; los demás idiomas usan mensajes
+            // localizados del cliente a partir de las claves.
             const localized: FieldErrors = {};
             for (const key of Object.keys(fieldErrors) as (keyof FormValues)[]) {
-              const fallback = validate(values, "en")[key];
+              const fallback = validate(values, locale)[key];
               if (fallback) localized[key] = fallback;
             }
             setErrors(localized);

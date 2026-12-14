@@ -1,12 +1,10 @@
 import {
-  ArrowRight,
   ArrowUpRight,
   BriefcaseBusiness,
   Check,
   Clock3,
   Languages,
   MapPin,
-  Sparkles,
 } from "lucide-react";
 
 import { CareerForm } from "@/components/forms/career-form";
@@ -14,7 +12,6 @@ import { Reveal } from "@/components/motion/reveal";
 import { ScrollDrift } from "@/components/motion/scroll-drift";
 import { TiltCard } from "@/components/motion/tilt-card";
 import { PageHero } from "@/components/pages/page-hero";
-import { ButtonLink } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import {
   getBusquedas,
@@ -31,18 +28,14 @@ const copy = {
       "Buscamos personas curiosas, con criterio y ganas de aprender. No hace falta encajar en una lista cerrada de tecnologías: nos adaptamos al problema y al equipo.",
     heroCta: "Ver búsquedas",
     searchesEyebrow: "Búsquedas abiertas",
-    searchesTitle: "Perfiles que nos interesan hoy.",
+    searchesTitle: "Dos roles comerciales.",
     searchesDescription:
-      "Buscamos distintos niveles y recorridos. Si no ves tu rol exacto, también podés dejar una postulación espontánea. Todos los puestos requieren inglés profesional.",
+      "Por el momento recibimos postulaciones únicamente para Setter comercial y Closer de ventas. Ambos puestos requieren inglés profesional.",
     badge: "Postulaciones abiertas",
     languageStrong: "Inglés profesional requerido",
     languageText:
       "para todos los puestos. Trabajamos con clientes y equipos internacionales.",
     apply: "Postularme",
-    spontaneousTitle: "¿No ves tu perfil exacto?",
-    spontaneousText:
-      "También recibimos postulaciones espontáneas. Contanos qué te gustaría hacer y qué podés aportar al equipo.",
-    spontaneousCta: "Postulación espontánea",
     processLabel: "Proceso",
     processTitle: "Sin pruebas sorpresa.",
     processDescription:
@@ -50,12 +43,12 @@ const copy = {
     applicationLabel: "Postulación",
     applicationTitle: "Contanos quién sos.",
     applicationDescription:
-      "Completá tus datos, elegí el área que te interesa y adjuntá tu currículum. La postulación queda guardada de forma privada para que el equipo pueda revisarla.",
+      "Completá tus datos, elegí una de las dos búsquedas y adjuntá tu currículum. La postulación queda guardada de forma privada para que el equipo pueda revisarla.",
     bullets: [
       "No hace falta tener todo el recorrido definido.",
       "Valoramos criterio, curiosidad y comunicación clara.",
       "Inglés profesional es requisito para todos los puestos.",
-      "Podés dejar una pregunta sobre el rol o el proceso.",
+      "Podés dejar una pregunta sobre el puesto o el proceso.",
     ],
   },
   en: {
@@ -65,18 +58,14 @@ const copy = {
       "We look for curious people with judgement and a desire to learn. You don't need to fit a closed list of technologies: we adapt to the problem and the team.",
     heroCta: "See openings",
     searchesEyebrow: "Open roles",
-    searchesTitle: "Profiles that interest us today.",
+    searchesTitle: "Two commercial roles.",
     searchesDescription:
-      "We look for different levels and backgrounds. If you don't see your exact role, you can also send a spontaneous application. All roles require professional English.",
+      "At the moment, we are accepting applications exclusively for Sales Setter and Sales Closer. Both roles require professional English.",
     badge: "Applications open",
     languageStrong: "Professional English required",
     languageText:
       "for all roles. We work with international clients and teams.",
     apply: "Apply",
-    spontaneousTitle: "Don't see your exact profile?",
-    spontaneousText:
-      "We also accept spontaneous applications. Tell us what you'd like to do and what you can bring to the team.",
-    spontaneousCta: "Spontaneous application",
     processLabel: "Process",
     processTitle: "No surprise tests.",
     processDescription:
@@ -84,12 +73,42 @@ const copy = {
     applicationLabel: "Application",
     applicationTitle: "Tell us who you are.",
     applicationDescription:
-      "Complete your details, choose the area that interests you and attach your CV. Your application is stored privately for the team to review.",
+      "Complete your details, choose one of the two openings and attach your CV. Your application is stored privately for the team to review.",
     bullets: [
       "You don't need to have your whole path defined.",
       "We value judgement, curiosity and clear communication.",
       "Professional English is a requirement for all roles.",
-      "You can leave a question about the role or the process.",
+      "You can leave a question about the position or the process.",
+    ],
+  },
+  pt: {
+    heroEyebrow: "Talentos",
+    heroTitle: "Faça parte de uma equipe que entende de negócios e vendas.",
+    heroDescription:
+      "Estamos buscando pessoas para atuar na prospecção e no fechamento de vendas de soluções de software. As duas vagas exigem inglês profissional.",
+    heroCta: "Ver vagas",
+    searchesEyebrow: "Vagas abertas",
+    searchesTitle: "Duas funções comerciais.",
+    searchesDescription:
+      "No momento, estamos recebendo candidaturas exclusivamente para Setter de vendas e Closer de vendas.",
+    badge: "Candidaturas abertas",
+    languageStrong: "Inglês profissional obrigatório",
+    languageText:
+      "para as duas vagas. Trabalhamos com clientes e equipes internacionais.",
+    apply: "Candidatar-se",
+    processLabel: "Processo",
+    processTitle: "Um processo claro e direto.",
+    processDescription:
+      "Queremos conhecer sua experiência, sua forma de se comunicar e como conduz conversas comerciais. Você também poderá conhecer como trabalhamos.",
+    applicationLabel: "Candidatura",
+    applicationTitle: "Conte-nos sobre você.",
+    applicationDescription:
+      "Preencha seus dados, escolha uma das duas vagas e anexe seu currículo. A candidatura fica armazenada de forma privada para análise da equipe.",
+    bullets: [
+      "Você pode se candidatar para Setter ou Closer de vendas.",
+      "Valorizamos comunicação clara, responsabilidade e iniciativa.",
+      "Inglês profissional é obrigatório.",
+      "Você pode deixar uma pergunta sobre a vaga ou o processo.",
     ],
   },
 } as const;
@@ -229,28 +248,6 @@ export function CareersPage({ locale = "es" }: CareersPageProps) {
             ))}
           </div>
 
-          <Reveal delay={120}>
-            <div className="tech-corners relative mt-6 flex flex-col gap-5 overflow-hidden rounded-2xl border border-line bg-white/[0.025] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-              <div className="flex items-start gap-3">
-                <Sparkles
-                  className="mt-0.5 h-5 w-5 shrink-0 text-brand-yellow"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="text-sm font-medium text-paper">
-                    {t.spontaneousTitle}
-                  </p>
-                  <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted">
-                    {t.spontaneousText}
-                  </p>
-                </div>
-              </div>
-              <ButtonLink href="#postulacion" className="shrink-0">
-                {t.spontaneousCta}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </ButtonLink>
-            </div>
-          </Reveal>
         </div>
       </section>
 

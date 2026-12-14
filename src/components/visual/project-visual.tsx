@@ -77,6 +77,28 @@ const labels: Record<Locale, Labels> = {
     done: "completed",
     adminAccess: "admin access",
   },
+  pt: {
+    demo: "demonstração",
+    dashboardLabel: "painel · operações",
+    open: "abertos",
+    inProgress: "em andamento",
+    closed: "concluídos",
+    activity: "atividade",
+    pipelineLabel: "fluxo · automação",
+    request: "solicitação",
+    validation: "validação",
+    assignment: "atribuição",
+    notification: "notificação",
+    waiting: "aguardando",
+    portalLabel: "portal · consultas",
+    name: "nome",
+    email: "e-mail",
+    message: "mensagem",
+    send: "enviar consulta",
+    received: "recebida",
+    done: "concluída",
+    adminAccess: "acesso admin",
+  },
 };
 
 function Shell({

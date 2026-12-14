@@ -161,6 +161,53 @@ export const nosotrosEn: NosotrosContent = {
   },
 };
 
+export const nosotrosPt: NosotrosContent = {
+  eyebrow: "Quem somos",
+  title: "Uma equipe de engenharia com visão de negócios.",
+  intro:
+    "A INNOV é uma equipe de engenharia de software. Ajudamos organizações a transformar ideias, processos e desafios concretos em sistemas digitais confiáveis, com suporte técnico contínuo.",
+  body: [
+    "Não começamos pela tecnologia: primeiro entendemos o que sua empresa faz, onde perde tempo e quais informações são necessárias para decidir melhor. Só então escolhemos as ferramentas.",
+    "Não temos uma tecnologia única nem um serviço fechado. Trabalhamos com tecnologias atuais e arquiteturas comprovadas, adaptando-nos à linguagem, plataforma ou sistema existente. Se a tecnologia ficou ultrapassada ou difícil de manter, nós a modernizamos sem interromper a operação.",
+    "Desenvolvemos com padrões profissionais de engenharia —código tipado, revisões, testes e documentação— e continuamos após o lançamento com monitoramento, atualizações, backups e melhorias mensais.",
+  ],
+  identidad:
+    "Engenharia de software sob medida e suporte técnico contínuo. Cuidamos do sistema de ponta a ponta: da primeira ideia à manutenção mensal.",
+  mision:
+    "Ajudar empresas e organizações a transformar processos e desafios em sistemas digitais claros, eficientes e sustentáveis, sem dependência de uma tecnologia específica.",
+  vision:
+    "Ser o parceiro tecnológico de referência para organizações que desejam crescer sobre bases digitais sólidas, com soluções próprias e decisões bem fundamentadas.",
+  filosofia:
+    "A tecnologia tem valor quando resolve um problema real. Preferimos soluções simples, mensuráveis e fáceis de manter à complexidade desnecessária.",
+  valores: [
+    { title: "Clareza", description: "Explicamos o que fazemos, como e por quê. Sem caixas-pretas nem promessas vazias." },
+    { title: "Rigor técnico", description: "Arquitetura, tipagem, testes e documentação fazem parte do trabalho, não são extras." },
+    { title: "Compromisso", description: "Tratamos prazos e qualidade como nossa responsabilidade." },
+    { title: "Evolução", description: "Projetamos sistemas que podem crescer sem precisar ser reescritos todos os anos." },
+    { title: "Transparência", description: "Compartilhamos o estado real do projeto, os riscos e as decisões." },
+    { title: "Colaboração", description: "Trabalhamos junto à equipe do cliente, não em paralelo." },
+  ],
+  formaDeTrabajar: [
+    "Ouvimos antes de propor: entendemos o negócio, as restrições e os objetivos.",
+    "Escolhemos tecnologias atuais e arquiteturas comprovadas e definimos escopo e prioridades por escrito.",
+    "Desenvolvemos em ciclos curtos, com entregas visíveis e ajustes contínuos.",
+    "Documentamos as decisões técnicas para que o sistema não dependa de uma única pessoa.",
+    "Oferecemos suporte técnico contínuo, monitoramento, atualizações, backups e melhorias planejadas.",
+  ],
+  soporte: {
+    eyebrow: "Suporte contínuo",
+    title: "Um sistema não termina quando é publicado.",
+    description:
+      "O suporte técnico é parte central do nosso trabalho: um plano mensal com monitoramento, atualizações, backups e melhorias. Assim, a solução continua confiável enquanto seu negócio evolui.",
+    items: [
+      "Monitoramento e alertas para identificar problemas antes que afetem a operação.",
+      "Atualizações de segurança e manutenção preventiva.",
+      "Backups, recuperação e documentação de cada intervenção.",
+      "Horas mensais para melhorias e novas necessidades.",
+    ],
+  },
+};
+
 export function getNosotros(locale: Locale = "es"): NosotrosContent {
-  return locale === "en" ? nosotrosEn : nosotros;
+  return locale === "en" ? nosotrosEn : locale === "pt" ? nosotrosPt : nosotros;
 }

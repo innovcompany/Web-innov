@@ -16,7 +16,7 @@ export function isPostulacion(value: unknown): value is Postulacion {
     typeof value.cvPath === "string" &&
     typeof value.cvFileName === "string" &&
     typeof value.cvSize === "number" &&
-    (value.locale === "es" || value.locale === "en") &&
+    (value.locale === "es" || value.locale === "en" || value.locale === "pt") &&
     isEstadoPostulacion(value.estado) &&
     typeof value.privacidadVersion === "string" &&
     typeof value.aceptadoEn === "string" &&

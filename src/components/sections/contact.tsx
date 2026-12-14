@@ -63,6 +63,28 @@ const copy = {
       "If there is a match, we set up a conversation to define scope.",
     ],
   },
+  pt: {
+    eyebrow: "Contato",
+    titleLead: "Vamos conversar sobre seu ",
+    titleAccent: "projeto.",
+    description:
+      "Conte-nos do que você precisa. Se o projeto estiver alinhado ao nosso trabalho, proporemos um próximo passo concreto.",
+    whatsappValue: "Fale conosco diretamente",
+    phoneLabel: "Telefone",
+    baseLabel: "Base",
+    noChannels:
+      "Os canais diretos não estão configurados. Você pode enviar sua consulta pelo formulário.",
+    noWhatsapp:
+      "O WhatsApp não está disponível. Você pode enviar um e-mail ou usar o formulário.",
+    noEmail:
+      "O e-mail não está disponível. Você pode falar conosco pelo WhatsApp ou usar o formulário.",
+    next: "O que acontece depois",
+    steps: [
+      "Recebemos sua consulta e atribuímos um número de referência.",
+      "Analisamos a mensagem e respondemos ao e-mail informado.",
+      "Se houver compatibilidade, agendamos uma conversa para definir o escopo.",
+    ],
+  },
 } as const;
 
 type ContactProps = {

@@ -173,6 +173,78 @@ export const privacyLegal: Readonly<Record<Locale, LegalDocument>> = {
     disclaimer:
       "This document is an informative baseline and does not replace specific legal advice. Before publishing the site permanently, review by a legal professional is recommended.",
   },
+  pt: {
+    title: "Política de privacidade",
+    updated: "Última atualização: dezembro de 2026",
+    back: "Voltar ao início",
+    versionLabel: "Versão",
+    intro: [
+      "Esta política descreve como a INNOV.company trata os dados pessoais enviados pelos formulários de contato e candidatura deste site.",
+    ],
+    sections: [
+      {
+        heading: "1. Dados coletados",
+        paragraphs: ["Ao preencher o formulário de contato, recebemos:"],
+        bullets: [
+          "Nome completo.",
+          "Empresa (opcional).",
+          "E-mail.",
+          "Telefone (opcional).",
+          "Serviço de interesse e descrição do projeto.",
+        ],
+      },
+      {
+        paragraphs: [
+          "Ao enviar uma candidatura, recebemos seu nome, e-mail, telefone (opcional), vaga de interesse, mensagem (opcional), currículo em PDF ou DOCX e o registro de aceitação desta política.",
+          "Registramos a data e hora do consentimento, a versão da política e a referência a esta página. Também registramos dados técnicos mínimos, como agente do usuário e um hash do endereço IP, usados exclusivamente para segurança e prevenção de abusos.",
+        ],
+      },
+      {
+        heading: "2. Finalidade do tratamento",
+        paragraphs: [
+          "Usamos os dados de contato para responder à sua consulta e avaliar o projeto. Usamos os dados da candidatura e o currículo para avaliar seu perfil e entrar em contato sobre oportunidades profissionais. Não utilizamos essas informações para publicidade direcionada ou envios em massa.",
+        ],
+      },
+      {
+        heading: "3. Retenção",
+        paragraphs: [
+          "Mantemos as consultas pelo tempo necessário para atendê-las e conduzir eventual relação comercial, ou até que você solicite a exclusão. Candidaturas e currículos são mantidos por até 12 meses e depois excluídos automaticamente do banco de dados e do armazenamento privado.",
+        ],
+      },
+      {
+        heading: "4. Compartilhamento com terceiros",
+        paragraphs: [
+          "Não vendemos nem cedemos dados pessoais para fins comerciais. Utilizamos provedores de infraestrutura e armazenamento, como Supabase e Cloudflare, somente para operar o site, guardar informações e protegê-las. O acesso é limitado à equipe autorizada da INNOV.",
+        ],
+      },
+      {
+        heading: "5. Cookies",
+        paragraphs: [
+          "Este site não utiliza cookies de publicidade nem ferramentas de análise de terceiros. São utilizados apenas cookies técnicos essenciais ao painel administrativo, acessível exclusivamente à equipe autorizada.",
+        ],
+      },
+      {
+        heading: "6. Segurança",
+        paragraphs: [
+          "Aplicamos medidas razoáveis para proteger as informações: validação no servidor, acesso restrito ao painel administrativo, currículos em armazenamento privado sem acesso público, links temporários para download, conexões criptografadas em produção e limitação de envios para prevenir abusos.",
+        ],
+      },
+      {
+        heading: "7. Seus direitos",
+        paragraphs: [
+          "Você pode solicitar acesso, correção ou exclusão dos seus dados, bem como se opor ao tratamento, entrando em contato conosco. Responderemos em prazo razoável.",
+        ],
+      },
+      {
+        heading: "8. Alterações",
+        paragraphs: [
+          "Podemos atualizar esta política para refletir mudanças no site ou na legislação aplicável. A data da última atualização aparece no início desta página.",
+        ],
+      },
+    ],
+    disclaimer:
+      "Este documento tem caráter informativo e não substitui aconselhamento jurídico específico. Recomenda-se a revisão por um profissional do direito antes da publicação definitiva do site.",
+  },
 };
 
 export const termsLegal: Readonly<Record<Locale, LegalDocument>> = {
@@ -307,5 +379,71 @@ export const termsLegal: Readonly<Record<Locale, LegalDocument>> = {
     ],
     disclaimer:
       "This document is an informative baseline and does not replace specific legal advice. Before publishing the site permanently, review by a legal professional is recommended.",
+  },
+  pt: {
+    title: "Termos de uso",
+    updated: "Última atualização: dezembro de 2026",
+    back: "Voltar ao início",
+    intro: [
+      "Estes termos regulam o uso do site da INNOV.company. Ao navegar, você aceita as condições descritas. Se não concordar, pedimos que não utilize o site.",
+    ],
+    sections: [
+      {
+        heading: "1. Objetivo",
+        paragraphs: [
+          "O site apresenta informações sobre os serviços de desenvolvimento de software, sistemas, automações, integrações e consultoria oferecidos pela INNOV.company e permite o envio de consultas por formulário.",
+        ],
+      },
+      {
+        heading: "2. Uso permitido",
+        paragraphs: [
+          "Você se compromete a utilizar o site de forma lícita e a não prejudicar seu funcionamento, interferir com outros usuários ou tentar acessar áreas restritas sem autorização.",
+        ],
+      },
+      {
+        heading: "3. Informações publicadas",
+        paragraphs: [
+          "O conteúdo é informativo e não constitui uma oferta vinculante. Os projetos próprios da INNOV são produtos desenvolvidos e utilizados por nós; as demonstrações internas são identificadas e utilizam dados fictícios. Não publicamos dados de clientes. Propostas comerciais são formalizadas separadamente.",
+        ],
+      },
+      {
+        heading: "4. Propriedade intelectual",
+        paragraphs: [
+          "A marca, os textos, o design, o código e os elementos gráficos pertencem à INNOV.company ou são utilizados com autorização. Não é permitida sua reprodução sem consentimento prévio, salvo nos casos previstos em lei.",
+        ],
+      },
+      {
+        heading: "5. Links externos",
+        paragraphs: [
+          "O site pode conter links para plataformas de terceiros. Não somos responsáveis pelo conteúdo, disponibilidade ou políticas de privacidade dessas plataformas.",
+        ],
+      },
+      {
+        heading: "6. Disponibilidade",
+        paragraphs: [
+          "Buscamos manter o site disponível e atualizado, mas não garantimos ausência de interrupções, erros ou indisponibilidade técnica.",
+        ],
+      },
+      {
+        heading: "7. Limitação de responsabilidade",
+        paragraphs: [
+          "Na medida permitida por lei, a INNOV.company não será responsável por danos decorrentes do uso ou da impossibilidade de uso do site. Esta limitação não afeta direitos irrenunciáveis dos consumidores.",
+        ],
+      },
+      {
+        heading: "8. Alterações",
+        paragraphs: [
+          "Podemos atualizar estes termos a qualquer momento. A versão vigente é a publicada nesta página, com sua data de atualização.",
+        ],
+      },
+      {
+        heading: "9. Contato e legislação aplicável",
+        paragraphs: [
+          "Para dúvidas sobre estes termos, entre em contato conosco. A interpretação destes termos é regida pelas leis da República Argentina.",
+        ],
+      },
+    ],
+    disclaimer:
+      "Este documento tem caráter informativo e não substitui aconselhamento jurídico específico. Recomenda-se a revisão por um profissional do direito antes da publicação definitiva do site.",
   },
 };

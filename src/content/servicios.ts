@@ -268,8 +268,112 @@ export const serviciosEn: readonly Servicio[] = [
   },
 ] as const;
 
+const serviciosPtText: ReadonlyArray<
+  Omit<Servicio, "id" | "index" | "icon" | "stack">
+> = [
+  {
+    slug: "desenvolvimento-web",
+    title: "Desenvolvimento web",
+    short: "Sites e plataformas rápidos, acessíveis e feitos sob medida.",
+    description:
+      "Desenvolvemos sites corporativos, páginas de campanha e aplicações web com foco em desempenho, acessibilidade e identidade visual própria. Cada interface é criada do zero, com arquitetura preparada para crescer.",
+    entregables: [
+      "Design de interface e sistema visual",
+      "Desenvolvimento com Next.js e React",
+      "Otimização de desempenho e SEO técnico",
+      "Publicação e entrada em produção",
+    ],
+  },
+  {
+    slug: "sistemas-personalizados",
+    title: "Sistemas de gestão sob medida",
+    short: "Painéis, backoffices e ferramentas internas para organizar a operação.",
+    description:
+      "Projetamos sistemas que se adaptam à forma como sua empresa trabalha. Modelamos processos, funções e permissões para disponibilizar informações com rastreabilidade e relatórios claros.",
+    entregables: [
+      "Levantamento de processos e dados",
+      "Modelo de usuários, funções e permissões",
+      "Painéis operacionais e relatórios",
+      "Treinamento e documentação",
+    ],
+  },
+  {
+    slug: "automacao",
+    title: "Automação",
+    short: "Menos tarefas repetitivas, mais tempo para decidir.",
+    description:
+      "Identificamos tarefas manuais e as transformamos em fluxos automáticos: geração de documentos, sincronização de dados, notificações e processos programados. Cada automação é monitorada.",
+    entregables: [
+      "Mapeamento de processos e oportunidades",
+      "Integrações com ferramentas existentes",
+      "Alertas e monitoramento de execuções",
+      "Documentação de cada fluxo",
+    ],
+  },
+  {
+    slug: "integracoes",
+    title: "Integrações tecnológicas",
+    short: "Sistemas conectados e dados fluindo sem atritos.",
+    description:
+      "Conectamos plataformas que hoje trabalham isoladas: ERPs, CRMs, meios de pagamento, mensageria e serviços externos. Planejamos tratamento de erros, novas tentativas e contratos de dados explícitos.",
+    entregables: [
+      "Desenho de contratos e fluxos de dados",
+      "Integração de APIs e webhooks",
+      "Sincronização e reconciliação",
+      "Observabilidade e alertas",
+    ],
+  },
+  {
+    slug: "codigo-aberto",
+    title: "Soluções de código aberto",
+    short: "Tecnologia aberta, implementada com critério profissional.",
+    description:
+      "Implementamos, personalizamos e mantemos ferramentas de código aberto quando oferecem vantagens reais: menor dependência de fornecedores, controle dos dados e flexibilidade.",
+    entregables: [
+      "Avaliação de alternativas",
+      "Implantação e infraestrutura",
+      "Personalização e desenvolvimento de módulos",
+      "Suporte e atualizações",
+    ],
+  },
+  {
+    slug: "suporte-tecnico",
+    title: "Suporte técnico e evolução",
+    short: "Uma equipe técnica disponível todos os meses, com prazos de resposta acordados.",
+    description:
+      "O suporte mantém o sistema confiável ao longo do tempo. Oferecemos planos mensais com monitoramento, atualizações de segurança, backups, atendimento de incidentes e horas para melhorias contínuas.",
+    entregables: [
+      "Monitoramento e alertas",
+      "Atualizações de segurança",
+      "Backups e recuperação",
+      "Horas mensais para melhorias",
+    ],
+  },
+  {
+    slug: "consultoria-tecnologica",
+    title: "Consultoria tecnológica",
+    short: "Decisões técnicas alinhadas aos objetivos do negócio.",
+    description:
+      "Apoiamos decisões de arquitetura, escolha de tecnologias e planejamento. Avaliamos o cenário atual, identificamos riscos e elaboramos um roteiro realista, priorizando impacto e sustentabilidade.",
+    entregables: [
+      "Auditoria técnica",
+      "Diagnóstico e riscos",
+      "Roteiro priorizado",
+      "Acompanhamento da execução",
+    ],
+  },
+];
+
+export const serviciosPt: readonly Servicio[] = servicios.map(
+  (service, index) => ({
+    ...service,
+    ...serviciosPtText[index],
+    stack: service.stack,
+  }),
+);
+
 export function getServicios(locale: Locale = "es"): readonly Servicio[] {
-  return locale === "en" ? serviciosEn : servicios;
+  return locale === "en" ? serviciosEn : locale === "pt" ? serviciosPt : servicios;
 }
 
 export function getServicio(
@@ -295,7 +399,9 @@ export function getServicioOptions(locale: Locale = "es") {
   const other =
     locale === "en"
       ? { value: "otro", label: "Other / not defined yet" }
-      : { value: "otro", label: "Otro / no lo tengo definido todavía" };
+      : locale === "pt"
+        ? { value: "otro", label: "Outro / ainda não definido" }
+        : { value: "otro", label: "Otro / no lo tengo definido todavía" };
 
   return [
     ...getServicios(locale).map((servicio) => ({

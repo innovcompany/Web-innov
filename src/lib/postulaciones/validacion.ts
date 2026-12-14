@@ -10,7 +10,7 @@ const postulacionSchema = z.object({
   telefono: z.string().trim().max(40),
   area: z.string().trim().min(2).max(120),
   mensaje: z.string().trim().max(2000),
-  locale: z.enum(["es", "en"]),
+  locale: z.enum(["es", "en", "pt"]),
   consentimiento: z.literal("true"),
   website: z.string().max(0),
 });
@@ -43,7 +43,8 @@ export function validarDatosPostulacion(
     consentimiento: getTextField(formData, "privacyAccepted"),
     website: getTextField(formData, "website"),
   };
-  const locale: Locale = raw.locale === "en" ? "en" : "es";
+  const locale: Locale =
+    raw.locale === "en" || raw.locale === "pt" ? raw.locale : "es";
   const parsed = postulacionSchema.safeParse(raw);
 
   if (!parsed.success) return { success: false, locale };

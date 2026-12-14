@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { ScrollDrift } from "@/components/motion/scroll-drift";
+import { HomeLanguagePicker } from "@/components/layout/home-language-picker";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { ButtonLink } from "@/components/ui/button";
 import { HeroCanvas } from "@/components/visual/hero-canvas";
@@ -41,6 +42,23 @@ const copy = {
     location: "Argentina · Remote projects",
     stack: "Tailored stack",
     support: "Ongoing support",
+  },
+  pt: {
+    badge: "Software sob medida",
+    meta: "Tecnologia atual · Stack sob medida",
+    title: [
+      { text: "Software sob medida," },
+      { text: "sem limites.", className: "text-gradient" },
+    ],
+    description:
+      "Trabalhamos com tecnologias atuais e com a stack de que seu negócio realmente precisa. Se você já tem um sistema, nós o integramos e modernizamos sem interromper sua operação.",
+    primaryCta: "Vamos conversar sobre seu projeto",
+    secondaryCta: "Conheça nossas capacidades",
+    thinkAria: "Saiba como pensamos",
+    think: "Saiba como pensamos",
+    location: "Argentina · Projetos remotos",
+    stack: "Stack sob medida",
+    support: "Suporte contínuo",
   },
 } as const;
 
@@ -183,6 +201,9 @@ export function Hero({ locale = "es" }: HeroProps) {
             <span>{t.stack}</span>
             <span>{t.support}</span>
           </div>
+        </div>
+        <div className="mt-4 flex justify-end">
+          <HomeLanguagePicker locale={locale} />
         </div>
       </div>
     </section>

@@ -65,6 +65,27 @@ const ui: Record<Locale, UiCopy> = {
     otherProjects: "Other projects",
     home: "Home",
   },
+  pt: {
+    skip: "Pular para o conteúdo",
+    navLabel: "Navegação principal",
+    navMobile: "Navegação móvel",
+    menuOpen: "Abrir menu",
+    menuClose: "Fechar menu",
+    menuDialog: "Menu móvel",
+    talk: "Vamos conversar",
+    contact: "Contato",
+    sections: "Seções",
+    navigation: "Navegação",
+    services: "Serviços",
+    rights: "Todos os direitos reservados",
+    backToTop: "Voltar ao topo",
+    loading: "Carregando…",
+    language: "Idioma",
+    switchTo: "Ver em português",
+    whatsapp: "Fale conosco pelo WhatsApp",
+    otherProjects: "Outros projetos",
+    home: "Início",
+  },
 };
 
 export function getUi(locale: Locale = "es"): UiCopy {

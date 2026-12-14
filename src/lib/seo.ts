@@ -40,8 +40,8 @@ export function websiteJsonLd(locale: Locale = "es"): Record<string, unknown> {
     "@type": "WebSite",
     "@id": `${site.url}/#sitio`,
     name: site.legalName,
-    url: locale === "en" ? `${site.url}/en` : site.url,
-    inLanguage: locale === "en" ? "en-US" : "es-AR",
+    url: locale === "es" ? site.url : `${site.url}/${locale}`,
+    inLanguage: locale === "en" ? "en-US" : locale === "pt" ? "pt-BR" : "es-AR",
     publisher: { "@id": `${site.url}/#organizacion` },
   };
 }
@@ -75,7 +75,7 @@ export function serviceJsonLd(
     name: service.title,
     description,
     url,
-    inLanguage: locale === "en" ? "en-US" : "es-AR",
+    inLanguage: locale === "en" ? "en-US" : locale === "pt" ? "pt-BR" : "es-AR",
     provider: { "@id": `${getSite(locale).url}/#organizacion` },
   };
 }

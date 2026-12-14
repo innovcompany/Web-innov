@@ -68,6 +68,30 @@ const copy = {
     call: "Let's schedule a call",
     others: "Other projects",
   },
+  pt: {
+    breadcrumbAria: "Trilha de navegação",
+    home: "Início",
+    projects: "Projetos",
+    talk: "Vamos conversar sobre seu projeto",
+    back: "Voltar aos projetos",
+    approach: "A abordagem",
+    scopeDemo: "O que demonstra",
+    scopeOwn: "O que inclui",
+    sheet: "Ficha",
+    type: "Tipo",
+    data: "Dados da demonstração",
+    capabilities: "Recursos",
+    stack: "Tecnologias",
+    demoNamespace:
+      "Este projeto faz parte do laboratório interno da INNOV: uma demonstração com dados fictícios. Não representa um cliente nem resultados reais.",
+    ownNamespace:
+      "Produto próprio da INNOV. Nós o projetamos, desenvolvemos e mantemos com o mesmo padrão aplicado a cada projeto. Não expõe dados de clientes.",
+    demoAsk:
+      "Quer ver uma demonstração ou adaptar esta ideia à sua operação?",
+    ownAsk: "Quer desenvolver um produto semelhante para seu negócio?",
+    call: "Vamos agendar uma conversa",
+    others: "Outros projetos",
+  },
 } as const;
 
 type ProjectDetailProps = {

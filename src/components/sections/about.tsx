@@ -24,6 +24,15 @@ const copy = {
     method: "How we work",
     methodKicker: "Method, not improvisation",
   },
+  pt: {
+    titleLead: "Uma equipe de engenharia com visão de ",
+    titleAccent: "negócios.",
+    pillars: ["Missão", "Visão", "Filosofia"],
+    values: "Valores",
+    valuesIntro: "O que sustenta cada decisão que tomamos.",
+    method: "Como trabalhamos",
+    methodKicker: "Método, não improvisação",
+  },
 } as const;
 
 type AboutProps = {

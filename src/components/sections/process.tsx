@@ -27,6 +27,15 @@ const copy = {
     current: "Current stage",
     stagesAria: "Process stages",
   },
+  pt: {
+    eyebrow: "Metodologia",
+    titleLead: "Um processo claro, da ideia à ",
+    titleAccent: "evolução.",
+    description:
+      "Cinco etapas que organizam o trabalho e reduzem o risco de construir algo desnecessário.",
+    current: "Etapa atual",
+    stagesAria: "Etapas do processo",
+  },
 } as const;
 
 type ProcessProps = {

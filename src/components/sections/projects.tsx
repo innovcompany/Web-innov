@@ -39,6 +39,21 @@ const copy = {
       "We do not publish client names, data or screenshots. Confidentiality is part of the service. The projects you see are ours: we build them, use them and maintain them with the same standard we offer.",
     cta: "Let's talk about your project",
   },
+  pt: {
+    eyebrow: "Projetos",
+    titleLead: "Produtos ",
+    titleAccent: "próprios",
+    titleTail: " e laboratório.",
+    description:
+      "Desenvolvemos nossos próprios produtos com o mesmo padrão aplicado aos projetos de clientes. Também exploramos ideias em demonstrações internas claramente identificadas.",
+    badge: "Projetos próprios + demonstrações",
+    detail: "Ver detalhes",
+    detailAria: (title: string) => `Ver detalhes de ${title}`,
+    confidentiality: "Confidencialidade em primeiro lugar",
+    confidentialityText:
+      "Não publicamos nomes, dados ou capturas de clientes. A confidencialidade faz parte do serviço. Os projetos exibidos são nossos: desenvolvemos, utilizamos e mantemos cada um com o padrão que oferecemos.",
+    cta: "Vamos conversar sobre seu projeto",
+  },
 } as const;
 
 type ProjectsProps = {

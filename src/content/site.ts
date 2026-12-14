@@ -123,10 +123,33 @@ export const siteEn = {
   ],
 } as const;
 
-export type SiteContent = typeof site | typeof siteEn;
+export const sitePt = {
+  ...siteBase,
+  locale: "pt_BR",
+  lang: "pt-BR",
+  tagline: "Software sob medida, sem limites",
+  description:
+    "Na INNOV desenvolvemos software sob medida para empresas. Adaptamo-nos ao contexto de cada cliente e trabalhamos com a linguagem, a plataforma e a arquitetura que cada desafio exige.",
+  shortDescription: "Software sob medida para empresas, com qualquer tecnologia.",
+  foundingLocation: "Argentina",
+  keywords: [
+    "software sob medida",
+    "desenvolvimento de software",
+    "desenvolvimento web",
+    "sistemas de gestão sob medida",
+    "automação de processos",
+    "integrações tecnológicas",
+    "consultoria tecnológica",
+    "software para empresas",
+    "qualquer linguagem de programação",
+    "Argentina",
+  ],
+} as const;
+
+export type SiteContent = typeof site | typeof siteEn | typeof sitePt;
 
 export function getSite(locale: Locale = "es"): SiteContent {
-  return locale === "en" ? siteEn : site;
+  return locale === "en" ? siteEn : locale === "pt" ? sitePt : site;
 }
 
 export type NavItem = {
@@ -161,13 +184,28 @@ export const navigationEn: readonly NavItem[] = [
   { id: "contacto", label: "Contact", href: "/contacto" },
 ] as const;
 
+export const navigationPt: readonly NavItem[] = [
+  { id: "inicio", label: "Início", href: "/" },
+  { id: "empresa", label: "Sobre nós", href: "/empresa" },
+  { id: "servicios", label: "Serviços", href: "/servicios" },
+  { id: "proyectos", label: "Projetos", href: "/proyectos" },
+  { id: "metodologia", label: "Metodologia", href: "/metodologia" },
+  {
+    id: "talento",
+    label: "Trabalhe conosco",
+    href: "/trabaja-con-nosotros",
+  },
+  { id: "pagos", label: "Pagamentos", href: "/pagos" },
+  { id: "contacto", label: "Contato", href: "/contacto" },
+] as const;
+
 export const payoneerPaymentLinks = {
   usd: "https://link.payoneer.com/Token?t=B2D9EE5DC4404829BD057A38BDC3AA59&src=pl",
   eur: "https://link.payoneer.com/Token?t=D3FF3DADD35B4E1BA75117EF915BE50F&src=pl",
 } as const;
 
 export function getNavigation(locale: Locale = "es"): readonly NavItem[] {
-  return locale === "en" ? navigationEn : navigation;
+  return locale === "en" ? navigationEn : locale === "pt" ? navigationPt : navigation;
 }
 
 function digitsOnly(value: string | undefined): string {
@@ -199,8 +237,18 @@ export const contactCopyEn = {
   location: "Argentina · Remote work",
 } as const;
 
+export const contactCopyPt = {
+  whatsappMessage:
+    "Olá, INNOV! Gostaria de conversar sobre um projeto que tenho em mente.",
+  location: "Argentina · Atendimento remoto",
+} as const;
+
 export function getContactLocation(locale: Locale = "es"): string {
-  return locale === "en" ? contactCopyEn.location : contact.location;
+  return locale === "en"
+    ? contactCopyEn.location
+    : locale === "pt"
+      ? contactCopyPt.location
+      : contact.location;
 }
 
 export type SocialLink = {
@@ -228,7 +276,11 @@ export const socialLinks: readonly SocialLink[] = [
 export function whatsappHref(locale: Locale = "es"): string | null {
   if (!contact.whatsapp) return null;
   const message =
-    locale === "en" ? contactCopyEn.whatsappMessage : contact.whatsappMessage;
+    locale === "en"
+      ? contactCopyEn.whatsappMessage
+      : locale === "pt"
+        ? contactCopyPt.whatsappMessage
+        : contact.whatsappMessage;
   return `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
@@ -240,7 +292,9 @@ export function mailtoHref(
   const localizedSubject =
     locale === "en" && subject === "Consulta desde innov.company"
       ? "Inquiry from innov.company"
-      : subject;
+      : locale === "pt" && subject === "Consulta desde innov.company"
+        ? "Contato pelo site innov.company"
+        : subject;
   return `mailto:${contact.email}?subject=${encodeURIComponent(localizedSubject)}`;
 }
 
@@ -259,6 +313,15 @@ export const legalLinksEn = [
   { label: "Terms of Use", href: "/terminos" },
 ] as const;
 
+export const legalLinksPt = [
+  { label: "Política de privacidade", href: "/privacidad" },
+  { label: "Termos de uso", href: "/terminos" },
+] as const;
+
 export function getLegalLinks(locale: Locale = "es") {
-  return locale === "en" ? legalLinksEn : legalLinks;
+  return locale === "en"
+    ? legalLinksEn
+    : locale === "pt"
+      ? legalLinksPt
+      : legalLinks;
 }

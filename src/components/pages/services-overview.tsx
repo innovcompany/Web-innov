@@ -53,6 +53,17 @@ const copy = {
     note: "Your need isn't on this list? We also work on projects that combine several of these capabilities or require a different approach.",
     cta: "Tell us about it",
   },
+  pt: {
+    eyebrow: "Capacidades",
+    title: "Sete formas de começar.",
+    titleDim: " Uma só lógica: resolver o problema.",
+    badge: "Tecnologia sob medida",
+    detail: "Conhecer o serviço",
+    serviceOf: (index: number, total: number) =>
+      `Serviço ${index} de ${total}`,
+    note: "Sua necessidade não está nesta lista? Também desenvolvemos projetos que combinam várias dessas capacidades ou exigem uma abordagem diferente.",
+    cta: "Conte-nos o caso",
+  },
 } as const;
 
 type ServicesOverviewProps = {

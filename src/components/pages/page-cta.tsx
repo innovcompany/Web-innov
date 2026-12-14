@@ -19,9 +19,15 @@ export function PageCta({
   description,
   locale = "es",
 }: PageCtaProps) {
-  const eyebrowLabel = eyebrow ?? (locale === "en" ? "Contact" : "Contacto");
+  const eyebrowLabel =
+    eyebrow ??
+    (locale === "en" ? "Contact" : locale === "pt" ? "Contato" : "Contacto");
   const ctaLabel =
-    locale === "en" ? "Start a conversation" : "Iniciar conversación";
+    locale === "en"
+      ? "Start a conversation"
+      : locale === "pt"
+        ? "Iniciar conversa"
+        : "Iniciar conversación";
 
   return (
     <section className="relative overflow-hidden border-t border-line py-24 sm:py-28">

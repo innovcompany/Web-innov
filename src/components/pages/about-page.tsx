@@ -116,6 +116,52 @@ const copy = {
     ctaDescription:
       "Tell us what is happening in your operation today and what you need to improve. We define the language together.",
   },
+  pt: {
+    heroEyebrow: "Sobre nós",
+    heroTitle: "Engenharia de software, sem fórmulas prontas.",
+    heroDescription:
+      "Entendemos o contexto do seu negócio, escolhemos a tecnologia mais adequada e construímos a solução. Também modernizamos sistemas existentes e cuidamos do suporte contínuo.",
+    heroCta: "Vamos nos conhecer",
+    whoLabel: "Quem somos",
+    approach: [
+      {
+        icon: MessageSquareText,
+        title: "Ouvimos primeiro",
+        text: "Entendemos o negócio, as restrições e os objetivos antes de propor uma solução.",
+      },
+      {
+        icon: Layers,
+        title: "Escolhemos a tecnologia",
+        text: "Selecionamos tecnologias atuais e arquiteturas comprovadas, adaptando-nos ao que sua operação já utiliza.",
+      },
+      {
+        icon: Code2,
+        title: "Desenvolvemos sob medida",
+        text: "Projetamos considerando sua operação, sua equipe e a evolução futura do sistema.",
+      },
+      {
+        icon: RefreshCw,
+        title: "Acompanhamos e damos suporte",
+        text: "Documentamos, monitoramos e mantemos a solução útil conforme o negócio evolui.",
+      },
+    ] satisfies ReadonlyArray<{ icon: LucideIcon; title: string; text: string }>,
+    techLabel: "Tecnologia sob medida",
+    techTitleLead: "Não nos prendemos a uma tecnologia. ",
+    techTitleAccent: "Nos comprometemos com o problema.",
+    techDescription:
+      "Trabalhamos com tecnologia atual e integramos sistemas existentes. Se sua plataforma precisa evoluir, nós a modernizamos, conectamos ao que você já utiliza e automatizamos tarefas que consomem seu tempo.",
+    identityLabel: "Identidade",
+    pillars: ["Missão", "Visão", "Filosofia"],
+    valuesLabel: "Valores",
+    valuesTitle: "O que sustenta cada decisão.",
+    methodLabel: "Como trabalhamos",
+    supportNote:
+      "Plano mensal, escopo claro e uma equipe que já conhece seu sistema.",
+    supportCta: "Consultar suporte",
+    ctaTitle: "Vamos transformar uma necessidade em uma solução tecnológica.",
+    ctaDescription:
+      "Conte-nos o que acontece hoje na sua operação e o que precisa melhorar. Escolheremos a tecnologia juntos.",
+  },
 } as const;
 
 type AboutPageProps = {

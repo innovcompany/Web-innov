@@ -21,7 +21,7 @@ export type NuevaPostulacion = {
   cvPath: string;
   cvFileName: string;
   cvSize: number;
-  locale: "es" | "en";
+  locale: "es" | "en" | "pt";
   privacidadVersion: string;
 };
 
