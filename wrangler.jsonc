@@ -10,7 +10,9 @@
   "keep_vars": true,
   "vars": {
     "CONSULTAS_STORE": "postgres",
-    "SUPABASE_TIMEOUT_MS": "10000"
+    "SUPABASE_TIMEOUT_MS": "10000",
+    "CONTACT_TO_EMAIL": "innov.company10@gmail.com",
+    "CONTACT_FROM_EMAIL": "INNOV <onboarding@resend.dev>"
   },
   "assets": {
     "directory": ".open-next/assets",
