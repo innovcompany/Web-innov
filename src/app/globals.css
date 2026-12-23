@@ -51,8 +51,8 @@
   --color-brand-red: #c92328;
   --color-line: rgba(255, 255, 255, 0.08);
   --color-line-strong: rgba(255, 255, 255, 0.16);
-  --color-muted: rgba(255, 255, 255, 0.6);
-  --color-dim: rgba(255, 255, 255, 0.38);
+  --color-muted: rgba(255, 255, 255, 0.72);
+  --color-dim: rgba(255, 255, 255, 0.55);
 
   --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -65,6 +65,13 @@
   --animate-blink: blink 1.4s steps(1, end) infinite;
   --animate-scan: scan 7s linear infinite;
   --animate-drift: drift 18s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
 }
 
 @keyframes marquee {

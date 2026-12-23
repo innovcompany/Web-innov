@@ -1,5 +1,6 @@
 import openNextWorker from "../.open-next/worker.js";
 import { purgeExpiredPostulaciones } from "./retention";
+import { serveVideo } from "./video";
 
 type WorkerEnv = CloudflareEnv & {
   SUPABASE_URL: string;
@@ -8,6 +9,9 @@ type WorkerEnv = CloudflareEnv & {
 
 export default {
   fetch(request: Request, env: WorkerEnv, ctx: ExecutionContext) {
+    if (new URL(request.url).pathname.startsWith("/video/")) {
+      return serveVideo(request, env.ASSETS!);
+    }
     return openNextWorker.fetch(request, env, ctx);
   },
   scheduled(

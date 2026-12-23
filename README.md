@@ -223,6 +223,15 @@ los assets y `.git` permanecen en el proyecto.
 
 ## Deploy
 
+### Cloudflare Workers (producción actual), desde Windows
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/deploy.ps1
+```
+
+Subir a GitHub no publica el sitio. El script copia los archivos versionados
+fuera de OneDrive, instala, compila y despliega; requiere `wrangler login`.
+
 ### VPS / contenedor (recomendado con el storage actual)
 
 ```bash
