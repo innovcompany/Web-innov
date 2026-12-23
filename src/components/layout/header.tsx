@@ -29,6 +29,7 @@ export function Header({ logoUrl, locale }: HeaderProps) {
     href: localeHref(locale, item.href),
   }));
   const [scrolled, setScrolled] = useState(false);
+  const [compact, setCompact] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
   const [menu, setMenu] = useState({ path: pathname, open: false });
   const frameRef = useRef(0);
@@ -66,6 +67,7 @@ export function Header({ logoUrl, locale }: HeaderProps) {
         const delta = y - previous;
 
         setScrolled(y > 16);
+        setCompact(y > 120);
 
         // La barra de opciones se esconde al bajar y reaparece al subir.
         // El logo y el botón móvil quedan siempre fijos.
@@ -154,6 +156,8 @@ export function Header({ logoUrl, locale }: HeaderProps) {
           <Logo
             src={logoUrl}
             priority
+            adaptive
+            compact={compact}
             className="pointer-events-auto relative z-10"
           />
 
