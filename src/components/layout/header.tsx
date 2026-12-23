@@ -67,15 +67,13 @@ export function Header({ logoUrl, locale }: HeaderProps) {
         const delta = y - previous;
 
         setScrolled(y > 16);
-        setCompact(y > 120);
+        setCompact(y > 48);
 
         // La barra de opciones se esconde al bajar y reaparece al subir.
         // El logo y el botón móvil quedan siempre fijos.
-        if (y < 96) {
-          setNavHidden(false);
-        } else if (Math.abs(delta) > 6) {
-          setNavHidden(delta > 0);
-        }
+        // Con la barra fija, las opciones quedan siempre visibles en desktop.
+        void delta;
+        setNavHidden(false);
 
         lastScrollRef.current = y;
       });
@@ -152,7 +150,20 @@ export function Header({ logoUrl, locale }: HeaderProps) {
   return (
     <>
       <div className="pointer-events-none fixed inset-x-0 top-0 z-[60]">
-        <div className="shell flex h-[4.5rem] items-center justify-between gap-4">
+        {/* Barra fija: aparece al hacer scroll para que el contenido nunca quede bajo el logo. */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0 border-b border-line bg-black/80 backdrop-blur-xl transition-opacity duration-500 [transition-timing-function:var(--ease-brand)]",
+            scrolled ? "opacity-100" : "opacity-0",
+          )}
+        />
+        <div
+          className={cn(
+            "shell relative flex items-center justify-between gap-4 transition-[height] duration-500 [transition-timing-function:var(--ease-brand)]",
+            compact ? "h-14" : "h-[4.5rem]",
+          )}
+        >
           <Logo
             src={logoUrl}
             priority
