@@ -6,7 +6,7 @@ import { languageAlternates } from "@/lib/i18n";
 export const metadata: Metadata = {
   title: "Pagos",
   description:
-    "Pagá a INNOV en dólares estadounidenses (USD) o euros (EUR) mediante Payoneer. Ingresá el importe y verificá la moneda antes de confirmar.",
+    "Te enviamos el link de pago por WhatsApp. Pagá a INNOV en dólares estadounidenses (USD) o euros (EUR).",
   alternates: languageAlternates("es", "/pagos"),
 };
 

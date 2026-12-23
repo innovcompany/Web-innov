@@ -52,7 +52,7 @@ const staticPages: Readonly<Record<string, { title: string; description: string 
   pagamentos: {
     title: "Pagamentos",
     description:
-      "Pague à INNOV em dólares americanos ou euros por meio da Payoneer.",
+      "Enviamos o link de pagamento pelo WhatsApp. Pague à INNOV em dólares americanos ou euros.",
   },
   contato: {
     title: "Contato",
