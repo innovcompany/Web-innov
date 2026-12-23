@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { HomeLanguagePicker } from "@/components/layout/home-language-picker";
 import { TextReveal } from "@/components/motion/text-reveal";
@@ -15,14 +15,10 @@ const copy = {
       { text: "que tu negocio pierde.", className: "text-gradient" },
     ],
     description:
-      "Creamos sistemas, automatizaciones y sitios web a medida para empresas. La tecnología se adapta a cómo trabajás, no al revés. Y si ya tenés un sistema, lo integramos y lo modernizamos sin frenar tu operación.",
+      "Creamos sistemas, automatizaciones y sitios web a medida para empresas.",
     primaryCta: "Contanos tu proyecto",
     secondaryCta: "Ver video",
-    thinkAria: "Conocer cómo pensamos",
-    think: "Conocé cómo pensamos",
     location: "Argentina · Proyectos remotos",
-    stack: "Stack a medida",
-    support: "Soporte continuo",
   },
   en: {
     badge: "Custom systems and automation",
@@ -31,14 +27,10 @@ const copy = {
       { text: "your business loses.", className: "text-gradient" },
     ],
     description:
-      "We build custom systems, automations and websites for companies. Technology adapts to how you work, not the other way around. And if you already have a system, we integrate and modernize it without stopping your operation.",
+      "We build custom systems, automations and websites for companies.",
     primaryCta: "Tell us about your project",
     secondaryCta: "See capabilities",
-    thinkAria: "Learn how we think",
-    think: "See how we think",
     location: "Argentina · Remote projects",
-    stack: "Tailored stack",
-    support: "Ongoing support",
   },
   pt: {
     badge: "Sistemas e automações sob medida",
@@ -47,14 +39,10 @@ const copy = {
       { text: "que seu negócio perde.", className: "text-gradient" },
     ],
     description:
-      "Criamos sistemas, automações e sites sob medida para empresas. A tecnologia se adapta ao seu trabalho, não o contrário. E se você já tem um sistema, nós o integramos e modernizamos sem parar sua operação.",
+      "Criamos sistemas, automações e sites sob medida para empresas.",
     primaryCta: "Conte-nos seu projeto",
     secondaryCta: "Conheça nossas capacidades",
-    thinkAria: "Saiba como pensamos",
-    think: "Saiba como pensamos",
     location: "Argentina · Projetos remotos",
-    stack: "Stack sob medida",
-    support: "Suporte contínuo",
   },
 } as const;
 
@@ -147,22 +135,8 @@ export function Hero({ locale = "es" }: HeroProps) {
       </div>
 
       <div className="shell relative mt-10">
-        <div className="flex flex-col gap-5 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <a
-            href={localeHref(locale, "/empresa")}
-            aria-label={t.thinkAria}
-            className="group inline-flex items-center gap-3"
-          >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-muted transition-colors group-hover:border-line-strong group-hover:text-paper">
-              <ArrowDown
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5"
-                aria-hidden="true"
-              />
-            </span>
-            <span className="font-mono text-[10px] tracking-[0.2em] text-dim uppercase transition-colors group-hover:text-muted">
-              {t.think}
-            </span>
-          </a>
+        <div className="flex flex-col gap-5 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-end">
+
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] tracking-[0.16em] text-dim uppercase">
             <span className="inline-flex items-center gap-2">
@@ -172,8 +146,6 @@ export function Hero({ locale = "es" }: HeroProps) {
               />
               {t.location}
             </span>
-            <span>{t.stack}</span>
-            <span>{t.support}</span>
           </div>
         </div>
         <div className="mt-4 flex justify-end">

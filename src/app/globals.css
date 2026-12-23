@@ -685,3 +685,37 @@
     animation: none !important;
   }
 }
+
+/* Pulso que recorre el conector activo de la demo de automatización. */
+.flow-packet {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: var(--color-brand-yellow);
+  box-shadow: 0 0 14px 3px rgba(230, 198, 76, 0.8);
+  animation: flow-down 0.9s var(--ease-brand) infinite;
+}
+
+@media (min-width: 64rem) {
+  .flow-packet {
+    animation-name: flow-right;
+  }
+}
+
+@keyframes flow-down {
+  from { top: 0; left: 50%; }
+  to { top: 100%; left: 50%; }
+}
+
+@keyframes flow-right {
+  from { top: 50%; left: 0; }
+  to { top: 50%; left: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-packet {
+    display: none;
+  }
+}

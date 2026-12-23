@@ -19,7 +19,7 @@ type HomeCopy = {
   };
   projects: { eyebrow: string; title: string; description: string; open: string; all: string };
   process: { eyebrow: string; title: string; description: string; tabs: string };
-  founder: { eyebrow: string; quote: string; role: string; cta: string };
+  founder: { eyebrow: string; text: string; role: string; cta: string };
   faq: { eyebrow: string; title: string; items: ReadonlyArray<{ question: string; answer: string }> };
 };
 
@@ -40,7 +40,7 @@ export const homeCopy: Readonly<Record<Locale, HomeCopy>> = {
     },
     projects: { eyebrow: "Lo que construimos", title: "Productos propios y demos que podés recorrer.", description: "Cada ficha aclara si es un producto propio o una demostración. Las pantallas son ilustrativas.", open: "Ver ficha", all: "Ver todos los proyectos" },
     process: { eyebrow: "Cómo trabajamos", title: "Sabés qué pasa en cada etapa.", description: "Cinco pasos, desde entender tu negocio hasta acompañar lo que ya está funcionando.", tabs: "Etapas del proceso" },
-    founder: { eyebrow: "Quién está detrás", quote: "Creemos que cada negocio es distinto y que la tecnología se tiene que adaptar al negocio, no al revés.", role: "Fundador de INNOV", cta: "Escribinos" },
+    founder: { eyebrow: "Quién está detrás", text: "¿Te quedó alguna duda? Escribinos y la vemos.", role: "Fundador de INNOV", cta: "Escribinos" },
     faq: {
       eyebrow: "Antes de escribirnos",
       title: "Preguntas frecuentes",
@@ -69,7 +69,7 @@ export const homeCopy: Readonly<Record<Locale, HomeCopy>> = {
     },
     projects: { eyebrow: "What we build", title: "Our own products and demos you can explore.", description: "Each page states whether it is our own product or a demo. Screens are illustrative.", open: "View details", all: "See all projects" },
     process: { eyebrow: "How we work", title: "You know what happens at every stage.", description: "Five steps, from understanding your business to supporting what is already running.", tabs: "Process stages" },
-    founder: { eyebrow: "Who is behind it", quote: "We believe every business is different and technology has to adapt to the business, not the other way around.", role: "Founder of INNOV", cta: "Write to us" },
+    founder: { eyebrow: "Who is behind it", text: "Still have a question? Write to us and we'll go through it.", role: "Founder of INNOV", cta: "Write to us" },
     faq: {
       eyebrow: "Before you write",
       title: "Frequently asked questions",
@@ -98,7 +98,7 @@ export const homeCopy: Readonly<Record<Locale, HomeCopy>> = {
     },
     projects: { eyebrow: "O que construímos", title: "Produtos próprios e demonstrações para explorar.", description: "Cada página informa se é um produto próprio ou uma demonstração. As telas são ilustrativas.", open: "Ver detalhes", all: "Ver todos os projetos" },
     process: { eyebrow: "Como trabalhamos", title: "Você sabe o que acontece em cada etapa.", description: "Cinco passos, desde entender seu negócio até acompanhar o que já está funcionando.", tabs: "Etapas do processo" },
-    founder: { eyebrow: "Quem está por trás", quote: "Acreditamos que cada negócio é diferente e que a tecnologia deve se adaptar ao negócio, não o contrário.", role: "Fundador da INNOV", cta: "Fale conosco" },
+    founder: { eyebrow: "Quem está por trás", text: "Ficou alguma dúvida? Escreva para nós e vamos conversar.", role: "Fundador da INNOV", cta: "Fale conosco" },
     faq: {
       eyebrow: "Antes de escrever",
       title: "Perguntas frequentes",
