@@ -1,20 +1,15 @@
 "use client";
 
-import { useEffect } from "react";
+import { useRecover } from "@/lib/use-recover";
 import Link from "next/link";
 import { ArrowLeft, RotateCcw, TriangleAlert } from "lucide-react";
 
 export default function ErrorPage({
   error,
-  reset,
 }: {
   error: Error & { digest?: string };
-  reset: () => void;
 }) {
-  useEffect(() => {
-    console.error("[app] Error no controlado:", error);
-  }, [error]);
-
+  useRecover(error);
   return (
     <main className="relative flex min-h-dvh items-center justify-center overflow-hidden px-5 py-24">
       <div
@@ -42,7 +37,7 @@ export default function ErrorPage({
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <button
             type="button"
-            onClick={reset}
+            onClick={() => window.location.reload()}
             className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-brand px-6 py-3.5 text-sm font-semibold text-ink transition-[filter,transform] duration-300 hover:-translate-y-0.5 hover:brightness-110"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
