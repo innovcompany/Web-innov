@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 
 const CANDIDATES = [
-  "innov-logo.webp",
+  "innov-logo-transparent.svg",
   "innov-logo.png",
   "innov-logo.svg",
   "innov-logo.avif",

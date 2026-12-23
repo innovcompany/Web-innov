@@ -24,6 +24,7 @@ export function Logo({ src, href = "/", className, priority, label }: LogoProps)
       width={140}
       height={58}
       priority={priority}
+      unoptimized={src.endsWith(".svg")}
       className="h-16 w-auto object-contain"
     />
   ) : (
