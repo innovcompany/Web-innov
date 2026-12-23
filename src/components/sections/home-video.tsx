@@ -28,7 +28,7 @@ export function HomeVideo() {
             controls
             playsInline
             preload="none"
-            poster="/video/innov-presentacion-poster.jpg"
+            poster="/video/innov-portada-logo.jpg"
             aria-labelledby="video-title"
             className="mx-auto mt-10 aspect-video w-full max-w-5xl rounded-2xl border border-line bg-black"
           >
