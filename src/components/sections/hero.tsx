@@ -134,24 +134,6 @@ export function Hero({ locale = "es" }: HeroProps) {
         </div>
       </div>
 
-      <div className="shell relative mt-10">
-        <div className="flex flex-col gap-5 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-end">
-
-
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] tracking-[0.16em] text-dim uppercase">
-            <span className="inline-flex items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="h-1 w-1 animate-pulse-soft rounded-full bg-brand-yellow"
-              />
-              {t.location}
-            </span>
-          </div>
-        </div>
-        <div className="mt-4 flex justify-end">
-          <HomeLanguagePicker locale={locale} />
-        </div>
-      </div>
     </section>
   );
 }

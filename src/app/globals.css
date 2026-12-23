@@ -316,6 +316,7 @@
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  padding-block: 0.12em;
   animation: gradient-pan 14s ease infinite;
 }
 
@@ -614,6 +615,8 @@
 
   .text-reveal__inner {
     display: inline-block;
+    padding-block: 0.14em;
+    margin-block: -0.14em;
     opacity: 0;
     transform: translate3d(0, 112%, 0) rotate(1.5deg);
     transition:
@@ -766,4 +769,25 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .logo-adaptive, .logo-layer, .logo-draw, .logo-company { transition: none; animation: none; }
+}
+
+/* Barras del flujo: cargan de forma gradual y lineal mientras corre cada paso. */
+.flow-bar-fill {
+  animation-name: flow-bar-load;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-fill-mode: both;
+}
+@keyframes flow-bar-load {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (max-width: 1023px) {
+  .flow-bar-fill.origin-top { animation-name: flow-bar-load-y; }
+}
+@keyframes flow-bar-load-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-bar-fill { animation: none; }
 }

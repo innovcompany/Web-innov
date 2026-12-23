@@ -15,6 +15,7 @@ import {
   whatsappHref,
 } from "@/content/site";
 import { getUi } from "@/content/ui";
+import { HomeLanguagePicker } from "@/components/layout/home-language-picker";
 import { localeHref, type Locale } from "@/lib/i18n";
 
 type FooterProps = {
@@ -154,6 +155,9 @@ export function Footer({ logoUrl, locale }: FooterProps) {
           </p>
 
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <li>
+              <HomeLanguagePicker locale={locale} />
+            </li>
             {legalLinks.map((link) => (
               <li key={link.href}>
                 <Link

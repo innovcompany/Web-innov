@@ -89,7 +89,7 @@ export function FlowDemo({ locale }: { locale: Locale }) {
                 <li key={`${active}-${step.log}`} className="flex flex-1 flex-col lg:flex-row lg:items-center">
                   <div
                     className={cn(
-                      "w-full flex-1 self-stretch rounded-2xl border p-5 transition-all duration-500",
+                      "relative w-full flex-1 self-stretch overflow-hidden rounded-2xl border p-5 transition-all duration-500",
                       complete && "border-brand-yellow/40 bg-brand-yellow/[0.06]",
                       current && "border-brand-orange bg-white/[0.04] shadow-[0_0_40px_-10px_rgba(229,139,53,0.7)]",
                       !complete && !current && "border-line bg-white/[0.015]",
@@ -100,10 +100,26 @@ export function FlowDemo({ locale }: { locale: Locale }) {
                     </span>
                     <h3 className="mt-4 text-base font-semibold text-paper">{step.title}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.detail}</p>
+                    {current && !finished ? (
+                      <span
+                        key={`${active}-${index}-load`}
+                        aria-hidden="true"
+                        style={{ animationDuration: `${STEP_MS}ms` }}
+                        className="flow-bar-fill absolute inset-x-0 bottom-0 h-0.5 origin-left bg-gradient-brand"
+                      />
+                    ) : null}
                   </div>
                   {index < steps.length - 1 ? (
-                    <span aria-hidden="true" className="relative mx-auto block h-7 w-px shrink-0 bg-line-strong lg:h-px lg:w-7">
-                      <span className={cn("absolute inset-0 origin-top bg-gradient-brand transition-transform duration-700 lg:origin-left", complete ? "scale-100" : "scale-y-0 lg:scale-x-0 lg:scale-y-100")} />
+                    <span aria-hidden="true" className="relative mx-auto block h-8 w-0.5 shrink-0 overflow-hidden rounded-full bg-line-strong lg:h-0.5 lg:w-9">
+                      {done > index + 1 ? (
+                        <span className="absolute inset-0 bg-gradient-brand" />
+                      ) : done === index + 1 ? (
+                        <span
+                          key={`${active}-${index}-${done}`}
+                          style={{ animationDuration: `${STEP_MS}ms` }}
+                          className="flow-bar-fill absolute inset-0 origin-top bg-gradient-brand shadow-[0_0_10px_rgba(229,139,53,0.8)] lg:origin-left"
+                        />
+                      ) : null}
                       {index === done - 1 && !finished ? <span className="flow-packet" /> : null}
                     </span>
                   ) : null}

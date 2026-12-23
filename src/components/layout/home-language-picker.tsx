@@ -18,7 +18,7 @@ export function HomeLanguagePicker({ locale }: { locale: Locale }) {
             ? "Select language"
             : "Elegir idioma"
       }
-      className="flex items-center gap-1 font-mono text-[9px] tracking-[0.12em] text-dim"
+      className="flex items-center gap-1 font-mono text-[11px] tracking-[0.1em] text-dim"
     >
       {languages.map((language, index) => (
         <span key={language.locale} className="inline-flex items-center gap-1">
