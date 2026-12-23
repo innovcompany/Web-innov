@@ -1,4 +1,4 @@
-﻿import { ArrowLeft, ExternalLink, LogOut } from "lucide-react";
+import { ArrowLeft, ExternalLink, LogOut } from "lucide-react";
 import Link from "next/link";
 
 import { Logo } from "@/components/ui/logo";
