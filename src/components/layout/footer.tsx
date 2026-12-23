@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+﻿import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { Reveal } from "@/components/motion/reveal";
@@ -50,7 +50,7 @@ export function Footer({ logoUrl, locale }: FooterProps) {
         <Reveal variant="fade">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="flex flex-col gap-6 md:col-span-5">
-            <Logo src={logoUrl} href={localeHref(locale, "/")} />
+            <Logo src={logoUrl} adaptive href={localeHref(locale, "/")} />
             <p className="max-w-sm text-sm leading-relaxed text-muted">
               {site.description}
             </p>

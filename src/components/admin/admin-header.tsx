@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink, LogOut } from "lucide-react";
+﻿import { ArrowLeft, ExternalLink, LogOut } from "lucide-react";
 import Link from "next/link";
 
 import { Logo } from "@/components/ui/logo";
@@ -21,7 +21,7 @@ export function AdminHeader({
     <header className="border-b border-line bg-void/80 backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <div className="flex items-center gap-5">
-          <Logo src={logoUrl} href="/" />
+          <Logo src={logoUrl} adaptive href="/" />
           <span className="hidden h-6 w-px bg-line-strong sm:block" aria-hidden="true" />
           <span className="hidden font-mono text-[10px] tracking-[0.18em] text-dim uppercase sm:block">
             Panel · {title}

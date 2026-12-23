@@ -48,8 +48,9 @@ function colorAt(position: number, alpha: number): string {
   const index = Math.min(PALETTE.length - 2, Math.floor(scaled));
   const local = scaled - index;
 
-  const from = PALETTE[index] ?? PALETTE[0];
-  const to = PALETTE[index + 1] ?? PALETTE[PALETTE.length - 1] ?? PALETTE[0];
+  const fallback: [number, number, number] = [255, 255, 255];
+  const from = PALETTE[index] ?? PALETTE[0] ?? fallback;
+  const to = PALETTE[index + 1] ?? PALETTE[PALETTE.length - 1] ?? fallback;
 
   const r = Math.round(from[0] + (to[0] - from[0]) * local);
   const g = Math.round(from[1] + (to[1] - from[1]) * local);

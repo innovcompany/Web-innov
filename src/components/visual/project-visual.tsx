@@ -117,7 +117,7 @@ function Shell({
       aria-hidden="true"
       className="relative h-full w-full overflow-hidden bg-black"
       style={{
-        backgroundImage: `radial-gradient(120% 90% at 15% 0%, ${accent[0]}1f, transparent 55%), radial-gradient(100% 90% at 100% 100%, ${accent[1]}24, transparent 60%)`,
+        backgroundImage: `radial-gradient(120% 90% at 15% 0%, color-mix(in srgb, ${accent[0]} 12%, transparent), transparent 55%), radial-gradient(100% 90% at 100% 100%, color-mix(in srgb, ${accent[1]} 14%, transparent), transparent 60%)`,
       }}
     >
       <div className="absolute inset-0 bg-grid-fine opacity-60" />
@@ -241,7 +241,7 @@ function PipelineVisual({
                 aria-hidden="true"
                 className="absolute top-6 left-[11px] h-4 w-px"
                 style={{
-                  backgroundImage: `linear-gradient(180deg, ${accent[0]}aa, ${accent[1]}55)`,
+                  backgroundImage: `linear-gradient(180deg, color-mix(in srgb, ${accent[0]} 67%, transparent), color-mix(in srgb, ${accent[1]} 33%, transparent))`,
                 }}
               />
             ) : null}

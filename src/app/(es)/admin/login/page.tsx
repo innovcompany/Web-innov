@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowLeft, KeyRound, ShieldAlert } from "lucide-react";
@@ -35,7 +35,7 @@ export default async function AdminLoginPage() {
 
       <div className="relative w-full max-w-sm">
         <div className="flex justify-center">
-          <Logo src={logoUrl} />
+          <Logo src={logoUrl} adaptive />
         </div>
 
         <div className="mt-8 overflow-hidden rounded-2xl border border-line bg-surface/70 p-7 backdrop-blur-xl">
