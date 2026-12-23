@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 445 186" width="445" height="186" role="img" aria-label="INNOV.company">
   <defs>
-    <linearGradient id="g-frame" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="420" y2="0"><stop offset="0" stop-color="#FFD300"/><stop offset="1" stop-color="#E00500"/></linearGradient>
-    <linearGradient id="g-top" gradientUnits="userSpaceOnUse" x1="289" y1="0" x2="420" y2="0"><stop offset="0" stop-color="#E0A500"/><stop offset="1" stop-color="#D00700"/></linearGradient>
-    <linearGradient id="g-bottom" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="270" y2="0"><stop offset="0" stop-color="#FFD300"/><stop offset="1" stop-color="#FF0500"/></linearGradient>
+    <linearGradient id="g-frame" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="420" y2="0"><stop offset="0" stop-color="#E6C64C"/><stop offset="1" stop-color="#C92328"/></linearGradient>
+    <linearGradient id="g-top" gradientUnits="userSpaceOnUse" x1="289" y1="0" x2="420" y2="0"><stop offset="0" stop-color="#E58B35"/><stop offset="1" stop-color="#C92328"/></linearGradient>
+    <linearGradient id="g-bottom" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="270" y2="0"><stop offset="0" stop-color="#E6C64C"/><stop offset="1" stop-color="#C92328"/></linearGradient>
   </defs>
   <rect width="445" height="186" fill="#000"/>
   <rect x="24.75" y="24.75" width="395" height="136.5" rx="6" fill="none" stroke="url(#g-frame)" stroke-opacity="0.85" stroke-width="1.5"/>

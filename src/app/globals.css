@@ -46,9 +46,9 @@
   --color-surface: #000000;
   --color-raise: #000000;
   --color-paper: #ffffff;
-  --color-brand-yellow: var(--brand-1);
-  --color-brand-orange: var(--brand-2);
-  --color-brand-red: var(--brand-3);
+  --color-brand-yellow: #e6c64c;
+  --color-brand-orange: #e58b35;
+  --color-brand-red: #c92328;
   --color-line: rgba(255, 255, 255, 0.08);
   --color-line-strong: rgba(255, 255, 255, 0.16);
   --color-muted: rgba(255, 255, 255, 0.72);
@@ -794,27 +794,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .flow-bar-fill { animation: none; }
-}
-
-/* ---- Paleta de marca animada ----
-   Las 3 variables de color de marca se interpolan suavemente entre paletas:
-   amarillo-rojo (original), verde-celeste-azul y violeta-rosa.
-   Para desactivar la animación: <html data-brand-shift="off"> */
-@property --brand-1 { syntax: "<color>"; inherits: true; initial-value: #e6c64c; }
-@property --brand-2 { syntax: "<color>"; inherits: true; initial-value: #e58b35; }
-@property --brand-3 { syntax: "<color>"; inherits: true; initial-value: #c92328; }
-
-:root:not([data-brand-shift="off"]) {
-  animation: brand-shift 72s ease-in-out infinite;
-}
-
-@keyframes brand-shift {
-  0%, 14% { --brand-1: #e6c64c; --brand-2: #e58b35; --brand-3: #c92328; }
-  33%, 47% { --brand-1: #7be36b; --brand-2: #22c9b3; --brand-3: #2f7df0; }
-  66%, 80% { --brand-1: #a672f7; --brand-2: #d45ce6; --brand-3: #f2508d; }
-  100% { --brand-1: #e6c64c; --brand-2: #e58b35; --brand-3: #c92328; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-brand-shift="off"]) { animation: none; }
 }
