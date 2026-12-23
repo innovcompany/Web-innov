@@ -169,6 +169,14 @@ export function Header({ logoUrl, locale }: HeaderProps) {
             priority
             adaptive
             compact={compact}
+            href={localeHref(locale, "/")}
+            onClick={(event) => {
+              // Ya en la portada: subir suave en vez de recargar la ruta.
+              if (pathname === localeHref(locale, "/")) {
+                event.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
             className="pointer-events-auto relative z-10"
           />
 

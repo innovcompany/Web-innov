@@ -15,6 +15,7 @@ type LogoProps = {
   adaptive?: boolean;
   /** Con `adaptive`: true muestra la versión reducida. */
   compact?: boolean;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
 };
 
 /**
@@ -30,6 +31,7 @@ export function Logo({
   label,
   adaptive = false,
   compact = false,
+  onClick,
 }: LogoProps) {
   const isSvg = Boolean(src?.endsWith(".svg"));
 
@@ -76,6 +78,7 @@ export function Logo({
   return (
     <Link
       href={href}
+      onClick={onClick}
       aria-label={label ?? "INNOV.company — ir al inicio"}
       className={cn(
         "inline-flex items-center transition-opacity duration-300 hover:opacity-80",
