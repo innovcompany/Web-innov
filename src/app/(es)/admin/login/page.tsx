@@ -30,7 +30,7 @@ export default async function AdminLoginPage() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-[24rem] w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,139,53,0.12),transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute top-0 left-1/2 h-[24rem] w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-brand-orange)_12%,transparent),transparent_65%)] blur-3xl"
       />
 
       <div className="relative w-full max-w-sm">

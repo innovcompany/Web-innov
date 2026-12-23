@@ -57,7 +57,7 @@ export function FlowDemo({ locale }: { locale: Locale }) {
           description={t.description}
         />
 
-        <div className="tech-corners relative mt-10 overflow-hidden rounded-3xl border border-line bg-black/80 shadow-[0_40px_120px_-60px_rgba(229,139,53,0.6)]">
+        <div className="tech-corners relative mt-10 overflow-hidden rounded-3xl border border-line bg-black/80 shadow-[0_40px_120px_-60px_color-mix(in_srgb,var(--color-brand-orange)_60%,transparent)]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line p-4 sm:px-6">
             <div role="group" aria-label={t.tabs} className="flex flex-wrap gap-2">
               {t.scenarios.map((scenario, index) => (
@@ -91,7 +91,7 @@ export function FlowDemo({ locale }: { locale: Locale }) {
                     className={cn(
                       "relative w-full flex-1 self-stretch overflow-hidden rounded-2xl border p-5 transition-all duration-500",
                       complete && "border-brand-yellow/40 bg-brand-yellow/[0.06]",
-                      current && "border-brand-orange bg-white/[0.04] shadow-[0_0_40px_-10px_rgba(229,139,53,0.7)]",
+                      current && "border-brand-orange bg-white/[0.04] shadow-[0_0_40px_-10px_color-mix(in_srgb,var(--color-brand-orange)_70%,transparent)]",
                       !complete && !current && "border-line bg-white/[0.015]",
                     )}
                   >
@@ -117,7 +117,7 @@ export function FlowDemo({ locale }: { locale: Locale }) {
                         <span
                           key={`${active}-${index}-${done}`}
                           style={{ animationDuration: `${STEP_MS}ms` }}
-                          className="flow-bar-fill absolute inset-0 origin-top bg-gradient-brand shadow-[0_0_10px_rgba(229,139,53,0.8)] lg:origin-left"
+                          className="flow-bar-fill absolute inset-0 origin-top bg-gradient-brand shadow-[0_0_10px_color-mix(in_srgb,var(--color-brand-orange)_80%,transparent)] lg:origin-left"
                         />
                       ) : null}
                       {index === done - 1 && !finished ? <span className="flow-packet" /> : null}

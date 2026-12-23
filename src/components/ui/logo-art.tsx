@@ -17,16 +17,16 @@ export function LogoFullArt({ compact }: { compact: boolean }) {
     >
       <defs>
         <linearGradient id="lf-frame" gradientUnits="userSpaceOnUse" x1="24" y1="0" x2="420" y2="0">
-          <stop offset="0" stopColor="#FFD300" />
-          <stop offset="1" stopColor="#E00500" />
+          <stop offset="0" style={{ stopColor: "var(--color-brand-yellow)" }} />
+          <stop offset="1" style={{ stopColor: "var(--color-brand-red)" }} />
         </linearGradient>
         <linearGradient id="lf-top" gradientUnits="userSpaceOnUse" x1="289" y1="0" x2="420" y2="0">
-          <stop offset="0" stopColor="#E0A500" />
-          <stop offset="1" stopColor="#D00700" />
+          <stop offset="0" style={{ stopColor: "var(--color-brand-orange)" }} />
+          <stop offset="1" style={{ stopColor: "var(--color-brand-red)" }} />
         </linearGradient>
         <linearGradient id="lf-bottom" gradientUnits="userSpaceOnUse" x1="28" y1="0" x2="270" y2="0">
-          <stop offset="0" stopColor="#FFD300" />
-          <stop offset="1" stopColor="#FF0500" />
+          <stop offset="0" style={{ stopColor: "var(--color-brand-yellow)" }} />
+          <stop offset="1" style={{ stopColor: "var(--color-brand-red)" }} />
         </linearGradient>
       </defs>
       <rect className="logo-draw logo-draw-frame" pathLength={1} x="24.75" y="24.75" width="395" height="136.5" rx="6" fill="none" stroke="url(#lf-frame)" strokeOpacity="0.85" strokeWidth="1.5" />
@@ -50,8 +50,8 @@ export function LogoCompactArt() {
     >
       <defs>
         <linearGradient id="lc-line" gradientUnits="userSpaceOnUse" x1="54" y1="0" x2="270" y2="0">
-          <stop offset="0" stopColor="#FFD300" />
-          <stop offset="1" stopColor="#FF0500" />
+          <stop offset="0" style={{ stopColor: "var(--color-brand-yellow)" }} />
+          <stop offset="1" style={{ stopColor: "var(--color-brand-red)" }} />
         </linearGradient>
       </defs>
       <path fill="#fff" fillRule="evenodd" d={INNOV_PATH} />

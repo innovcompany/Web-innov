@@ -111,7 +111,7 @@ export function ProjectDetail({ proyecto, locale = "es" }: ProjectDetailProps) {
     <article className="relative overflow-hidden pt-32 pb-24 sm:pt-36">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-[30rem] w-[64rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,139,53,0.12),transparent_62%)] blur-3xl"
+        className="pointer-events-none absolute top-0 left-1/2 h-[30rem] w-[64rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-brand-orange)_12%,transparent),transparent_62%)] blur-3xl"
       />
       <div
         aria-hidden="true"

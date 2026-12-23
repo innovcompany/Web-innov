@@ -659,7 +659,7 @@ export function ContactForm({
                     onChange={(event) => setField("acepta", event.target.checked)}
                     aria-invalid={errors.acepta ? true : undefined}
                     aria-describedby={errors.acepta ? "error-acepta" : undefined}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-[#e6c64c]"
+                    className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--color-brand-yellow)]"
                   />
                   <span>
                     {t.privacyPrefix}
@@ -720,7 +720,7 @@ export function ContactForm({
               <button
                 type="submit"
                 disabled={status === "submitting"}
-                className="group relative mt-1 inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-brand px-6 py-4 text-sm font-semibold text-ink transition-[transform,filter,box-shadow] duration-300 [transition-timing-function:var(--ease-brand)] hover:brightness-110 hover:shadow-[0_18px_45px_-18px_rgba(229,139,53,0.75)] disabled:cursor-wait disabled:opacity-80"
+                className="group relative mt-1 inline-flex w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-brand px-6 py-4 text-sm font-semibold text-ink transition-[transform,filter,box-shadow] duration-300 [transition-timing-function:var(--ease-brand)] hover:brightness-110 hover:shadow-[0_18px_45px_-18px_color-mix(in_srgb,var(--color-brand-orange)_75%,transparent)] disabled:cursor-wait disabled:opacity-80"
               >
                 {status === "submitting" ? (
                   <>

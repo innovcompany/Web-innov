@@ -88,7 +88,7 @@ export function Process({ locale = "es" }: ProcessProps) {
     <section id="metodologia" className="relative overflow-hidden border-t border-line py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-20 -left-24 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(230,198,76,0.08),transparent_65%)] blur-2xl"
+        className="pointer-events-none absolute top-20 -left-24 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-brand-yellow)_8%,transparent),transparent_65%)] blur-2xl"
       />
 
       <div ref={containerRef} className="shell relative">

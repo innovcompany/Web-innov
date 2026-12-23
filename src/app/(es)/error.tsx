@@ -18,7 +18,7 @@ export default function ErrorPage({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-[26rem] w-[46rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(201,35,40,0.16),transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute top-0 left-1/2 h-[26rem] w-[46rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-brand-red)_16%,transparent),transparent_65%)] blur-3xl"
       />
 
       <div className="relative w-full max-w-lg text-center">

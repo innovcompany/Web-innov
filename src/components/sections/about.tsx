@@ -53,7 +53,7 @@ export function About({ locale = "es" }: AboutProps) {
     <section id="nosotros" className="relative overflow-hidden py-24 sm:py-32">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -left-40 h-[24rem] w-[24rem] rounded-full bg-[radial-gradient(circle,rgba(230,198,76,0.09),transparent_65%)] blur-2xl"
+        className="pointer-events-none absolute top-1/3 -left-40 h-[24rem] w-[24rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-brand-yellow)_9%,transparent),transparent_65%)] blur-2xl"
       />
 
       <div className="shell relative">

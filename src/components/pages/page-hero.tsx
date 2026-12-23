@@ -33,7 +33,7 @@ export function PageHero({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-[28rem] w-[66rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,139,53,0.13),transparent_64%)]"
+        className="pointer-events-none absolute top-0 left-1/2 h-[28rem] w-[66rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-brand-orange)_13%,transparent),transparent_64%)]"
       />
       <div
         aria-hidden="true"

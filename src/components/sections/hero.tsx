@@ -65,11 +65,11 @@ export function Hero({ locale = "es" }: HeroProps) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(229,139,53,0.16),transparent_62%)]"
+        className="pointer-events-none absolute -top-32 left-1/2 h-[34rem] w-[70rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-brand-orange)_16%,transparent),transparent_62%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-40 h-[26rem] w-[26rem] animate-drift rounded-full bg-[radial-gradient(circle,rgba(201,35,40,0.14),transparent_65%)]"
+        className="pointer-events-none absolute top-1/3 -right-40 h-[26rem] w-[26rem] animate-drift rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-brand-red)_14%,transparent),transparent_65%)]"
       />
       <div
         aria-hidden="true"

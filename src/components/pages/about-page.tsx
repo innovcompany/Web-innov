@@ -191,7 +191,7 @@ export function AboutPage({ locale = "es" }: AboutPageProps) {
       <section className="relative overflow-hidden py-20 sm:py-28">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/4 -left-40 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(230,198,76,0.08),transparent_65%)] blur-2xl"
+          className="pointer-events-none absolute top-1/4 -left-40 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-brand-yellow)_8%,transparent),transparent_65%)] blur-2xl"
         />
         <div className="shell relative">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
@@ -366,7 +366,7 @@ export function AboutPage({ locale = "es" }: AboutPageProps) {
       <section className="relative overflow-hidden border-t border-line bg-white/[0.015] py-20 sm:py-24">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -right-40 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(230,198,76,0.09),transparent_65%)] blur-2xl"
+          className="pointer-events-none absolute top-1/2 -right-40 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-brand-yellow)_9%,transparent),transparent_65%)] blur-2xl"
         />
         <div className="shell relative grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">

@@ -254,7 +254,7 @@ export function CareersPage({ locale = "es" }: CareersPageProps) {
       <section className="relative overflow-hidden py-20 sm:py-28">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -right-40 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(229,139,53,0.09),transparent_65%)] blur-2xl"
+          className="pointer-events-none absolute top-1/2 -right-40 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-brand-orange)_9%,transparent),transparent_65%)] blur-2xl"
         />
         <div className="shell relative grid gap-12 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">

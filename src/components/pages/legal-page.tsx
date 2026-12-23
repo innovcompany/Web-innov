@@ -21,8 +21,8 @@ export function LegalPage({
   const contactLabel = locale === "en" ? "Contact" : locale === "pt" ? "Contato" : "Contacto";
   const gradient =
     accent === "red"
-      ? "bg-[radial-gradient(ellipse_at_center,rgba(201,35,40,0.09),transparent_65%)]"
-      : "bg-[radial-gradient(ellipse_at_center,rgba(230,198,76,0.08),transparent_65%)]";
+      ? "bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-brand-red)_9%,transparent),transparent_65%)]"
+      : "bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-brand-yellow)_8%,transparent),transparent_65%)]";
 
   return (
     <article className="relative overflow-hidden pt-32 pb-24 sm:pt-36">

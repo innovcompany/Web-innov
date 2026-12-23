@@ -18,7 +18,7 @@ export function WhatsAppFab({ locale = "es" }: WhatsAppFabProps) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={getUi(locale).whatsapp}
-      className="group fixed right-5 bottom-5 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full bg-gradient-brand text-ink shadow-[0_18px_45px_-14px_rgba(229,139,53,0.65)] transition-transform duration-300 [transition-timing-function:var(--ease-brand)] hover:-translate-y-0.5 hover:brightness-110 focus-visible:-translate-y-0.5 sm:right-7 sm:bottom-7"
+      className="group fixed right-5 bottom-5 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full bg-gradient-brand text-ink shadow-[0_18px_45px_-14px_color-mix(in_srgb,var(--color-brand-orange)_65%,transparent)] transition-transform duration-300 [transition-timing-function:var(--ease-brand)] hover:-translate-y-0.5 hover:brightness-110 focus-visible:-translate-y-0.5 sm:right-7 sm:bottom-7"
     >
       <span
         aria-hidden="true"
