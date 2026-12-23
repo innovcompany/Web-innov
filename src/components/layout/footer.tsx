@@ -15,6 +15,7 @@ import {
   whatsappHref,
 } from "@/content/site";
 import { getUi } from "@/content/ui";
+import { HomeLanguagePicker } from "@/components/layout/home-language-picker";
 import { localeHref, type Locale } from "@/lib/i18n";
 
 type FooterProps = {
@@ -49,7 +50,7 @@ export function Footer({ logoUrl, locale }: FooterProps) {
         <Reveal variant="fade">
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           <div className="flex flex-col gap-6 md:col-span-5">
-            <Logo src={logoUrl} href={localeHref(locale, "/")} />
+            <Logo src={logoUrl} adaptive href={localeHref(locale, "/")} />
             <p className="max-w-sm text-sm leading-relaxed text-muted">
               {site.description}
             </p>
@@ -154,6 +155,9 @@ export function Footer({ logoUrl, locale }: FooterProps) {
           </p>
 
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <li>
+              <HomeLanguagePicker locale={locale} />
+            </li>
             {legalLinks.map((link) => (
               <li key={link.href}>
                 <Link

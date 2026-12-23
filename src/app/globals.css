@@ -46,9 +46,9 @@
   --color-surface: #000000;
   --color-raise: #000000;
   --color-paper: #ffffff;
-  --color-brand-yellow: #e6c64c;
-  --color-brand-orange: #e58b35;
-  --color-brand-red: #c92328;
+  --color-brand-yellow: var(--brand-1);
+  --color-brand-orange: var(--brand-2);
+  --color-brand-red: var(--brand-3);
   --color-line: rgba(255, 255, 255, 0.08);
   --color-line-strong: rgba(255, 255, 255, 0.16);
   --color-muted: rgba(255, 255, 255, 0.72);
@@ -224,15 +224,15 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
   --gradient-brand: linear-gradient(
     118deg,
-    #e6c64c 0%,
-    #e58b35 48%,
-    #c92328 100%
+    var(--color-brand-yellow) 0%,
+    var(--color-brand-orange) 48%,
+    var(--color-brand-red) 100%
   );
   --gradient-soft: linear-gradient(
     118deg,
-    rgba(230, 198, 76, 0.16) 0%,
-    rgba(229, 139, 53, 0.12) 48%,
-    rgba(201, 35, 40, 0.14) 100%
+    color-mix(in srgb, var(--color-brand-yellow) 16%,transparent) 0%,
+    color-mix(in srgb, var(--color-brand-orange) 12%,transparent) 48%,
+    color-mix(in srgb, var(--color-brand-red) 14%,transparent) 100%
   );
   color-scheme: dark;
 }
@@ -316,6 +316,7 @@
   -webkit-background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  padding-block: 0.12em;
   animation: gradient-pan 14s ease infinite;
 }
 
@@ -396,11 +397,15 @@
 }
 
 .brand-watermark {
-  opacity: 0.038;
+  opacity: 0.07;
   mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='260' viewBox='0 0 360 260'%3E%3Cg fill='%23ffffff' font-family='Arial,sans-serif' font-weight='700'%3E%3Ctext x='180' y='126' text-anchor='middle' font-size='24' letter-spacing='1.2'%3EINNOV.company%3C/text%3E%3Ctext x='180' y='151' text-anchor='middle' font-size='8' letter-spacing='4' opacity='.72'%3EDISEÑO · INGENIERÍA · TECNOLOGÍA%3C/text%3E%3C/g%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 360px 260px;
+  background-image: var(--gradient-brand);
+  -webkit-mask-image: url("/images/innov-logo-transparent.svg");
+  mask-image: url("/images/innov-logo-transparent.svg");
+  -webkit-mask-repeat: space;
+  mask-repeat: space;
+  -webkit-mask-size: 320px auto;
+  mask-size: 320px auto;
   transform: rotate(-7deg) scale(1.08);
 }
 
@@ -414,7 +419,7 @@
     z-index: 2;
     width: 0.9rem;
     height: 0.9rem;
-    border-color: rgba(230, 198, 76, 0.6);
+    border-color: color-mix(in srgb, var(--color-brand-yellow) 60%,transparent);
     border-style: solid;
     opacity: 0;
     transition:
@@ -454,7 +459,7 @@
   background-image: linear-gradient(
     to bottom,
     transparent,
-    rgba(230, 198, 76, 0.06),
+    color-mix(in srgb, var(--color-brand-yellow) 6%,transparent),
     transparent
   );
   animation: scan-sweep 9s linear infinite;
@@ -463,9 +468,9 @@
 
 @utility glow-brand {
   box-shadow:
-    0 0 0 1px rgba(230, 198, 76, 0.12),
-    0 18px 60px -20px rgba(229, 139, 53, 0.35),
-    0 30px 90px -40px rgba(201, 35, 40, 0.4);
+    0 0 0 1px color-mix(in srgb, var(--color-brand-yellow) 12%,transparent),
+    0 18px 60px -20px color-mix(in srgb, var(--color-brand-orange) 35%,transparent),
+    0 30px 90px -40px color-mix(in srgb, var(--color-brand-red) 40%,transparent);
 }
 
 @utility prose-legal {
@@ -614,6 +619,8 @@
 
   .text-reveal__inner {
     display: inline-block;
+    padding-block: 0.14em;
+    margin-block: -0.14em;
     opacity: 0;
     transform: translate3d(0, 112%, 0) rotate(1.5deg);
     transition:
@@ -640,8 +647,8 @@
   .pointer-glow {
     background-image: radial-gradient(
       420px circle at var(--glow-x, 50%) var(--glow-y, 22%),
-      rgba(230, 198, 76, 0.075),
-      rgba(229, 139, 53, 0.035) 42%,
+      color-mix(in srgb, var(--color-brand-yellow) 7.5%,transparent),
+      color-mix(in srgb, var(--color-brand-orange) 3.5%,transparent) 42%,
       transparent 68%
     );
     transition: opacity 0.8s ease;
@@ -694,7 +701,7 @@
   margin: -3px 0 0 -3px;
   border-radius: 9999px;
   background: var(--color-brand-yellow);
-  box-shadow: 0 0 14px 3px rgba(230, 198, 76, 0.8);
+  box-shadow: 0 0 14px 3px color-mix(in srgb, var(--color-brand-yellow) 80%,transparent);
   animation: flow-down 0.9s var(--ease-brand) infinite;
 }
 
@@ -718,4 +725,96 @@
   .flow-packet {
     display: none;
   }
+}
+
+/* Logo adaptativo: se compacta al hacer scroll; las líneas se "dibujan" al volver arriba. */
+.logo-adaptive {
+  aspect-ratio: 445 / 186;
+  transition: width 0.6s var(--ease-brand), height 0.6s var(--ease-brand);
+}
+.logo-adaptive[data-compact="true"] {
+  height: 2.25rem;
+  aspect-ratio: 224 / 70;
+}
+.logo-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: opacity 0.45s var(--ease-brand), transform 0.6s var(--ease-brand);
+}
+.logo-layer-compact {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.logo-adaptive[data-compact="true"] .logo-layer-full {
+  opacity: 0;
+  transform: scale(0.8);
+  transform-origin: left center;
+}
+.logo-adaptive[data-compact="true"] .logo-layer-compact {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.15s;
+}
+.logo-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.9s var(--ease-brand);
+  animation: logo-draw-in 1.4s var(--ease-brand) both;
+}
+.logo-draw-line-a { transition-delay: 0.15s; animation-delay: 0.35s; }
+.logo-draw-line-b { transition-delay: 0.3s; animation-delay: 0.5s; }
+.logo-art[data-compact="true"] .logo-draw { stroke-dashoffset: 1; }
+.logo-company { transition: opacity 0.4s var(--ease-brand); }
+.logo-art[data-compact="true"] .logo-company { opacity: 0; }
+@keyframes logo-draw-in {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-adaptive, .logo-layer, .logo-draw, .logo-company { transition: none; animation: none; }
+}
+
+/* Barras del flujo: cargan de forma gradual y lineal mientras corre cada paso. */
+.flow-bar-fill {
+  animation-name: flow-bar-load;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  animation-fill-mode: both;
+}
+@keyframes flow-bar-load {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (max-width: 1023px) {
+  .flow-bar-fill.origin-top { animation-name: flow-bar-load-y; }
+}
+@keyframes flow-bar-load-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-bar-fill { animation: none; }
+}
+
+/* ---- Paleta de marca animada ----
+   Las 3 variables de color de marca se interpolan suavemente entre paletas:
+   amarillo-rojo (original), verde-celeste-azul y violeta-rosa.
+   Para desactivar la animación: <html data-brand-shift="off"> */
+@property --brand-1 { syntax: "<color>"; inherits: true; initial-value: #e6c64c; }
+@property --brand-2 { syntax: "<color>"; inherits: true; initial-value: #e58b35; }
+@property --brand-3 { syntax: "<color>"; inherits: true; initial-value: #c92328; }
+
+:root:not([data-brand-shift="off"]) {
+  animation: brand-shift 72s ease-in-out infinite;
+}
+
+@keyframes brand-shift {
+  0%, 14% { --brand-1: #e6c64c; --brand-2: #e58b35; --brand-3: #c92328; }
+  33%, 47% { --brand-1: #7be36b; --brand-2: #22c9b3; --brand-3: #2f7df0; }
+  66%, 80% { --brand-1: #a672f7; --brand-2: #d45ce6; --brand-3: #f2508d; }
+  100% { --brand-1: #e6c64c; --brand-2: #e58b35; --brand-3: #c92328; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-brand-shift="off"]) { animation: none; }
 }

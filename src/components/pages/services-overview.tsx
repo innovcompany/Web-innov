@@ -78,11 +78,11 @@ export function ServicesOverview({ locale = "es" }: ServicesOverviewProps) {
     <section className="relative overflow-hidden py-20 sm:py-28">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/4 -left-40 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,rgba(230,198,76,0.07),transparent_65%)] blur-2xl"
+        className="pointer-events-none absolute top-1/4 -left-40 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-brand-yellow)_7%,transparent),transparent_65%)] blur-2xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 bottom-0 h-[24rem] w-[24rem] translate-x-1/3 rounded-full bg-[radial-gradient(circle,rgba(201,35,40,0.08),transparent_65%)] blur-2xl"
+        className="pointer-events-none absolute right-0 bottom-0 h-[24rem] w-[24rem] translate-x-1/3 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-brand-red)_8%,transparent),transparent_65%)] blur-2xl"
       />
 
       <div className="shell relative">

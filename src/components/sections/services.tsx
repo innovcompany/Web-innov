@@ -92,7 +92,7 @@ export function Services({ locale = "es" }: ServicesProps) {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 h-[30rem] w-[30rem] translate-x-1/3 rounded-full bg-[radial-gradient(circle,rgba(201,35,40,0.1),transparent_65%)] blur-2xl"
+        className="pointer-events-none absolute top-0 right-0 h-[30rem] w-[30rem] translate-x-1/3 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--color-brand-red)_10%,transparent),transparent_65%)] blur-2xl"
       />
 
       <div className="shell relative">
@@ -135,7 +135,7 @@ export function Services({ locale = "es" }: ServicesProps) {
                         className={cn(
                           "group relative flex w-full items-start gap-4 px-1 py-5 text-left transition-colors duration-300 sm:gap-6 sm:px-3",
                           isActive
-                            ? "bg-[linear-gradient(90deg,rgba(230,198,76,0.06),transparent_60%)]"
+                            ? "bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-brand-yellow)_6%,transparent),transparent_60%)]"
                             : "hover:bg-white/[0.02]",
                         )}
                       >

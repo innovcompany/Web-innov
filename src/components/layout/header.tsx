@@ -29,6 +29,7 @@ export function Header({ logoUrl, locale }: HeaderProps) {
     href: localeHref(locale, item.href),
   }));
   const [scrolled, setScrolled] = useState(false);
+  const [compact, setCompact] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
   const [menu, setMenu] = useState({ path: pathname, open: false });
   const frameRef = useRef(0);
@@ -66,14 +67,13 @@ export function Header({ logoUrl, locale }: HeaderProps) {
         const delta = y - previous;
 
         setScrolled(y > 16);
+        setCompact(y > 48);
 
         // La barra de opciones se esconde al bajar y reaparece al subir.
         // El logo y el botón móvil quedan siempre fijos.
-        if (y < 96) {
-          setNavHidden(false);
-        } else if (Math.abs(delta) > 6) {
-          setNavHidden(delta > 0);
-        }
+        // Con la barra fija, las opciones quedan siempre visibles en desktop.
+        void delta;
+        setNavHidden(false);
 
         lastScrollRef.current = y;
       });
@@ -150,10 +150,33 @@ export function Header({ logoUrl, locale }: HeaderProps) {
   return (
     <>
       <div className="pointer-events-none fixed inset-x-0 top-0 z-[60]">
-        <div className="shell flex h-[4.5rem] items-center justify-between gap-4">
+        {/* Barra fija: aparece al hacer scroll para que el contenido nunca quede bajo el logo. */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0 border-b border-line bg-black/80 backdrop-blur-xl transition-opacity duration-500 [transition-timing-function:var(--ease-brand)]",
+            scrolled ? "opacity-100" : "opacity-0",
+          )}
+        />
+        <div
+          className={cn(
+            "shell relative flex items-center justify-between gap-4 transition-[height] duration-500 [transition-timing-function:var(--ease-brand)]",
+            compact ? "h-14" : "h-[4.5rem]",
+          )}
+        >
           <Logo
             src={logoUrl}
             priority
+            adaptive
+            compact={compact}
+            href={localeHref(locale, "/")}
+            onClick={(event) => {
+              // Ya en la portada: subir suave en vez de recargar la ruta.
+              if (pathname === localeHref(locale, "/")) {
+                event.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
             className="pointer-events-auto relative z-10"
           />
 

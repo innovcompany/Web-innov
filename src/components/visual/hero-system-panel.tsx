@@ -38,7 +38,7 @@ export function HeroSystemPanel() {
         className="absolute inset-8 rounded-full bg-brand-orange/[0.12] blur-[70px]"
       />
 
-      <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.12] bg-black/70 p-2 shadow-[0_45px_140px_-55px_rgba(229,139,53,0.58)] backdrop-blur-xl">
+      <div className="relative overflow-hidden rounded-[2rem] border border-white/[0.12] bg-black/70 p-2 shadow-[0_45px_140px_-55px_color-mix(in_srgb,var(--color-brand-orange)_58%,transparent)] backdrop-blur-xl">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-brand-yellow/70 to-transparent"
@@ -66,7 +66,7 @@ export function HeroSystemPanel() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(230,198,76,0.14),transparent_52%)]"
+                className="absolute inset-0 bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--color-brand-yellow)_14%,transparent),transparent_52%)]"
               />
 
               <div className="absolute inset-0 flex items-center justify-center">
@@ -80,9 +80,9 @@ export function HeroSystemPanel() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute h-20 w-20 rounded-full border border-brand-red/[0.32] shadow-[0_0_45px_-12px_rgba(201,35,40,0.8)]"
+                  className="absolute h-20 w-20 rounded-full border border-brand-red/[0.32] shadow-[0_0_45px_-12px_color-mix(in_srgb,var(--color-brand-red)_80%,transparent)]"
                 />
-                <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-brand text-ink shadow-[0_0_45px_-10px_rgba(230,198,76,0.85)]">
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-brand text-ink shadow-[0_0_45px_-10px_color-mix(in_srgb,var(--color-brand-yellow)_85%,transparent)]">
                   <ShieldCheck className="h-6 w-6" aria-hidden="true" />
                 </div>
               </div>

@@ -11,20 +11,46 @@ type Node = {
   phase: number;
 };
 
-const PALETTE = [
+const PALETTE: [number, number, number][] = [
   [230, 198, 76],
   [229, 139, 53],
   [201, 35, 40],
-] as const;
+];
+
+let lastPaletteRead = 0;
+
+/** Lee los colores de marca animados (--brand-1..3) para que el canvas siga la paleta. */
+function refreshPalette(): void {
+  if (typeof window === "undefined") return;
+  const now = performance.now();
+  if (now - lastPaletteRead < 400) return;
+  lastPaletteRead = now;
+
+  const styles = getComputedStyle(document.documentElement);
+  ["--brand-1", "--brand-2", "--brand-3"].forEach((name, index) => {
+    const raw = styles.getPropertyValue(name);
+    const numbers = raw.match(/[\d.]+/g);
+    if (numbers && numbers.length >= 3) {
+      const k = raw.includes("color(") ? 255 : 1;
+      PALETTE[index] = [
+        Math.round(Number(numbers[0]) * k),
+        Math.round(Number(numbers[1]) * k),
+        Math.round(Number(numbers[2]) * k),
+      ];
+    }
+  });
+}
 
 function colorAt(position: number, alpha: number): string {
+  refreshPalette();
   const t = Math.min(1, Math.max(0, position));
   const scaled = t * (PALETTE.length - 1);
   const index = Math.min(PALETTE.length - 2, Math.floor(scaled));
   const local = scaled - index;
 
-  const from = PALETTE[index] ?? PALETTE[0];
-  const to = PALETTE[index + 1] ?? PALETTE[PALETTE.length - 1] ?? PALETTE[0];
+  const fallback: [number, number, number] = [255, 255, 255];
+  const from = PALETTE[index] ?? PALETTE[0] ?? fallback;
+  const to = PALETTE[index + 1] ?? PALETTE[PALETTE.length - 1] ?? fallback;
 
   const r = Math.round(from[0] + (to[0] - from[0]) * local);
   const g = Math.round(from[1] + (to[1] - from[1]) * local);

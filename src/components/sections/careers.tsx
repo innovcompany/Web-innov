@@ -100,7 +100,7 @@ export function Careers({ locale = "es" }: CareersProps) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[30rem] w-[70rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(230,198,76,0.09),transparent_65%)] blur-3xl"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[30rem] w-[70rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--color-brand-yellow)_9%,transparent),transparent_65%)] blur-3xl"
       />
 
       <div className="shell relative">

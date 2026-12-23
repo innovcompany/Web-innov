@@ -10,7 +10,7 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-brand px-6 py-3.5 font-semibold text-ink hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_18px_45px_-18px_rgba(229,139,53,0.75)] active:translate-y-0",
+    "bg-gradient-brand px-6 py-3.5 font-semibold text-ink hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_18px_45px_-18px_color-mix(in_srgb,var(--color-brand-orange)_75%,transparent)] active:translate-y-0",
   outline:
     "border border-line-strong bg-white/[0.02] px-6 py-3.5 text-paper hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.06] active:translate-y-0",
   ghost:
